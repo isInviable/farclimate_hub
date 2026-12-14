@@ -619,7 +619,7 @@
   "listActions": {
     "default": "Por defecto",
     "topInsights": "Ideas clave",
-    "chatWithResults": "Pregutar a estos resultados",
+    "chatWithResults": "Preguntar a estos resultados",
     "selectedLabel": "seleccionados",
     "chatWithSelection": "Chat con la selección",
     "mindmap": "Mapa mental"

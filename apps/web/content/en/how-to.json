@@ -11,53 +11,53 @@
   },
   "steps": [
     {
+      "key": "sign-in",
+      "title": "Sign in",
+      "body": "Sign in to enable your project board, save resources and unlock the full potential of the platform’s tools.",
+      "image": "/img/adaptarium/adap/1_iniciar_sesion/inicio-en.jpg",
+      "imageAlt": "Platform sign-in screen"
+    },
+    {
       "key": "search",
       "title": "Search",
       "body": "Use the filters in the left panel to search by sector, climate impacts, adaptation approaches or biogeographical region.",
-      "image": "/img/adaptarium/capturas/base-1.png",
+      "image": "/img/adaptarium/adap/2_buscar/buscar-en.jpg",
       "imageAlt": "Filters in the left panel of the solutions explorer"
     },
     {
       "key": "view",
       "title": "View",
-      "body": "The yellow bar at the top offers five ways to view the filtered results: cards, list, analyse, map and bioregion.",
-      "image": "/img/adaptarium/capturas/base-2.png",
+      "body": "The yellow bar at the top offers five modes to view the filtered results: cards, list, analyse, map and bioregion.",
+      "image": "/img/adaptarium/adap/3_visualiza/visualiza-en.jpg",
       "imageAlt": "Bar of ways to view the results"
-    },
-    {
-      "key": "open",
-      "title": "Go deeper",
-      "body": "Click a search result to discover its recipe.",
-      "image": "/img/adaptarium/capturas/base-3.png",
-      "imageAlt": "Selection bar over the search results"
     },
     {
       "key": "analyze",
       "title": "Analyse",
-      "body": "Click a search result to discover its recipe.",
-      "image": "/img/adaptarium/capturas/base-4.png",
-      "imageAlt": "List of search results"
+      "body": "The blue bar at the bottom includes an AI assistant. Use it directly with your search results.",
+      "image": "/img/adaptarium/adap/4_analiza/analiza-en.jpg",
+      "imageAlt": "AI assistant in the blue bottom bar"
     },
     {
-      "key": "sign-in",
-      "title": "Sign in",
-      "body": "Sign in to the platform to enable your project board and save the resources that strengthen your ideas.",
-      "image": "/img/adaptarium/capturas/base-5.png",
-      "imageAlt": "Empty project board after signing in"
+      "key": "deepen",
+      "title": "Go deeper",
+      "body": "Click your search results to discover their recipe.",
+      "image": "/img/adaptarium/adap/5_profundiza/profundiza-en.jpg",
+      "imageAlt": "Recipe detail of a search result"
     },
     {
       "key": "board",
-      "title": "Project board",
-      "body": "Create your project board and save resources.",
-      "image": "/img/adaptarium/capturas/base-6.png",
-      "imageAlt": "Project board with saved resources"
+      "title": "Board",
+      "body": "Save the resources that interest you by pinning them to your board with the pin icon. Come back to them whenever you want in the projects section.",
+      "image": "/img/adaptarium/adap/6_tablero/tablero-en.jpg",
+      "imageAlt": "Board with resources pinned with the pin icon"
     },
     {
-      "key": "generate",
-      "title": "Generate resources",
-      "body": "With the help of AI, generate PowerPoint presentations or podcasts to present and inspire with your initiatives.",
-      "image": "/img/adaptarium/capturas/base-7.png",
-      "imageAlt": "Generating a presentation or a podcast"
+      "key": "projects",
+      "title": "Projects",
+      "body": "Create your projects and generate resources to drive their development, such as mind maps, presentations and podcasts.",
+      "image": "/img/adaptarium/adap/7_proyectos/proyectos-en.jpg",
+      "imageAlt": "Projects section with generated resources"
     }
   ],
   "cta": {
