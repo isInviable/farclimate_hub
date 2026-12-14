@@ -11,53 +11,53 @@
   },
   "steps": [
     {
+      "key": "sign-in",
+      "title": "Inicia sesión",
+      "body": "Inicia sesión para habilitar tu mesa de proyectos, guardar recursos y aprovechar el potencial de las herramientas de la plataforma.",
+      "image": "/img/adaptarium/adap/1_iniciar_sesion/inicio-es.jpg",
+      "imageAlt": "Pantalla de inicio de sesión de la plataforma"
+    },
+    {
       "key": "search",
       "title": "Busca",
       "body": "Usa los filtros del panel izquierdo para buscar por sector, impactos climáticos, enfoques de adaptación o región biogeográfica.",
-      "image": "/img/adaptarium/capturas/base-1.png",
+      "image": "/img/adaptarium/adap/2_buscar/buscar-es.jpg",
       "imageAlt": "Filtros del panel izquierdo del explorador de soluciones"
     },
     {
       "key": "view",
       "title": "Visualiza",
       "body": "La barra superior amarilla ofrece cinco modos para visualizar los resultados filtrados: tarjetas, lista, analizar, mapa y biorregión.",
-      "image": "/img/adaptarium/capturas/base-2.png",
+      "image": "/img/adaptarium/adap/3_visualiza/visualiza-es.jpg",
       "imageAlt": "Barra de modos de visualización de los resultados"
-    },
-    {
-      "key": "open",
-      "title": "Profundiza",
-      "body": "Haz click en los resultados de tu búsqueda para descubrir su receta.",
-      "image": "/img/adaptarium/capturas/base-3.png",
-      "imageAlt": "Barra de selección sobre los resultados de la búsqueda"
     },
     {
       "key": "analyze",
       "title": "Analiza",
-      "body": "Haz click en los resultados de tu búsqueda para descubrir su receta.",
-      "image": "/img/adaptarium/capturas/base-4.png",
-      "imageAlt": "Lista de resultados de la búsqueda"
+      "body": "La barra azul inferior cuenta con un asistente de IA. Úsala directamente con los resultados de tu búsqueda.",
+      "image": "/img/adaptarium/adap/4_analiza/analiza-es.jpg",
+      "imageAlt": "Asistente de IA en la barra inferior azul"
     },
     {
-      "key": "sign-in",
-      "title": "Inicia sesión",
-      "body": "Inicia sesión en la plataforma para habilitar tu mesa de proyectos y guardar los recursos que potencien tus ideas.",
-      "image": "/img/adaptarium/capturas/base-5.png",
-      "imageAlt": "Mesa de proyectos vacía tras iniciar sesión"
+      "key": "deepen",
+      "title": "Profundiza",
+      "body": "Haz click en los resultados de tu búsqueda para descubrir su receta.",
+      "image": "/img/adaptarium/adap/5_profundiza/profundiza-es.jpg",
+      "imageAlt": "Detalle de la receta de un resultado de búsqueda"
     },
     {
       "key": "board",
-      "title": "Mesa de proyectos",
-      "body": "Crea tu mesa de proyectos y guarda recursos.",
-      "image": "/img/adaptarium/capturas/base-6.png",
-      "imageAlt": "Mesa de proyectos con recursos guardados"
+      "title": "Tablero",
+      "body": "Guarda los recursos que te interesan fijándolos en tu tablero con el icono de la “tachuela/chincheta”. Vuelve a ellos cuando quieras, en la sección de proyectos.",
+      "image": "/img/adaptarium/adap/6_tablero/tablero-es.jpg",
+      "imageAlt": "Tablero con recursos fijados con la chincheta"
     },
     {
-      "key": "generate",
-      "title": "Genera recursos",
-      "body": "Genera, con ayuda de la IA, presentaciones de Power Point o podcasts para exponer e inspirar con tus iniciativas.",
-      "image": "/img/adaptarium/capturas/base-7.png",
-      "imageAlt": "Generación de una presentación o un podcast"
+      "key": "projects",
+      "title": "Proyectos",
+      "body": "Crea tus proyectos y genera recursos para impulsar su desarrollo, como mapas mentales, presentaciones y podcasts.",
+      "image": "/img/adaptarium/adap/7_proyectos/proyectos-es.jpg",
+      "imageAlt": "Sección de proyectos con recursos generados"
     }
   ],
   "cta": {
