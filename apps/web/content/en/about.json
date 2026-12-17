@@ -12,22 +12,22 @@
   "answers": [
     {
       "key": "is",
-      "heading": "WHAT IS IT?",
+      "heading": "WHAT IT IS",
       "body": "It is a digital platform that connects institutions, organisations, and professionals across Europe with practical climate-adaptation knowledge, solutions processed and presented as recipes, and artificial intelligence tools, to inspire, learn, and act in the continent's bioregions."
     },
     {
       "key": "is-not",
-      "heading": "WHAT IT IS NOT?",
+      "heading": "WHAT IT IS NOT",
       "body": "It is not a tool for generating new solutions or formulating projects automatically. It is not meant to replace on-the-ground discussions while specific solutions are being designed."
     },
     {
       "key": "want",
-      "heading": "WHAT WE want?",
+      "heading": "WHAT WE WANT",
       "body": "To inform, to inspire, and to serve as a support tool for researching and analysing what has been done in other contexts in relation to climate adaptation, so that the learning and experience of other territories and communities can be recognised."
     }
   ],
   "audience": {
-    "heading": "WHO IS THIS PAGE FOR?",
+    "heading": "WHO IT IS FOR",
     "body": "People with responsibility, at local and regional level, in public institutions, community organisations, and civil society, who lead processes in their territory. They have some technical knowledge but little access to scientific literature, and they face language barriers when searching for information on climate change.",
     "image": "/img/adaptarium/about/gemas-h.png",
     "imageAlt": "Cluster of sea glass"

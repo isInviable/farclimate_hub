@@ -12,22 +12,22 @@
   "answers": [
     {
       "key": "is",
-      "heading": "¿QUÉ ES?",
+      "heading": "QUÉ ES",
       "body": "Es una plataforma digital que permite conectar a instituciones, organizaciones y profesionales de Europa con conocimientos prácticos de adaptación al cambio climático, soluciones procesadas y presentadas a manera de recetas, y herramientas de inteligencia artificial, para inspirar, aprender y actuar en las diversas biorregiones del continente."
     },
     {
       "key": "is-not",
-      "heading": "¿QUÉ NO ES?",
+      "heading": "QUÉ NO ES",
       "body": "No es una herramienta para generar nuevas soluciones o formular proyectos de forma automatizada. No está pensada para reemplazar las discusiones en territorio durante el diseño de soluciones específicas."
     },
     {
       "key": "want",
-      "heading": "¿QUÉ queremos?",
+      "heading": "QUÉ QUEREMOS",
       "body": "Informar, inspirar, servir de herramienta de apoyo para investigar y analizar qué se ha hecho en otros contextos con relación a la adaptación al cambio climático, para poner en valor los aprendizajes y experiencias de otros territorios y colectividades."
     }
   ],
   "audience": {
-    "heading": "¿PARA QUIÉN ES ESTA PÁGINA?",
+    "heading": "PARA QUIÉN ES",
     "body": "Personas responsables, a nivel local y regional, de instituciones públicas, organizaciones comunitarias, y representantes de la sociedad civil, que tienen un rol de incidencia para liderar procesos en territorio con cierto grado de conocimiento técnico, pero con poco acceso a bibliografía científica, que se enfrentan a barreras idiomáticas a la hora de buscar información sobre cambio climático.",
     "image": "/img/adaptarium/about/gemas-h.png",
     "imageAlt": "Grupo de vidrios marinos"

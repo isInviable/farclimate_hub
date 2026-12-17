@@ -12,22 +12,22 @@
   "answers": [
     {
       "key": "is",
-      "heading": "COS'È?",
+      "heading": "COS'È",
       "body": "È una piattaforma digitale che collega istituzioni, organizzazioni e professionisti in Europa a conoscenze pratiche di adattamento al cambiamento climatico, soluzioni elaborate e presentate sotto forma di ricette, e strumenti di intelligenza artificiale, per ispirare, imparare e agire nelle biorregioni del continente."
     },
     {
       "key": "is-not",
-      "heading": "COSA NON È?",
+      "heading": "COSA NON È",
       "body": "Non è uno strumento per generare nuove soluzioni o formulare progetti in modo automatizzato. Non è pensata per sostituire le discussioni sul territorio durante la progettazione di soluzioni specifiche."
     },
     {
       "key": "want",
-      "heading": "COSA vogliamo?",
+      "heading": "COSA VOGLIAMO",
       "body": "Informare, ispirare e servire da strumento di supporto per ricercare e analizzare ciò che è stato fatto in altri contesti riguardo all'adattamento al cambiamento climatico, per mettere in valore gli apprendimenti e le esperienze di altri territori e collettività."
     }
   ],
   "audience": {
-    "heading": "A CHI È RIVOLTA QUESTA PAGINA?",
+    "heading": "PER CHI È",
     "body": "Persone responsabili, a livello locale e regionale, di istituzioni pubbliche, organizzazioni comunitarie e della società civile, che guidano processi sul territorio. Hanno un certo grado di conoscenza tecnica ma poco accesso alla bibliografia scientifica, e incontrano barriere linguistiche quando cercano informazioni sul cambiamento climatico.",
     "image": "/img/adaptarium/about/gemas-h.png",
     "imageAlt": "Gruppo di vetri marini"
