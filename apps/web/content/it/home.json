@@ -44,8 +44,8 @@
     "groups": [
       { "title": "Introduzione", "items": ["Riassunto", "Ubicazione"] },
       { "title": "1. Situazione di partenza", "items": ["Breve contesto", "Politiche pubbliche", "Aspetti legali", "Sfide"] },
-      { "title": "2. Come è stata fatta", "items": ["Obiettivi", "Chi partecipa", "Fasi di implementazione", "Dati economici"] },
-      { "title": "3. Cosa si è ottenuto", "items": ["Soluzioni implementate", "Benefici", "Lezioni apprese", "Fattori di successo e limiti", "Trasferibilità"] }
+      { "title": "2. Come è stata fatta", "items": ["Obiettivi", "Chi partecipa", "Fasi di attuazione", "Dati economici"] },
+      { "title": "3. Cosa si è ottenuto", "items": ["Soluzioni attuate", "Benefici", "Lezioni apprese", "Fattori di successo e limitanti", "Trasferibilità"] }
     ],
     "cta": {
       "label": "Entra nelle soluzioni",

@@ -44,8 +44,8 @@
     "groups": [
       { "title": "Introduction", "items": ["Summary", "Location"] },
       { "title": "1. Starting point", "items": ["Brief context", "Public policies", "Legal aspects", "Challenges"] },
-      { "title": "2. How it was done", "items": ["Objectives", "Who takes part", "Implementation phases", "Economic data"] },
-      { "title": "3. What was achieved", "items": ["Implemented solutions", "Benefits", "Lessons learned", "Success factors and limits", "Transferability"] }
+      { "title": "2. How it was done", "items": ["Objectives", "Who is involved", "Implementation phases", "Economic data"] },
+      { "title": "3. What was achieved", "items": ["Solutions implemented", "Benefits", "Lessons learnt", "Success and limiting factors", "Transferability"] }
     ],
     "cta": {
       "label": "Enter solutions",
