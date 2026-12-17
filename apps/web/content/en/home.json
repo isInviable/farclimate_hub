@@ -6,14 +6,17 @@
     "image": "/img/adaptarium/torre-soluciones.png",
     "imageAlt": "Column of coloured sea glass",
     "intro": [
-      { "text": "This is a platform where you can find inspiration, methodological guidance and artificial intelligence tools to develop" },
+      { "text": "This is a platform where you can find inspiration, methodological guidance and artificial intelligence tools to help you develop" },
       { "text": "Local solutions", "keyword": true },
       { "text": "for adapting to" },
       { "text": "Climate change", "keyword": true },
-      { "text": "following" },
+      { "text": "drawing on" },
       { "text": "Recipes", "keyword": true },
-      { "text": "made of experiences, guidance and standards of the" },
-      { "text": "European Union", "keyword": true }
+      { "text": "based on solutions already implemented across the" },
+      { "text": "European Union", "keyword": true },
+    {
+      "text": "and beyond, which you can tailor to your own context."
+    }
     ],
     "cta": {
       "label": "Enter solutions",

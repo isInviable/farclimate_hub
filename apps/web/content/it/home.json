@@ -6,14 +6,17 @@
     "image": "/img/adaptarium/torre-soluciones.png",
     "imageAlt": "Colonna di vetri di mare colorati",
     "intro": [
-      { "text": "Questa è una piattaforma dove troverai ispirazione, linee metodologiche e strumenti di intelligenza artificiale per sviluppare" },
+      { "text": "Questa è una piattaforma dove troverai ispirazione, linee metodologiche e strumenti di intelligenza artificiale per aiutarti a sviluppare" },
       { "text": "Soluzioni locali", "keyword": true },
       { "text": "di adattamento al" },
       { "text": "Cambiamento climatico", "keyword": true },
-      { "text": "seguendo" },
+      { "text": "attingendo alle" },
       { "text": "Ricette", "keyword": true },
-      { "text": "composte da esperienze, linee guida e standard dell'" },
-      { "text": "Unione Europea", "keyword": true }
+      { "text": "basate su soluzioni già implementate in tutta l'" },
+      { "text": "Unione Europea", "keyword": true },
+    {
+      "text": "e oltre, che potrai adattare al tuo contesto."
+    }
     ],
     "cta": {
       "label": "Entra nelle soluzioni",
