@@ -13,6 +13,8 @@ interface HowToIntro {
   kickerLines: string[]
   before: string
   emphasis: string
+  emphasisSecond?: string
+  middleEnd?: string
   middle: string
   recipe: string
   after: string
@@ -163,7 +165,7 @@ onUnmounted(() => {
           <span v-for="line in intro.kickerLines" :key="line" class="block">{{ line }}</span>
         </p>
         <p class="mt-2 max-w-xs font-adapt-body text-base leading-snug text-white">
-          {{ intro.before }}<span class="font-adapt-heavy text-base text-adapt-ink uppercase">{{ intro.emphasis }}</span>{{ intro.middle }}
+          {{ intro.before }}<span class="font-adapt-heavy text-base text-adapt-ink uppercase">{{ intro.emphasis }}</span>{{ intro.middle }}<template v-if="intro.emphasisSecond"><span class="font-adapt-heavy text-base text-adapt-ink uppercase">{{ intro.emphasisSecond }}</span>{{ intro.middleEnd }}</template>
         </p>
         <p class="mt-2 font-adapt-keyword text-[2.3125rem] leading-none tracking-[1px] text-adapt-yellow uppercase">
           {{ intro.recipe }}

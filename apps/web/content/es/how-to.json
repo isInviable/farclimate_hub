@@ -3,11 +3,13 @@
     "titleLines": ["¿Cómo", "usar las"],
     "accent": "soluciones?",
     "kickerLines": ["Esta", "base de datos"],
-    "before": "Esta base de datos analiza los proyectos de ",
-    "emphasis": "Climate Adapt",
-    "middle": " para descifrar sus componentes y presentarlos como una",
+    "before": "te permite explorar y analizar soluciones ya implementadas en toda Europa, procedentes de ",
+    "emphasis": "Climate-Adapt",
+    "middle": " y ",
+    "emphasisSecond": "Proyectos Europeos",
+    "middleEnd": " como FARCLIMATE. Cada solución se presenta como una",
     "recipe": "Receta",
-    "after": "que puedes utilizar para inspirarte y potenciar tu propuesta."
+    "after": "que puedes utilizar para inspirarte y potenciar tu propia propuesta."
   },
   "steps": [
     {

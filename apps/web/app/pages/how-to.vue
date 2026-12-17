@@ -16,7 +16,7 @@ useSeoMeta({
   description: () => {
     const intro = howTo.value?.intro
     if (!intro) return ''
-    return `${intro.before}${intro.emphasis}${intro.middle} ${intro.after}`
+    return `${intro.kickerLines.join(' ')} ${intro.before}${intro.emphasis}${intro.middle}${intro.emphasisSecond ?? ''}${intro.middleEnd ?? ''} ${intro.after}`
   },
 })
 </script>

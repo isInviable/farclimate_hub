@@ -3,11 +3,13 @@
     "titleLines": ["How to", "use the"],
     "accent": "solutions?",
     "kickerLines": ["This", "database"],
-    "before": "This database analyses the ",
-    "emphasis": "Climate Adapt",
-    "middle": " projects to decode their components and present them as a",
+    "before": "lets you explore and analyse solutions already implemented across Europe, drawn from ",
+    "emphasis": "Climate-Adapt",
+    "middle": " and ",
+    "emphasisSecond": "European Projects",
+    "middleEnd": " such as FARCLIMATE. Each solution is presented as a",
     "recipe": "Recipe",
-    "after": "you can use to inspire and strengthen your proposal."
+    "after": "you can use to inspire and strengthen your own proposal."
   },
   "steps": [
     {
