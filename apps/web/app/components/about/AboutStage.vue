@@ -9,6 +9,7 @@ interface AboutContent {
   hero: {
     kickerLines: string[]
     wordLines: string[]
+    tagline: string
     hub: string
     image: string
     imageAlt: string
@@ -54,7 +55,10 @@ defineProps<{
               class="block"
             >{{ line }}</span>
           </p>
-          <p class="mt-3 font-adapt-title text-5xl leading-none text-adapt-ink lg:text-6xl">
+          <p class="mt-4 font-adapt-keyword text-lg tracking-[0.18em] text-adapt-ink">
+            {{ about.hero.tagline }}
+          </p>
+          <p class="font-adapt-title text-5xl leading-none text-adapt-ink xl:text-6xl">
             {{ about.hero.hub }}
           </p>
         </div>

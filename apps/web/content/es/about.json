@@ -2,8 +2,9 @@
   "title": "Sobre el proyecto",
   "description": "Es una plataforma digital que permite conectar a instituciones, organizaciones y profesionales de Europa con conocimientos prácticos de adaptación al cambio climático, soluciones procesadas y presentadas a manera de recetas, y herramientas de inteligencia artificial, para inspirar, aprender y actuar en las diversas biorregiones del continente.",
   "hero": {
-    "kickerLines": ["SOBRE", "EL PROYECTO"],
-    "wordLines": ["TRANS", "FOR", "MA", "TION"],
+    "kickerLines": ["SOBRE"],
+    "wordLines": ["ADAP", "TA", "RI", "UM"],
+    "tagline": "TRANSFORMATION",
     "hub": "HUB",
     "image": "/img/adaptarium/about/gemas-aqua.png",
     "imageAlt": "Vidrios marinos sobre fondo aqua"

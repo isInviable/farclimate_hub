@@ -2,8 +2,9 @@
   "title": "About the project",
   "description": "It is a digital platform that connects institutions, organisations, and professionals across Europe with practical climate-adaptation knowledge, solutions processed and presented as recipes, and artificial intelligence tools, to inspire, learn, and act in the continent's bioregions.",
   "hero": {
-    "kickerLines": ["ABOUT", "THE PROJECT"],
-    "wordLines": ["TRANS", "FOR", "MA", "TION"],
+    "kickerLines": ["ABOUT"],
+    "wordLines": ["ADAP", "TA", "RI", "UM"],
+    "tagline": "TRANSFORMATION",
     "hub": "HUB",
     "image": "/img/adaptarium/about/gemas-aqua.png",
     "imageAlt": "Sea glass on an aqua ground"
