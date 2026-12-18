@@ -13,6 +13,7 @@ const { storiesIndex } = await useStoriesIndexContent()
     :subtitle="storiesIndex.hero.subtitle"
     :paragraphs="storiesIndex.hero.paragraphs"
     :image="storiesIndex.hero.image"
+    :coming-soon="storiesIndex.comingSoon"
     :cards="storiesIndex.cards"
   />
 </template>

@@ -148,6 +148,7 @@ export const storiesIndexSchema = z.object({
     paragraphs: z.array(z.string()),
     image: z.string(),
   }),
+  comingSoon: z.string(),
   cards: z.array(storyIndexCardSchema),
 })
 
