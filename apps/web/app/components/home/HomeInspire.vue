@@ -7,6 +7,7 @@ defineProps<{
       title: string
       card: {
         kicker: string
+        to: string
         body: string
         tone: 'blue' | 'yellow' | 'aqua'
         image: string
@@ -70,8 +71,9 @@ const arrow = {
           <h2 class="max-w-[700px] font-adapt-keyword text-[clamp(2rem,5vw,3.5rem)] leading-[1.1] text-black uppercase">
             {{ item.title }}
           </h2>
-          <div
-            class="mt-[30px] ml-auto box-border w-full max-w-[340px] px-10 pt-10 pb-8"
+          <NuxtLinkLocale
+            :to="item.card.to"
+            class="mt-[30px] ml-auto box-border block w-full max-w-[340px] px-10 pt-10 pb-8 text-left transition-[filter,transform] duration-200 ease-in-out hover:-translate-y-1 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             :class="toneClass[item.card.tone]"
           >
             <h3 class="mb-[15px] font-adapt-title text-[clamp(1.25rem,3.2vw,2.1875rem)] tracking-[2px] text-black uppercase">
@@ -83,7 +85,7 @@ const arrow = {
               :alt="item.card.imageAlt"
               class="mt-4 ml-auto block h-auto w-full max-w-40"
             />
-          </div>
+          </NuxtLinkLocale>
         </div>
       </div>
     </UCarousel>

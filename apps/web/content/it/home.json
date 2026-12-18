@@ -58,10 +58,11 @@
       {
         "image": "/img/adaptarium/paisaje-1.jpg",
         "imageAlt": "Case sull'acqua in duotono arancio e blu",
-        "title": "Una città che ha imparato a convivere con le inondazioni grazie all'architettura anfibia.",
+        "title": "Un quartiere che sale con il fiume quando esonda.",
         "card": {
           "kicker": "Ispirati",
-          "body": "al progetto Maasbommel, realizzato nel 2005. Guidato dallo sviluppatore Dura Vermeer e da Factor Architecten nei Paesi Bassi.",
+          "body": "nelle case anfibie di Maasbommel, nei Paesi Bassi, completate nel 2005 e guidate dallo sviluppatore Dura Vermeer e da Factor Architecten.",
+          "to": "/articles/7fc41393-6334-4069-89cc-9d1678f9c81e",
           "tone": "blue",
           "image": "/img/adaptarium/boton-azul-ceramica-3.jpg",
           "imageAlt": "Frammento di ceramica blu e bianca"
@@ -70,10 +71,11 @@
       {
         "image": "/img/adaptarium/paisaje-2.jpg",
         "imageAlt": "Campo coltivato tra alberi in duotono giallo e verde",
-        "title": "Una città che semina noci e grano per allontanarsi dalla monocoltura.",
+        "title": "Terreni agricoli che combinano noci e grano per allontanarsi dalla monocoltura.",
         "card": {
           "kicker": "Ispirati",
-          "body": "al progetto SAFE (Silvoarable Agroforestry for Europe) applicato dall'INRA dal 2014 a Montpellier, Francia.",
+          "body": "al progetto SAFE (Silvoarable Agroforestry for Europe), realizzato con l'INRA a Montpellier, Francia.",
+          "to": "/articles/63b79f9f-ef84-4d4c-9052-d61c65d9d1d3",
           "tone": "yellow",
           "image": "/img/adaptarium/boton-amarillo-vidrio-1.jpg",
           "imageAlt": "Vetro verde su fondo giallo"
@@ -82,10 +84,11 @@
       {
         "image": "/img/adaptarium/paisaje-3.jpg",
         "imageAlt": "Canale innevato in duotono blu",
-        "title": "Un progetto che gestisce e distribuisce l'acqua in modo ottimale di fronte a un futuro di possibile scarsità.",
+        "title": "Un bosco che ricarica la falda per affrontare la scarsità d'acqua.",
         "card": {
           "kicker": "Ispirati",
-          "body": "a una strategia partecipativa di risparmio idrico e ricarica artificiale delle falde nel nord Italia, guidata dal Consorzio di Bonifica del Brenta dal 2011.",
+          "body": "a Bosco Limite, a Carmignano di Brenta, Italia, creato tra il 2011 e il 2013 e gestito dal Consorzio di Bonifica del Brenta, da Veneto Agricoltura e dalle autorità locali.",
+          "to": "/articles/88b133d9-2169-4c82-bd14-240155ccd254",
           "tone": "aqua",
           "image": "/img/adaptarium/boton-aqua-ceramica-1.jpg",
           "imageAlt": "Ceramica beige su fondo acquamarina"

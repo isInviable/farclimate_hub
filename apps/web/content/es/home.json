@@ -58,10 +58,11 @@
       {
         "image": "/img/adaptarium/paisaje-1.jpg",
         "imageAlt": "Casas sobre el agua en duotono naranja y azul",
-        "title": "Una ciudad que aprendió a convivir con las inundaciones mediante arquitectura anfibia.",
+        "title": "Un barrio que sube con el río cuando se inunda.",
         "card": {
           "kicker": "Inspírate",
-          "body": "en el proyecto Maasbommel, implementado en 2005. Liderado por el desarrollador Dura Vermeer y Factor Architecten en Países Bajos.",
+          "body": "en las casas anfibias de Maasbommel, en los Países Bajos, terminadas en 2005 y lideradas por el desarrollador Dura Vermeer y Factor Architecten.",
+          "to": "/articles/7fc41393-6334-4069-89cc-9d1678f9c81e",
           "tone": "blue",
           "image": "/img/adaptarium/boton-azul-ceramica-3.jpg",
           "imageAlt": "Fragmento de cerámica azul y blanca"
@@ -70,10 +71,11 @@
       {
         "image": "/img/adaptarium/paisaje-2.jpg",
         "imageAlt": "Campo de cultivo entre árboles en duotono amarillo y verde",
-        "title": "Una ciudad que siembra nogales y trigo para alejarse del monocultivo.",
+        "title": "Tierras de cultivo que combinan nogales y trigo para alejarse del monocultivo.",
         "card": {
           "kicker": "Inspírate",
-          "body": "en el proyecto SAFE (Silvoarable Agroforestry for Europe) aplicado por el INRA desde el 2014 en Montpellier, Francia.",
+          "body": "en el proyecto SAFE (Silvoarable Agroforestry for Europe), realizado con el INRA en Montpellier, Francia.",
+          "to": "/articles/63b79f9f-ef84-4d4c-9052-d61c65d9d1d3",
           "tone": "yellow",
           "image": "/img/adaptarium/boton-amarillo-vidrio-1.jpg",
           "imageAlt": "Vidrio verde sobre fondo amarillo"
@@ -82,10 +84,11 @@
       {
         "image": "/img/adaptarium/paisaje-3.jpg",
         "imageAlt": "Acequia nevada en duotono azul",
-        "title": "Un proyecto que gestiona y distribuye el agua de manera óptima ante un futuro de posible escasez.",
+        "title": "Un bosque que recarga el acuífero para afrontar la escasez de agua.",
         "card": {
           "kicker": "Inspírate",
-          "body": "en una estrategia participativa de ahorro de agua y recarga artificial de acuíferos en el norte de Italia liderado por la Junta de Recuperación de Tierras de Brenta desde el 2011.",
+          "body": "en Bosco Limite, en Carmignano di Brenta, Italia, creado entre 2011 y 2013 y gestionado por la Junta de Recuperación de Tierras de Brenta, Veneto Agricoltura y las autoridades locales.",
+          "to": "/articles/88b133d9-2169-4c82-bd14-240155ccd254",
           "tone": "aqua",
           "image": "/img/adaptarium/boton-aqua-ceramica-1.jpg",
           "imageAlt": "Cerámica beige sobre fondo aguamarina"

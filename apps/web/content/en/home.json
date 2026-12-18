@@ -58,10 +58,11 @@
       {
         "image": "/img/adaptarium/paisaje-1.jpg",
         "imageAlt": "Waterside houses in orange and blue duotone",
-        "title": "A city that learned to live with floods through amphibious architecture.",
+        "title": "A neighbourhood that rises with the river when it floods.",
         "card": {
           "kicker": "Get inspired",
-          "body": "by the Maasbommel project, implemented in 2005. Led by developer Dura Vermeer and Factor Architecten in the Netherlands.",
+          "body": "by the amphibious houses of Maasbommel, the Netherlands, completed in 2005 and led by developer Dura Vermeer and Factor Architecten.",
+          "to": "/articles/7fc41393-6334-4069-89cc-9d1678f9c81e",
           "tone": "blue",
           "image": "/img/adaptarium/boton-azul-ceramica-3.jpg",
           "imageAlt": "Blue and white ceramic fragment"
@@ -70,10 +71,11 @@
       {
         "image": "/img/adaptarium/paisaje-2.jpg",
         "imageAlt": "A crop field between trees in yellow and green duotone",
-        "title": "A city that plants walnut trees and wheat to move away from monoculture.",
+        "title": "Farmland that combines walnut trees and wheat to move away from monoculture.",
         "card": {
           "kicker": "Get inspired",
-          "body": "by the SAFE project (Silvoarable Agroforestry for Europe), applied by INRA since 2014 in Montpellier, France.",
+          "body": "by the SAFE project (Silvoarable Agroforestry for Europe), carried out with INRA in Montpellier, France.",
+          "to": "/articles/63b79f9f-ef84-4d4c-9052-d61c65d9d1d3",
           "tone": "yellow",
           "image": "/img/adaptarium/boton-amarillo-vidrio-1.jpg",
           "imageAlt": "Green glass on a yellow ground"
@@ -82,10 +84,11 @@
       {
         "image": "/img/adaptarium/paisaje-3.jpg",
         "imageAlt": "A snowy canal in blue duotone",
-        "title": "A project that manages and distributes water for a future of possible scarcity.",
+        "title": "A forest that recharges the aquifer to cope with water scarcity.",
         "card": {
           "kicker": "Get inspired",
-          "body": "by a participatory strategy for saving water and artificially recharging aquifers in northern Italy, led by the Brenta Land Reclamation Board since 2011.",
+          "body": "by Bosco Limite in Carmignano di Brenta, Italy, created between 2011 and 2013 and managed by the Brenta Land Reclamation Board, Veneto Agricoltura and local authorities.",
+          "to": "/articles/88b133d9-2169-4c82-bd14-240155ccd254",
           "tone": "aqua",
           "image": "/img/adaptarium/boton-aqua-ceramica-1.jpg",
           "imageAlt": "Beige ceramic on an aqua ground"
