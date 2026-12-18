@@ -32,6 +32,10 @@
     "image": "/img/adaptarium/about/gemas-h.png",
     "imageAlt": "Grupo de vidrios marinos"
   },
+  "behind": {
+    "heading": "QUIÉN ESTÁ DETRÁS",
+    "body": "Adaptarium ha sido creado por inViable en el marco del proyecto FARCLIMATE. Nuestro objetivo es seguir haciendo accesible el valioso conocimiento generado por proyectos e iniciativas europeos, y documentarlo de una forma útil para las personas que impulsan la adaptación al cambio climático. Al ayudarles a apoyarse en estos aprendizajes y a replicar lo que ha funcionado, queremos contribuir a los objetivos del Marco Europeo de Resiliencia Climática."
+  },
   "metaphor": {
     "solution": "UNA SOLUCIÓN",
     "recipe": "UNA RECETA",

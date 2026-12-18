@@ -21,6 +21,10 @@ interface AboutContent {
     image: string
     imageAlt: string
   }
+  behind: {
+    heading: string
+    body: string
+  }
   metaphor: {
     solution: string
     recipe: string
@@ -99,6 +103,14 @@ defineProps<{
             :alt="about.audience.imageAlt"
             class="mx-auto w-56 object-contain lg:w-full"
           >
+        </div>
+        <div class="mt-16">
+          <h2 class="font-adapt-keyword text-2xl leading-none text-adapt-ink">
+            {{ about.behind.heading }}
+          </h2>
+          <p class="mt-3 max-w-3xl font-adapt-body text-base leading-snug text-adapt-ink-light">
+            {{ about.behind.body }}
+          </p>
         </div>
       </div>
     </section>

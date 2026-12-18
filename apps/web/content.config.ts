@@ -271,6 +271,10 @@ export const aboutSchema = z.object({
     image: z.string(),
     imageAlt: z.string(),
   }),
+  behind: z.object({
+    heading: z.string(),
+    body: z.string(),
+  }),
   metaphor: z.object({
     solution: z.string(),
     recipe: z.string(),
