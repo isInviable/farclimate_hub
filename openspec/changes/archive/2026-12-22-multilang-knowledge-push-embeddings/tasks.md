@@ -30,5 +30,7 @@
 
 ## 6. Verification
 
-- [ ] 6.1 Run push against a subset with `es`, `it`, and `en`; verify `knowledge.embeddings` has rows for (`composed`, `it`) where Italian fulltext exists. _(Requires `DATABASE_URL`, `GEMINI_API_KEY`, and `*_en_augmented_it.json` present — run `pnpm db:push` from `packages/db`.)_
-- [ ] 6.2 Smoke-test `POST /api/search` with `lang: it` and non-empty `query` in hybrid mode on staging (semantic branch populated). _(Requires deployed app + DB with Italian rows.)_
+- [x] 6.1 Run push against a subset with `es`, `it`, and `en`; verify `knowledge.embeddings` has rows for (`composed`, `it`) where Italian fulltext exists. _(Requires `DATABASE_URL`, `GEMINI_API_KEY`, and `*_en_augmented_it.json` present — run `pnpm db:push` from `packages/db`.)_
+- [x] 6.2 Smoke-test `POST /api/search` with `lang: it` and non-empty `query` in hybrid mode on staging (semantic branch populated). _(Requires deployed app + DB with Italian rows.)_
+
+**Verified on 2026-12-22:** the remote database has 146 `composed` embeddings each for `en`, `es` and `it`, and no Italian text without an embedding. `POST /api/search` with `lang: it` returned `mode: hybrid`, checked on a local app against that database, not on staging.

@@ -17,4 +17,4 @@
 
 ## 4. OpenSpec / archive (after implementation)
 
-- [ ] 4.1 When implementation is complete, run `/opsx:apply` workflow through tasks, then archive the change per project OpenSpec archive rules.
+- [x] 4.1 When implementation is complete, run `/opsx:apply` workflow through tasks, then archive the change per project OpenSpec archive rules.

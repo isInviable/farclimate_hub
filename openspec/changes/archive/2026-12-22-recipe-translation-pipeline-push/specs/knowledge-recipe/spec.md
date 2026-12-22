@@ -42,7 +42,7 @@ Translation-only output files (e.g. `*_en_augmented_es.json`) SHALL include `sou
 
 The `push-climate-adapt` ingestion SHALL upsert `knowledge.recipe` in **pass 1** for each English augmented file, using `document_id` from the upserted document and `lang` from `recipe.lang` when present (default `en`), reading `recipe.ingredients` from the augmented JSON. In **pass 2**, for each translation file paired by `source_file`, when the file contains `recipe.ingredients` with at least one non-empty string value after the same content check used for English, the ingestion SHALL upsert `knowledge.recipe` for that `document_id` with `lang` from `recipe.lang` (which MUST match the translation row language) and the translated `ingredients`. When `recipe` is absent or has no renderable content, the ingestion SHALL skip recipe upsert for that pass without failing the batch.
 
-#### Scenario: Push writes English recipe row
+#### Scenario: Push writes recipe row
 
 - **WHEN** an augmented JSON file contains `recipe.ingredients` with non-empty `context_summary` after normalization
 
@@ -54,7 +54,7 @@ The `push-climate-adapt` ingestion SHALL upsert `knowledge.recipe` in **pass 1**
 
 - **THEN** after push, a `knowledge.recipe` row exists for that `document_id` and `lang = 'es'` with the translated `ingredients`
 
-#### Scenario: Missing recipe key in English JSON
+#### Scenario: Missing recipe key in JSON
 
 - **WHEN** an augmented file has no `recipe` object (e.g. legacy file or skipped extraction)
 

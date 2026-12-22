@@ -1,10 +1,9 @@
-# Multilanguage composed embeddings — specification
+# knowledge-embeddings-multilang Specification
 
 ## Purpose
-
 Define how **composed** document embeddings are stored per language so `hybrid_search` can use the semantic branch when `filter_lang` matches a locale with translated title, summary, and fulltext.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Composed embedding per document and language
 
@@ -39,5 +38,5 @@ The DB maintenance script that regenerates embeddings from stored text (historic
 
 #### Scenario: Backfill after model change
 
-- **WHEN** operators change `GEMINI_EMBEDDING_MODEL` or dimensions and run the regeneration script.
+- **WHEN** operators change `GEMINI_EMBEDDING_MODEL` and run the regeneration script.
 - **THEN** the script SHALL be able to refresh composed embeddings for `en`, `es`, `it`, and other present langs consistent with configuration.
