@@ -113,7 +113,7 @@
 </template>
 
 <script lang="ts" setup>
-import { demoConnectedUrl, demoSkillsUrl } from "~/constants/siteNav";
+import { demoSkillsUrl } from "~/constants/siteNav";
 import { useAccess } from "~/composables/useAccess";
 const localePath = useLocalePath()
 
@@ -133,7 +133,7 @@ const router = useRouter();
 const navLinks = [
   { to: "/stories", label: "header.stories" },
   { to: demoSkillsUrl, label: "header.skills" },
-  { to: demoConnectedUrl, label: "header.connectedAction" },
+  { to: "/connected", label: "header.connectedAction" },
   { to: "/about", label: "header.about" },
 ];
 
