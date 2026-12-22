@@ -2,11 +2,11 @@
   <div class="bg-neutral-lightest">
     <CaPageHeader
       n="03"
-      kicker="PROJECT–ENTITY CONNECTIONS"
-      title="Project–Entity Connections"
-      intro="How the work links up. Each project (top) connects to the climate risks it tackles and to the entities and countries that took part. Hover to trace relationships; click a project for full details."
-      help-title="Reading the diagram"
-      help="Projects run along the top, ordered by start year — bar height shows duration in years. Risks sit in the middle band — bar height shows how many projects address each risk. Entities cluster at the bottom by country and project count; bubble size reflects total funding."
+      :kicker="t('connectedViews.nav.network.label').toUpperCase()"
+      :title="t('connectedViews.nav.network.label')"
+      :intro="t('connectedViews.network.intro')"
+      :help-title="t('connectedViews.network.helpTitle')"
+      :help="t('connectedViews.network.help')"
     />
 
     <div class="mx-auto w-full max-w-[1920px] px-7 py-7 pb-24">
@@ -44,19 +44,19 @@
             class="absolute left-0 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark [writing-mode:vertical-rl] rotate-180"
             style="top: 7%"
           >
-            RISKS
+            {{ t('connectedViews.network.band.risks') }}
           </span>
           <span
             class="absolute left-0 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark [writing-mode:vertical-rl] rotate-180"
             style="top: 30%"
           >
-            PROJECTS
+            {{ t('connectedViews.network.band.projects') }}
           </span>
           <span
             class="absolute left-0 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark [writing-mode:vertical-rl] rotate-180"
             style="top: 68%"
           >
-            ENTITIES
+            {{ t('connectedViews.network.band.entities') }}
           </span>
         </div>
 
@@ -65,7 +65,7 @@
           v-if="entityTypeLegend.length"
           class="absolute bottom-3 left-3 z-10 border border-neutral-darkest bg-neutral-lightest p-3"
         >
-          <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">ENTITY TYPE</span>
+          <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.network.entityType') }}</span>
           <ul class="flex flex-col gap-1.5">
             <li v-for="item in entityTypeLegend" :key="item.type" class="flex items-center gap-2">
               <span class="h-2.5 w-2.5 shrink-0" :style="{ backgroundColor: item.color }" />
@@ -79,7 +79,7 @@
           v-if="isChartReady"
           class="absolute bottom-3 right-3 z-10 border border-neutral-darkest bg-neutral-lightest p-3"
         >
-          <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">BAR HEIGHT</span>
+          <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.network.barHeight') }}</span>
           <div class="flex flex-col gap-2.5">
             <div class="flex items-end gap-2">
               <span class="flex items-end gap-2">
@@ -89,7 +89,7 @@
                   <span class="block h-1 w-1 rounded-full bg-[#1E63A2]" />
                 </span>
               </span>
-              <span class="font-mono text-2xs text-neutral-dark">projects · line length = duration (years)</span>
+              <span class="font-mono text-2xs text-neutral-dark">{{ t('connectedViews.network.legendProjects') }}</span>
             </div>
             <div class="flex items-end gap-2">
               <span class="flex items-end gap-2">
@@ -99,7 +99,7 @@
                   <span class="block h-1 w-1 rounded-full bg-[#1E63A2]" />
                 </span>
               </span>
-              <span class="font-mono text-2xs text-neutral-dark">risks · line length = # projects</span>
+              <span class="font-mono text-2xs text-neutral-dark">{{ t('connectedViews.network.legendRisks') }}</span>
             </div>
             <div class="flex items-end gap-2">
               <span class="flex items-end gap-1.5">
@@ -107,7 +107,7 @@
                 <span class="block rounded-full border border-neutral-darkest bg-neutral-lightest" style="width: 11px; height: 11px" />
                 <span class="block rounded-full border border-neutral-darkest bg-neutral-lightest" style="width: 16px; height: 16px" />
               </span>
-              <span class="font-mono text-2xs text-neutral-dark">entities · funding (√ size)</span>
+              <span class="font-mono text-2xs text-neutral-dark">{{ t('connectedViews.network.legendEntities') }}</span>
             </div>
           </div>
         </div>
@@ -120,10 +120,10 @@
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">
-              ENTITY FUNDING
+              {{ t('connectedViews.network.entityFunding') }}
             </span>
             <span class="mt-0.5 block font-mono text-2xs text-neutral-dark">
-              Log scale — finer steps below €1M
+              {{ t('connectedViews.network.logScale') }}
             </span>
           </div>
           <span class="font-mono text-[11px] text-neutral-darker">
@@ -145,6 +145,8 @@
 
 <script lang="ts" setup>
 definePageMeta({ layout: 'connected' });
+const { t } = useI18n();
+
 import type { EntityRow, ProjectRow } from "~/types/cordis";
 import { caOrdinalColor } from "~/utils/connectedColors";
 import { fundingFromLog, fundingToLog } from "~/utils/entityFundingScale";

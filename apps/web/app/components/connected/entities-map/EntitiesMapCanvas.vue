@@ -98,7 +98,7 @@
         variant="soft"
         size="sm"
         class="shadow"
-        title="Zoom in"
+        :title="t('connectedViews.common.zoomIn')"
         @click="zoomIn"
       />
       <UButton
@@ -107,7 +107,7 @@
         variant="soft"
         size="sm"
         class="shadow"
-        title="Zoom out"
+        :title="t('connectedViews.common.zoomOut')"
         @click="zoomOut"
       />
       <UButton
@@ -116,7 +116,7 @@
         variant="soft"
         size="sm"
         class="shadow"
-        title="Reset zoom"
+        :title="t('connectedViews.common.resetZoom')"
         @click="resetZoom"
       />
     </div>
@@ -124,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
 import { useDebounceFn, useElementSize } from "@vueuse/core";
 import * as d3 from "d3";
 import type { GeoProjection, GeoPath, ZoomBehavior } from "d3";
@@ -176,7 +177,7 @@ const zoomHintLabel = computed(() => {
   const modifier = typeof navigator !== "undefined" && /Mac/i.test(navigator.platform)
     ? "⌘"
     : "Ctrl";
-  return `${modifier} + scroll to zoom · drag to pan · pinch with two fingers on touch`;
+  return t('connectedViews.entitiesMap.zoomHint', { modifier });
 });
 
 const baseProjection = shallowRef<GeoProjection | null>(null);
@@ -320,8 +321,8 @@ function onEntityHover(event: MouseEvent, entity: PlacedEntity) {
     y: event.clientY - 12,
     title: entity.short_name || entity.legal_name || entity.id,
     subtitle: entity.legal_name && entity.short_name ? entity.legal_name : "",
-    detail: `${entity.projectsCount ?? 0} projects · ${(entity.projectsTotalCost ?? 0).toLocaleString()} €`,
-    hint: "Click to filter · Shift+click for details",
+    detail: `${t('connectedViews.entitiesMap.projectsCount', { n: entity.projectsCount ?? 0 }, entity.projectsCount ?? 0)} · ${(entity.projectsTotalCost ?? 0).toLocaleString()} €`,
+    hint: t('connectedViews.entitiesMap.dotHint'),
   };
 }
 

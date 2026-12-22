@@ -1,0 +1,501 @@
+{
+  "connectedViews": {
+    "nav": {
+      "overview": {
+        "label": "Overview",
+        "description": "Explore the European climate-adaptation network"
+      },
+      "dashboard": {
+        "label": "Dashboard",
+        "description": "Overview of the European climate adaptation network"
+      },
+      "entitiesMap": {
+        "label": "Entities Map",
+        "description": "Geographic distribution of entities across Europe"
+      },
+      "network": {
+        "label": "Project–Entity Connections",
+        "description": "Network graph of project–entity relationships"
+      },
+      "umap": {
+        "label": "Projects UMAP",
+        "description": "Semantic clustering of projects in 2-D space"
+      },
+      "territories": {
+        "label": "Territories",
+        "description": "Where Mission projects act, compared with where their partners are based"
+      },
+      "links": {
+        "label": "Research ↔ Demonstration",
+        "description": "Organisations and territories shared by research (RIA) and demonstration (IA) projects"
+      }
+    },
+    "common": {
+      "help": "Help",
+      "close": "Close",
+      "viewOnPortal": "View on EU Portal",
+      "readingThisPage": "Reading this page",
+      "projects": "Projects",
+      "institutions": "Institutions",
+      "clear": "CLEAR",
+      "and": " and ",
+      "scrollUp": "Scroll up",
+      "scrollDown": "Scroll down",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Reset zoom",
+      "noMatches": "No matches",
+      "off": "Off"
+    },
+    "entity": {
+      "loadError": "Could not load organization",
+      "fallbackTitle": "Organization",
+      "address": "ADDRESS",
+      "region": "REGION",
+      "projects": "PROJECTS",
+      "vat": "VAT",
+      "totalFunding": "TOTAL FUNDING",
+      "ecContribution": "EC CONTRIBUTION",
+      "projectsCount": "PROJECTS ({n})",
+      "website": "Website"
+    },
+    "project": {
+      "loadError": "Could not load project",
+      "fallbackTitle": "Project",
+      "euMission": "EU MISSION",
+      "authorities": "REGIONS / AUTHORITIES",
+      "signatories": "CHARTER SIGNATORIES",
+      "demonstrators": "DEMONSTRATORS",
+      "replicators": "REPLICATORS",
+      "risks": "RISKS",
+      "themes": "THEMES",
+      "keywords": "KEYWORDS",
+      "start": "START",
+      "end": "END",
+      "duration": "DURATION",
+      "months": "{n} months",
+      "totalCost": "TOTAL COST",
+      "ecMax": "EC MAX CONTRIBUTION",
+      "participants": "PARTICIPANTS ({n})",
+      "products": "PRODUCTS ({n})",
+      "viewOnCordis": "View on CORDIS"
+    },
+    "missionTypes": {
+      "RIA": {
+        "short": "Research",
+        "long": "Research and Innovation Action: new knowledge and methods"
+      },
+      "IA": {
+        "short": "Demonstration",
+        "long": "Innovation Action: solutions tested and demonstrated in regions"
+      },
+      "Cascade": {
+        "short": "Technical support",
+        "long": "Technical and financial support to regions through cascade funding"
+      },
+      "CSA": {
+        "short": "Coordination",
+        "long": "Coordination and Support Action"
+      },
+      "MIP": {
+        "short": "Mission support",
+        "long": "Mission Implementation Platform (MIP4Adapt): the official support mechanism of the EU Mission on Adaptation to Climate Change. A service contract, not a Horizon project, so it is not in CORDIS"
+      }
+    },
+    "lifecycle": {
+      "not_started": "not started",
+      "ongoing": "ongoing",
+      "ended": "ended"
+    },
+    "dashboard": {
+      "intro": "A bird's-eye view of the network: how many projects and entities there are, which countries host the most participants, and which adaptation topics are most common.",
+      "help": "Everything here is cross-filtered. A country selection scopes to institutions in that country and the projects they join; topic, risk or year filters narrow the project set across all charts.",
+      "activeFilters": "Active filters",
+      "filteringTitle": "Filtering",
+      "filteringHelp": "Click a country to focus on its institutions and their projects. Click a topic, risk or year to narrow projects across the dashboard. Selections appear here; clear them to reset.",
+      "filter": "FILTER",
+      "yearRange": "YEAR RANGE",
+      "noFilter": "Click on a country, project type, topic, risk or year to enable a filter.",
+      "cutoff": "DATA CUT-OFF",
+      "cutoffSource": {
+        "cordis": "CORDIS",
+        "types": "Project types",
+        "annex5": "Territories"
+      },
+      "territoryCoverage": "TERRITORIES · {with} of {total} projects have regions in Appendix 5 (none for {without}, which work at national or European scale)",
+      "byType": "Projects by Mission type",
+      "byTopic": "Projects by Topic",
+      "byRisk": "Projects by Risk",
+      "perYear": "Projects per Year",
+      "investmentPerYear": "Investment per Year",
+      "projectsPerCountry": "Projects per Country",
+      "entitiesPerCountry": "Entities per Country",
+      "clickForDetails": "Click for details",
+      "cost": "Cost: {cost} €",
+      "hint": {
+        "topicByTopic": "Dark bar: projects tagged “{label}” · Gray: all projects",
+        "topicByCountry": "Dark bar: topics on projects with {label} institutions · Gray: all projects",
+        "topicByRisk": "Dark bar: projects addressing “{label}” by topic · Gray: all projects",
+        "topicByYear": "Dark bar: topics on projects starting in {label} · Gray: all projects",
+        "topicByType": "Dark bar: topics on {label} projects · Gray: all projects",
+        "riskByRisk": "Dark bar: co-risks on projects addressing “{label}” · Gray: all projects",
+        "riskByCountry": "Dark bar: risks on projects with {label} institutions · Gray: all projects",
+        "riskByTopic": "Dark bar: co-risks on projects tagged “{label}” · Gray: all projects",
+        "riskByYear": "Dark bar: risks on projects starting in {label} · Gray: all projects",
+        "riskByType": "Dark bar: risks on {label} projects · Gray: all projects",
+        "mapByCountry": "Dark bar: {label} institutions · Gray: all institutions",
+        "mapByRisk": "Dark bar: projects addressing “{label}” per country · Gray: all projects per country",
+        "mapByTopic": "Dark bar: projects tagged “{label}” per country · Gray: all projects per country",
+        "mapByYear": "Dark bar: projects starting in {label} per country · Gray: all projects per country",
+        "mapByType": "Dark bar: {label} projects per country · Gray: all projects per country",
+        "typeDefault": "Mission classification (Barometer, Appendix 4). Click a type to filter. MIP · Mission support (MIP4Adapt) is not in CORDIS: see Territories.",
+        "typeByType": "Dark bar: {label} · Gray: all projects",
+        "typeOther": "Dark bar: projects matching “{label}” · Gray: all projects"
+      },
+      "evolution": {
+        "before": "PROJECTS EVOLUTION",
+        "by": "BY",
+        "after": "TOPIC",
+        "tooltip": "{n} project | {n} projects"
+      },
+      "otherCountries": "Other Countries:",
+      "viewDetails": "View details"
+    },
+    "entitiesMap": {
+      "intro": "Where the network lives. Every participating organisation is placed on the map of Europe; filter by climate risk or theme to see which regions are involved, and hover a NUTS3 region for its breakdown.",
+      "helpTitle": "Reading the map",
+      "help": "Dot size reflects the total project funding tied to each entity; colour deepens with the number of projects it joins. In Entities mode: click a dot to filter, Shift+click to open the organization profile.",
+      "modeEntities": "Entities",
+      "loadError": "Failed to load map data",
+      "info": "Entities Information",
+      "emptyGeo": "No entities without geolocation",
+      "emptyProjects": "No entities without projects",
+      "emptyNuts": "No entities without NUTS",
+      "col": {
+        "legalName": "Legal Name",
+        "shortName": "Short Name",
+        "country": "Country",
+        "totalCost": "Total Cost",
+        "nutsCode": "NUTS Code",
+        "regionNutsCode": "Region NUTS Code"
+      },
+      "tab": {
+        "geo": "Without Geolocation ({n})",
+        "nuts": "Without NUTS ({n})",
+        "projects": "Without Projects ({n})"
+      },
+      "zoomHint": "{modifier} + scroll to zoom · drag to pan · pinch with two fingers on touch",
+      "projectsCount": "{n} project | {n} projects",
+      "dotHint": "Click to filter · Shift+click for details",
+      "risks": "Risks",
+      "themes": "Themes",
+      "any": "any",
+      "and": "AND",
+      "risksHelp": "Shows projects tagged with a climate risk. The map highlights entities on those projects. Select several risks to include projects with {any} of them (OR). Combined with themes, projects, entities, or regions using {and}. Blue bar: matching items. Pink bar: your selections.",
+      "themesHelp": "Same logic as risks, but for project themes. Multiple themes use OR within this list. Narrow further by combining with risks or other filters (AND across filter types).",
+      "projectsHelp": "Filter directly by project. Selecting multiple projects includes any of them (OR). Entities shown are all organisations on the matching projects, not only project leads.",
+      "searchProjects": "Search projects…",
+      "entitiesHelp": "Selecting an organisation filters via its projects: all entities on those projects stay visible. Use map {mode} mode to hover dots for details or click to select.",
+      "searchEntities": "Search entities…",
+      "entityLine": "Projects: {n} | Total Cost: {cost}",
+      "nutsPanel": "regions NUTS3",
+      "nutsTitle": "NUTS3 regions",
+      "nutsHelp": "Filter by EU NUTS level-3 region. Selecting regions includes projects with entities there; multiple regions use OR. Use {mode} map mode to hover or click regions.",
+      "minEntities": "Min entities",
+      "minEntitiesHelp": "Hides regions with fewer than this many entities, and removes their dots from the map. Independent of risk/theme filters. Set to 0 to show all regions.",
+      "searchRegions": "Search regions…",
+      "hoverNuts": "Hover over a NUTS area",
+      "entitiesWord": "entity | entities"
+    },
+    "network": {
+      "intro": "How the work links up. Each project (top) connects to the climate risks it tackles and to the entities and countries that took part. Hover to trace relationships; click a project for full details.",
+      "helpTitle": "Reading the diagram",
+      "help": "Projects run along the top, ordered by start year — bar height shows duration in years. Risks sit in the middle band — bar height shows how many projects address each risk. Entities cluster at the bottom by country and project count; bubble size reflects total funding.",
+      "band": {
+        "risks": "RISKS",
+        "projects": "PROJECTS",
+        "entities": "ENTITIES"
+      },
+      "entityType": "ENTITY TYPE",
+      "barHeight": "BAR HEIGHT",
+      "legendProjects": "projects · line length = duration (years)",
+      "legendRisks": "risks · line length = # projects",
+      "legendEntities": "entities · funding (√ size)",
+      "entityFunding": "ENTITY FUNDING",
+      "logScale": "Log scale — finer steps below €1M",
+      "totalCost": "Total Cost"
+    },
+    "umap": {
+      "intro": "Projects placed in 2-D semantic space from the climate risks or themes they address — switch view below. Projects that sit close together share similar categories; hover a legend item to highlight its cluster and fade the rest.",
+      "helpTitle": "Reading the plot",
+      "help": "Position comes from a UMAP projection of the active view (risks or themes) — axes have no units. Bubble size reflects funding relative to duration; the stacked shadow scales with the number of participating entities.",
+      "typeHeader": "MISSION PROJECT TYPE",
+      "typeTitle": "Project type",
+      "typeHelp": "Classification used by the EU Mission on Adaptation (Barometer, Appendix 4): research (RIA), demonstration (IA), technical support with cascade funding, and coordination (CSA). Click a type to highlight it; click again to clear.",
+      "colourByType": "COLOUR BY TYPE",
+      "mipNote": "The fifth type, MIP · Mission support (MIP4Adapt), is a service contract with no CORDIS record, so it has no risks or themes to place here. It appears in Territories.",
+      "bubbleSize": "BUBBLE SIZE = FUNDING",
+      "lowHigh": "low → high",
+      "risks": "RISKS",
+      "themes": "THEMES",
+      "clusters": "Clusters",
+      "riskClusters": "CLIMATE-RISK CLUSTERS",
+      "themeClusters": "THEME CLUSTERS",
+      "riskClustersHelp": "Soft dashed rings show all risk clusters. Hover a risk below to emphasize its ring and fade non-matching projects; click to pin.",
+      "themeClustersHelp": "Soft dashed rings show all theme clusters. Hover a theme below to emphasize its ring and fade non-matching projects; click to pin.",
+      "value": "Value"
+    },
+    "mission": {
+      "roleName": {
+        "Demonstrator": "Demonstrator",
+        "Replicator": "Replicator",
+        "none": "No role given"
+      },
+      "annex": {
+        "title": "Indicators from Appendix 5",
+        "helpTitle": "Barometer-style indicators",
+        "help": "Computed from the cleaned Appendix 5 for all Mission projects, with MIP4Adapt as its own type (MIP), in the way the Mission Barometer reports them. They do not follow the map filters.",
+        "median": "MEDIAN AUTHORITIES PER PROJECT",
+        "multi": "AUTHORITIES IN 2+ PROJECTS",
+        "signatoryShare": "AUTHORITIES THAT ARE SIGNATORIES",
+        "byType": "BY PROJECT TYPE",
+        "col": {
+          "type": "TYPE",
+          "projects": "PROJECTS",
+          "authorities": "AUTHORITIES",
+          "signatories": "SIGNATORIES",
+          "perProject": "PER PROJECT",
+          "role": "ROLE",
+          "links": "PROJECT–AUTHORITY LINKS",
+          "ofWhichSignatories": "OF WHICH SIGNATORIES"
+        },
+        "byRole": "BY ROLE OF THE TERRITORY",
+        "topAuthorities": "AUTHORITIES IN MOST PROJECTS",
+        "signatory": "SIGNATORY",
+        "nProjects": "{n} project | {n} projects",
+        "unmappedTitle": "Territories outside the map",
+        "unmappedHelpTitle": "Not mapped",
+        "unmappedHelp": "Authorities outside the NUTS system and without a Eurostat Statistical Region geometry (Ukraine, Georgia, Armenia, Moldova, Bosnia and Herzegovina, overseas and non-European sites)."
+      },
+      "count": {
+        "rlas": "{n} engaged RLA | {n} engaged RLAs",
+        "partners": "{n} project partner | {n} project partners",
+        "signatories": "{n} Charter Signatory | {n} Charter Signatories"
+      },
+      "multiples": {
+        "hint": "The three maps share zoom, pan and hover: move over one to see the same area in the others; click to open its profile above.",
+        "rlas": "ENGAGED RLAs",
+        "rlasMeasure": "regions and local authorities",
+        "partners": "PROJECT PARTNERS (CORDIS)",
+        "partnersMeasure": "organisations",
+        "signatories": "CHARTER SIGNATORIES",
+        "signatoriesMeasure": "signatories"
+      },
+      "nature": {
+        "local_authority": "Local authority",
+        "regional_authority": "Regional authority",
+        "national_authority": "National authority",
+        "other_public_body": "Other public body",
+        "university": "University",
+        "research_centre": "Research centre",
+        "company": "Company",
+        "ngo": "NGO / foundation / association",
+        "other": "Other"
+      },
+      "natureGroup": {
+        "authority": "Authorities",
+        "academia": "Universities & research",
+        "company": "Companies",
+        "ngo": "NGOs & foundations",
+        "public": "Other public bodies",
+        "other": "Other"
+      },
+      "natureCount": {
+        "authority": "{n} authority | {n} authorities",
+        "academia": "{n} university or research centre | {n} universities & research",
+        "company": "{n} company | {n} companies",
+        "ngo": "{n} NGO | {n} NGOs",
+        "public": "{n} other public body | {n} other public bodies",
+        "other": "{n} other | {n} other"
+      }
+    },
+    "territories": {
+      "intro": "Pick a place and see what the Mission is doing there: which regions and local authorities have signed the Charter, which work with Mission projects as demonstrators, replicators or research partners, which receive technical assistance, and which local organisations are partners in Mission projects.",
+      "help": "Places are mapped on NUTS 3 areas (NUTS 2 for regional authorities). An engaged RLA is a region or local authority working with a Mission project or MIP4Adapt: listed in the Mission Barometer (Appendix 5) or a partner in a Mission project (CORDIS). The map places each authority on its own area; a project that works with a regional or national authority appears in the profile of every area it covers as working there through that authority, and does not colour the map, because Appendix 5 does not say in which areas the work is done. Example, Østjylland (DK042): Aarhus City works with BLOSSOM and URBREATH; NBRACER, Precilience, RESIST and TRANSFORM work with Central Denmark Region (DK04), which covers five NUTS 3 areas.",
+      "indicatorsFor": "INDICATORS FOR {name} ({id}) — a different set from the whole map",
+      "showAll": "SHOW ALL",
+      "aboutTitle": "About the data.",
+      "aboutBody": "This prototype has been developed by inViable using three public sources: the list of Charter signatories, the Mission Barometer's database of regions and local authorities supported by Mission projects and MIP4Adapt (Appendix 5, data as of March 2026), and project partners from CORDIS. Organisations are matched by country, place and name; doubtful matches were reviewed one by one. The Barometer database covers 63 of the 65 Mission projects, since National Adaptation Hubs and REGILIENCE-plus work at national or European scale. MIP4Adapt appears as its own type (MIP). While cross-checking the sources we found some inconsistencies, mainly in territorial codes, so a few figures may shift slightly once these are corrected. The figures above follow the project-type filter and do not add up. With an area selected they switch to a set of indicators for that area.",
+      "level": "LEVEL",
+      "find": "FIND A TERRITORY OR ENTITY",
+      "findPlaceholder": "e.g. Galicia, Aarhus, Deltares…",
+      "projectType": "PROJECT TYPE",
+      "roleOfTerritory": "ROLE OF THE TERRITORY",
+      "entities": "ENTITIES",
+      "all": "ALL",
+      "flows": "FLOWS",
+      "flowMode": {
+        "both": "BOTH",
+        "out": "OUT",
+        "in": "IN",
+        "none": "OFF"
+      },
+      "flowOut": "Out.",
+      "flowOutText": "Partners from here take part in {projects} with a local authority in {areas} ({countries}).",
+      "flowIn": "In.",
+      "flowInText": "The {projects} with a local authority here has partners based in {areas} ({countries}). | The {projects} with a local authority here have partners based in {areas} ({countries}).",
+      "nProjects": "{n} project | {n} projects",
+      "nOtherAreas": "{n} other area | {n} other areas",
+      "nCountries": "{n} country | {n} countries",
+      "flowNote": "Line width: number of entity–project links. Only areas where projects have a local authority.",
+      "legendTitle": "WHERE THE MISSION IS ACTIVE",
+      "hideLegend": "Hide legend",
+      "hide": "HIDE",
+      "showLegend": "SHOW LEGEND",
+      "legendRla": "Engaged RLA",
+      "legendPartners": "Project partners",
+      "legendNote": "{rla}: a region or local authority working with a Mission project or MIP4Adapt. {partners}: organisations based in the area that take part in Mission projects (CORDIS). Areas are {level} regions. Colours do not show project type.",
+      "legendSignatory": "Charter Signatory based here",
+      "activitySummary": "Mission activity in {total} areas: {rla} with an engaged RLA, {partners} with project partners only.",
+      "zoomHint": "Ctrl/⌘ + scroll to zoom · drag to pan",
+      "cls": {
+        "both": {
+          "short": "engaged RLA + project partners",
+          "label": "Engaged RLA + project partners"
+        },
+        "projects": {
+          "short": "engaged RLA only",
+          "label": "Engaged RLA only"
+        },
+        "partners": {
+          "short": "project partners only",
+          "label": "Project partners only"
+        },
+        "none": {
+          "short": "no project or partner",
+          "label": "No project or partner"
+        }
+      },
+      "tip": {
+        "none": "No project, partner or signatory",
+        "missionProjects": "{n} Mission project | {n} Mission projects",
+        "partnersHere": "{n} project partner based here | {n} project partners based here"
+      },
+      "profileTitle": "TERRITORY PROFILE",
+      "profileEmpty": "Click an area on the map, or search for a place, to see what the Mission is doing there: which Mission projects work with its regions and local authorities, which of them are Charter Signatories, and which local organisations take part in Mission projects, here or elsewhere.",
+      "s1": "1 · MISSION PROJECTS WORKING WITH RLAs HERE · {n}",
+      "s1Empty": "No Mission project lists a local authority of this area in Appendix 5.",
+      "s1Above": "THROUGH A REGIONAL OR NATIONAL AUTHORITY · {n}",
+      "s1AboveNote": "Projects that list a regional or national authority covering this area; Appendix 5 does not say in which of its areas they work.",
+      "s2": "2 · CHARTER SIGNATORIES BASED HERE · {n}",
+      "s2Empty": "No entity of this area signs the Charter (EEA list and Appendix 5).",
+      "s2Above": "REGIONAL OR NATIONAL SIGNATORIES COVERING THIS AREA · {n}",
+      "s3": "3 · LOCAL ORGANISATIONS IN MISSION PROJECTS",
+      "here": "HERE",
+      "elsewhere": "ELSEWHERE",
+      "s3Here": "In projects with a local authority in this area or working here through its regional authority: as partner (CORDIS) or as demonstration / replication territory (Appendix 5).",
+      "s3Elsewhere": "As partners (CORDIS) in projects that act in other territories; country codes show where.",
+      "signatoryWord": "signatory",
+      "partnerTag": "PARTNER",
+      "territoryTag": "TERRITORY",
+      "signsTag": "SIGNS",
+      "signsOnly": "SIGNS ONLY",
+      "roleNotGiven": "role not given",
+      "noRegions": "no regions",
+      "none": "None",
+      "layersTitle": "The three layers side by side",
+      "layersHelpTitle": "Small multiples",
+      "layersHelp": "The same {unit} and filters as the map above, one layer per map: engaged RLAs (regions and local authorities working with Mission projects or MIP4Adapt), project partners (CORDIS) and Charter Signatories. Zoom, pan and hover are shared.",
+      "unitNuts3": "NUTS-3 areas",
+      "unitNuts2": "NUTS-2 regions",
+      "entitiesOf": "Entities of {name}",
+      "allEntities": "All entities",
+      "tableHelpTitle": "Entities and their roles",
+      "tableHelp": "One row per entity, after joining Appendix 5 authorities, EEA Charter signatories and CORDIS partners. \"Signs\" = Charter signatory. \"Partner\" = Mission projects where it is a CORDIS partner, split by whether the project acts in the entity's own area, through a local or regional authority (here), or elsewhere. \"Demonstrator\" / \"Replicator\" = projects where it is a territory in Appendix 5.",
+      "includeAbove": "INCLUDE REGIONAL AND NATIONAL AUTHORITIES COVERING THIS AREA",
+      "roleFilter": {
+        "both": "SIGN AND TAKE PART",
+        "signs": "SIGN ONLY",
+        "takes": "TAKE PART ONLY"
+      },
+      "allCountries": "ALL COUNTRIES",
+      "filterByName": "Filter by name…",
+      "nEntities": "{n} entity | {n} entities",
+      "col": {
+        "entity": "ENTITY",
+        "nature": "NATURE",
+        "basedIn": "BASED IN",
+        "signs": "SIGNS",
+        "partnerHere": "PARTNER · HERE",
+        "partnerHereTitle": "Partner in projects acting in its own area",
+        "partnerElsewhere": "PARTNER · ELSEWHERE",
+        "partnerElsewhereTitle": "Partner in projects acting elsewhere",
+        "demonstrator": "DEMONSTRATOR",
+        "replicator": "REPLICATOR",
+        "noRole": "TERRITORY, NO ROLE",
+        "noRoleTitle": "Territory in Appendix 5 with no role given"
+      },
+      "regionalNational": "REGIONAL / NATIONAL",
+      "showMore": "SHOW 100 MORE",
+      "stat": {
+        "engaged": "ENGAGED RLAs",
+        "engagedSub": "Regions and local authorities in Mission projects or MIP4Adapt · {n} with research projects",
+        "signatories": "CHARTER SIGNATORIES",
+        "signatoriesSub": "{engaged} engaged, {notYet} not yet engaged",
+        "technical": "RLAs RECEIVING TECHNICAL ASSISTANCE",
+        "demonstrators": "DEMONSTRATOR RLAs",
+        "replicators": "REPLICATOR RLAs",
+        "inIA": "In Innovation Actions",
+        "partners": "PROJECT PARTNERS",
+        "partnersSub": "All organisations in Mission projects (CORDIS), including RLAs",
+        "projectsHere": "MISSION PROJECTS HERE",
+        "projectsHereSub": "Working with RLAs of this area · {n} more through a regional or national authority",
+        "nDemonstrators": "{n} demonstrator | {n} demonstrators",
+        "nReplicators": "{n} replicator | {n} replicators",
+        "nTechnical": "{n} with technical assistance",
+        "signatoriesHereSub": "Based here: {engaged} engaged, {notYet} not yet · {above} regional or national covering it",
+        "partnersHere": "PROJECT PARTNERS BASED HERE",
+        "elsewhere": "LOCAL ORGANISATIONS WORKING ELSEWHERE",
+        "elsewhereSub": "{n} take part in projects working here",
+        "linked": "AREAS LINKED THROUGH PROJECTS",
+        "linkedSub": "Where projects of local partners work ({countries} countries) · projects here have partners in {areas} areas"
+      }
+    },
+    "links": {
+      "title": "Links between research and demonstration",
+      "intro": "Where Mission research projects (RIA) and demonstration projects (IA) meet: organisations that take part in both, and territories where both work. The 2026 assessment of the Missions finds little evidence of these links; this view looks for them in the data.",
+      "help": "Each cell crosses one research project (row) with one demonstration project (column). Its shade counts what they share: partner organisations (CORDIS) or NUTS-3 regions where both act (Appendix 5, regional and local authorities only). Cascade and CSA projects are left out. Click a cell to see what is shared.",
+      "sharedOrgs": "SHARED ORGANISATIONS",
+      "sharedTerritories": "SHARED TERRITORIES",
+      "sharedRegions": "SHARED NUTS-3 REGIONS",
+      "hideEmpty": "HIDE PROJECTS WITHOUT LINKS",
+      "matrixNote": "Rows: {ria} research projects ({rows}). Columns: {ia} demonstration projects ({cols}). Sorted by number of links.",
+      "pair": "PAIR",
+      "pairEmpty": "Click a cell to see the organisations and regions a research and a demonstration project share.",
+      "none": "None",
+      "bridges": "Bridge organisations",
+      "bridgesHelp": "Organisations that take part in at least one research (RIA) and one demonstration (IA) Mission project, by number of projects. They are where knowledge can move from research to demonstration.",
+      "nOrgs": "{n} organisation | {n} organisations",
+      "col": {
+        "org": "ORGANISATION",
+        "country": "COUNTRY",
+        "riaTitle": "Research projects (RIA) it takes part in",
+        "iaTitle": "Demonstration projects (IA) it takes part in"
+      },
+      "unlinked": "Research projects without a link to demonstration",
+      "unlinkedHelpTitle": "Unlinked research",
+      "unlinkedHelp": "Research projects (RIA) that share no partner organisation and no NUTS-3 region with any demonstration project (IA). Their results need another route to the regions.",
+      "allLinked": "Every research project has at least one link.",
+      "territoryNote": "Links by territory use only regional and local authorities (NUTS levels 2 and 3), so national programmes do not create links on their own.",
+      "cellTitle": "{orgs} shared organisations, {regions} shared NUTS-3 regions",
+      "stat": {
+        "ria": "RESEARCH PROJECTS (RIA)",
+        "ia": "DEMONSTRATION PROJECTS (IA)",
+        "pairsOrgs": "PAIRS SHARING ORGANISATIONS",
+        "pairsRegions": "PAIRS SHARING REGIONS",
+        "bridges": "BRIDGE ORGANISATIONS",
+        "unlinked": "RIA WITHOUT ANY LINK"
+      }
+    }
+  }
+}

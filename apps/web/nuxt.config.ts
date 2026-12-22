@@ -36,6 +36,10 @@ export default defineNuxtConfig({
       pathPrefix: false
     },
     {
+      path: '~/components/mission',
+      pathPrefix: false
+    },
+    {
       path: '~/components/global',
       pathPrefix: false
     },
@@ -135,9 +139,9 @@ export default defineNuxtConfig({
   i18n: {
     defaultLocale: 'en',
     locales: [
-      { code: 'en', name: 'English', file: 'en.json' },
-      { code: 'es', name: 'Español', file: 'es.json' },
-      { code: 'it', name: 'Italiano', file: 'it.json' }
+      { code: 'en', name: 'English', files: ['en.json', 'connected/en.json'] },
+      { code: 'es', name: 'Español', files: ['es.json', 'connected/es.json'] },
+      { code: 'it', name: 'Italiano', files: ['it.json', 'connected/it.json'] }
     ],
     langDir: 'locales/',
     strategy: 'prefix_except_default',

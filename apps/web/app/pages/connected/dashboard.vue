@@ -1,6 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'connected' });
 
+const { t } = useI18n();
+
 import { CONNECTED_CORDIS_KEYS } from "~/composables/useConnectedCordisData";
 import {
   fetchProjectsTable,
@@ -11,7 +13,10 @@ import {
   fetchProjectThemesTable,
   fetchAuxClimateRisks,
   fetchAuxThemes,
+  fetchDataMeta,
+  fetchMissionProjects,
 } from "~/utils/cordisRepository";
+import { CORDIS_TYPES as MISSION_TYPES, missionTypeLabel } from "~/utils/missionTypes";
 
 // Filter types
 const FILTER_TYPES = {
@@ -20,6 +25,7 @@ const FILTER_TYPES = {
   risk: "risk",
   topic: "topic",
   year: "year",
+  type: "type",
 };
 
 function formatInvestment(value: number) {
@@ -40,6 +46,22 @@ const { data: rawProjectRisks } = await useAsyncData(CONNECTED_CORDIS_KEYS.proje
 const { data: rawProjectThemes } = await useAsyncData(CONNECTED_CORDIS_KEYS.projectThemes, fetchProjectThemesTable);
 const { data: rawRisks } = await useAsyncData(CONNECTED_CORDIS_KEYS.risks, fetchAuxClimateRisks);
 const { data: rawThemes } = await useAsyncData(CONNECTED_CORDIS_KEYS.themes, fetchAuxThemes);
+const { data: rawMission } = await useAsyncData("mission-projects", fetchMissionProjects);
+const { data: dataMeta } = await useAsyncData("connected-data-meta", fetchDataMeta);
+// Fixed order (CORDIS, project types, territories): data_sources itself has no order.
+const cutoffSources = computed(() =>
+  ["cordis", "types", "annex5"]
+    .map((key) => dataMeta.value?.sources.find((s) => s.key === key))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s)),
+);
+const territoryCoverage = computed(() => {
+  const all = rawMission.value ?? [];
+  if (!all.length) return null;
+  const without = all.filter((m) => !m.in_annex5).map((m) => m.mission_name).sort();
+  return { total: all.length, with: all.length - without.length, without };
+});
+
+const missionById = computed(() => new Map((rawMission.value || []).map((m) => [m.project_id, m])));
 
 // Process base data
 const processedDataBase = computed(() => {
@@ -53,6 +75,7 @@ const processedDataBase = computed(() => {
     totalCost: p.total_cost || 0,
     ecMaxContribution: p.ec_max_contribution || 0,
     year: p.start_date ? parseInt(p.start_date.substring(0, 4)) : null,
+    type: missionById.value.get(p.id)?.project_type ?? null,
   }));
 
   const entities = (rawEntities.value || []).map((e: any) => ({
@@ -101,16 +124,19 @@ const topicChartScopeHint = computed(() => {
   if (!hasFilteredData.value) return "";
   const { filterType, label } = activeFilter.value;
   if (filterType === FILTER_TYPES.topic) {
-    return `Dark bar: projects tagged “${label}” · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.topicByTopic', { label });
   }
   if (filterType === FILTER_TYPES.country) {
-    return `Dark bar: topics on projects with ${label} institutions · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.topicByCountry', { label });
   }
   if (filterType === FILTER_TYPES.risk) {
-    return `Dark bar: projects addressing “${label}” by topic · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.topicByRisk', { label });
   }
   if (filterType === FILTER_TYPES.year) {
-    return `Dark bar: topics on projects starting in ${label} · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.topicByYear', { label });
+  }
+  if (filterType === FILTER_TYPES.type) {
+    return t('connectedViews.dashboard.hint.topicByType', { label });
   }
   return "";
 });
@@ -119,16 +145,19 @@ const riskChartScopeHint = computed(() => {
   if (!hasFilteredData.value) return "";
   const { filterType, label } = activeFilter.value;
   if (filterType === FILTER_TYPES.risk) {
-    return `Dark bar: co-risks on projects addressing “${label}” · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.riskByRisk', { label });
   }
   if (filterType === FILTER_TYPES.country) {
-    return `Dark bar: risks on projects with ${label} institutions · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.riskByCountry', { label });
   }
   if (filterType === FILTER_TYPES.topic) {
-    return `Dark bar: co-risks on projects tagged “${label}” · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.riskByTopic', { label });
   }
   if (filterType === FILTER_TYPES.year) {
-    return `Dark bar: risks on projects starting in ${label} · Gray: all projects`;
+    return t('connectedViews.dashboard.hint.riskByYear', { label });
+  }
+  if (filterType === FILTER_TYPES.type) {
+    return t('connectedViews.dashboard.hint.riskByType', { label });
   }
   return "";
 });
@@ -138,27 +167,31 @@ const mapChartTitle = computed(() => {
   if (
     filterType === FILTER_TYPES.risk ||
     filterType === FILTER_TYPES.topic ||
-    filterType === FILTER_TYPES.year
+    filterType === FILTER_TYPES.year ||
+    filterType === FILTER_TYPES.type
   ) {
-    return "Projects per Country";
+    return t('connectedViews.dashboard.projectsPerCountry');
   }
-  return "Entities per Country";
+  return t('connectedViews.dashboard.entitiesPerCountry');
 });
 
 const mapChartScopeHint = computed(() => {
   if (!hasFilteredData.value) return "";
   const { filterType, label } = activeFilter.value;
   if (filterType === FILTER_TYPES.country) {
-    return `Dark bar: ${label} institutions · Gray: all institutions`;
+    return t('connectedViews.dashboard.hint.mapByCountry', { label });
   }
   if (filterType === FILTER_TYPES.risk) {
-    return `Dark bar: projects addressing “${label}” per country · Gray: all projects per country`;
+    return t('connectedViews.dashboard.hint.mapByRisk', { label });
   }
   if (filterType === FILTER_TYPES.topic) {
-    return `Dark bar: projects tagged “${label}” per country · Gray: all projects per country`;
+    return t('connectedViews.dashboard.hint.mapByTopic', { label });
   }
   if (filterType === FILTER_TYPES.year) {
-    return `Dark bar: projects starting in ${label} per country · Gray: all projects per country`;
+    return t('connectedViews.dashboard.hint.mapByYear', { label });
+  }
+  if (filterType === FILTER_TYPES.type) {
+    return t('connectedViews.dashboard.hint.mapByType', { label });
   }
   return "";
 });
@@ -221,6 +254,10 @@ function filterProjectsByActiveFilter(projects: typeof processedDataBase.value.p
   if (filterType === FILTER_TYPES.year) {
     const year = parseInt(content);
     return projects.filter((p) => p.year === year);
+  }
+
+  if (filterType === FILTER_TYPES.type) {
+    return projects.filter((p) => p.type === content);
   }
 
   return projects;
@@ -364,7 +401,8 @@ const dataForDashboard = computed(() => {
   const useProjectCountsForCountry =
     filterType === FILTER_TYPES.risk ||
     filterType === FILTER_TYPES.topic ||
-    filterType === FILTER_TYPES.year;
+    filterType === FILTER_TYPES.year ||
+    filterType === FILTER_TYPES.type;
 
   if (filterType === FILTER_TYPES.country) {
     filtered.entities.forEach((e: any) => {
@@ -446,7 +484,25 @@ const dataForDashboard = computed(() => {
     count_f: countryFiltered.get(country) || 0,
   }));
 
+  const projectsByType = new Map<string, number>();
+  base.projects.forEach((p: any) => {
+    if (p.type) projectsByType.set(p.type, (projectsByType.get(p.type) || 0) + 1);
+  });
+  const projectsByTypeFiltered = new Map<string, number>();
+  if (filterType !== FILTER_TYPES.none) {
+    filtered.projects.forEach((p: any) => {
+      if (p.type) projectsByTypeFiltered.set(p.type, (projectsByTypeFiltered.get(p.type) || 0) + 1);
+    });
+  }
+
   return {
+    projectsByType: MISSION_TYPES.map((mt) => ({
+      id: mt.code,
+      label: missionTypeLabel(mt.code, t),
+      name: mt.code,
+      count: projectsByType.get(mt.code) || 0,
+      count_f: projectsByTypeFiltered.get(mt.code) || 0,
+    })),
     entitiesByCountry: entitiesByCountryData,
     projectsByTheme: base.themes.map((theme: any) => ({
       id: theme.id,
@@ -480,6 +536,20 @@ const dataForDashboard = computed(() => {
 });
 
 // Computed data for charts
+const dataForProjectsByType = computed(() => {
+  const isTypeFilter = activeFilter.value.filterType === FILTER_TYPES.type;
+  return dataForDashboard.value.projectsByType.map((d) => ({
+    ...d,
+    count_f: isTypeFilter && d.id !== activeFilter.value.content ? 0 : d.count_f || 0,
+  }));
+});
+
+const typeChartScopeHint = computed(() => {
+  if (!hasFilteredData.value) return t('connectedViews.dashboard.hint.typeDefault');
+  const { filterType, label } = activeFilter.value;
+  if (filterType === FILTER_TYPES.type) return t('connectedViews.dashboard.hint.typeByType', { label });
+  return t('connectedViews.dashboard.hint.typeOther', { label });
+});
 const dataForEntitiesByCountry = computed(() => {
   return dataForDashboard.value.entitiesByCountry
     .sort((a, b) => b.count - a.count)
@@ -615,13 +685,15 @@ function removeFilters() {
 
 const statStripItems = computed(() => [
   {
-    label: "Projects",
+    type: "Projects",
+    label: t("connectedViews.common.projects"),
     value: totalProjects.value,
     accent: "#ff0777",
     items: processedData.value.projects,
   },
   {
-    label: "Institutions",
+    type: "Institutions",
+    label: t("connectedViews.common.institutions"),
     value: totalEntities.value,
     accent: "#1e63a2",
     items: processedData.value.entities,
@@ -634,21 +706,20 @@ const statStripItems = computed(() => [
   <div class="bg-neutral-lightest">
     <CaPageHeader
       n="01"
-      kicker="DASHBOARD"
-      title="Dashboard"
-      intro="A bird's-eye view of the network: how many projects and entities there are, which countries host the most participants, and which adaptation topics are most common."
-      help-title="Reading this page"
-      help="Everything here is cross-filtered. A country selection scopes to institutions in that country and the projects they join; topic, risk or year filters narrow the project set across all charts."
+      :kicker="t('connectedViews.nav.dashboard.label').toUpperCase()"
+      :title="t('connectedViews.nav.dashboard.label')"
+      :intro="t('connectedViews.dashboard.intro')"
+      :help-title="t('connectedViews.common.readingThisPage')"
+      :help="t('connectedViews.dashboard.help')"
     />
 
     <div class="mx-auto grid w-full max-w-[1536px] grid-cols-6 items-start gap-6 px-7 py-7 pb-24">
       <CaStatStrip :items="statStripItems" />
 
-      <CaCard title="Active filters" class="col-span-3 self-start sticky top-[40px] z-10">
+      <CaCard :title="t('connectedViews.dashboard.activeFilters')" class="col-span-3 self-start sticky top-[40px] z-10">
           <template #help>
-            <CaHelp title="Filtering">
-              Click a country to focus on its institutions and their projects. Click a topic, risk or year to narrow projects across the dashboard.
-              Selections appear here; clear them to reset.
+            <CaHelp :title="t('connectedViews.dashboard.filteringTitle')">
+              {{ t('connectedViews.dashboard.filteringHelp') }}
             </CaHelp>
           </template>
           <template #right>
@@ -658,7 +729,7 @@ const statStripItems = computed(() => [
               class="cursor-pointer font-mono text-2xs font-bold tracking-[0.1em] text-community-pink-dark"
               @click="removeFilters()"
             >
-              CLEAR
+              {{ t('connectedViews.common.clear') }}
             </button>
           </template>
 
@@ -667,17 +738,26 @@ const statStripItems = computed(() => [
               class="inline-flex w-fit items-center gap-2 border border-neutral-darkest bg-warm-neutral-100 px-2.5 py-1.5"
             >
               <span class="h-2 w-2 bg-trust-blue-darkest" />
-              <span class="font-mono text-2xs font-bold tracking-widest text-neutral-dark">FILTER</span>
+              <span class="font-mono text-2xs font-bold tracking-widest text-neutral-dark">{{ t('connectedViews.dashboard.filter') }}</span>
               <span class="font-mono text-sm font-semibold">{{ activeFilter.label }}</span>
               <span class="cursor-pointer text-neutral-dark" @click="removeFilters()">✕</span>
             </span>
             <div class="border-t border-neutral-lighter pt-2 sm:border-t-0 sm:border-l sm:pl-6 sm:pt-0">
-              <span class="block font-mono text-2xs text-neutral-dark">YEAR RANGE</span>
+              <span class="block font-mono text-2xs text-neutral-dark">{{ t('connectedViews.dashboard.yearRange') }}</span>
               <span class="font-mono text-xs text-neutral-darkest">{{ yearRange.min }} → {{ yearRange.max }}</span>
             </div>
           </div>
           <p v-else class="font-sans text-[13px] text-neutral-dark">
-            Click on a country, topic, risk or year to enable a filter.
+            {{ t('connectedViews.dashboard.noFilter') }}
+          </p>
+          <p v-if="dataMeta" class="mt-3 border-t border-neutral-lighter pt-2 font-mono text-2xs text-neutral-dark">
+            {{ t('connectedViews.dashboard.cutoff') }} ·
+            <span v-for="(s, i) in cutoffSources" :key="s.key">
+              {{ i ? " · " : "" }}{{ t(`connectedViews.dashboard.cutoffSource.${s.key}`) }} {{ s.date }}
+            </span>
+          </p>
+          <p v-if="territoryCoverage" class="mt-1 font-mono text-2xs text-neutral-dark">
+            {{ t('connectedViews.dashboard.territoryCoverage', { with: territoryCoverage.with, total: territoryCoverage.total, without: territoryCoverage.without.join(t('connectedViews.common.and')) }) }}
           </p>
       </CaCard>
 
@@ -696,13 +776,22 @@ const statStripItems = computed(() => [
           @_click="(event) => processClickOnChart(FILTER_TYPES.country, event.datum)"
         />
 
+        <HorizontalBarChart
+          :global-data="dataForProjectsByType"
+          :has-filtered-data="hasFilteredData"
+          :active-filter="activeFilter"
+          :subtitle="typeChartScopeHint"
+          :title="t('connectedViews.dashboard.byType')"
+          @set-filter="(event) => processClickOnChart(FILTER_TYPES.type, event)"
+        />
+
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <HorizontalBarChart
             :global-data="dataForProjectsByTheme"
             :has-filtered-data="hasFilteredData"
             :active-filter="activeFilter"
             :subtitle="topicChartScopeHint"
-            title="Projects by Topic"
+            :title="t('connectedViews.dashboard.byTopic')"
             @set-filter="(event) => processClickOnChart(FILTER_TYPES.topic, event)"
           />
           <HorizontalBarChart
@@ -710,7 +799,7 @@ const statStripItems = computed(() => [
             :has-filtered-data="hasFilteredData"
             :active-filter="activeFilter"
             :subtitle="riskChartScopeHint"
-            title="Projects by Risk"
+            :title="t('connectedViews.dashboard.byRisk')"
             @set-filter="(event) => processClickOnChart(FILTER_TYPES.risk, event)"
           />
         </div>
@@ -728,7 +817,7 @@ const statStripItems = computed(() => [
               :global-data="dataForProjectsByYear"
               :has-filtered-data="hasFilteredData"
               :active-filter="activeFilter"
-              title="Projects per Year"
+              :title="t('connectedViews.dashboard.perYear')"
               @set-filter="(event) => processClickOnChart(FILTER_TYPES.year, event)"
             />
             <AreaChart
@@ -736,7 +825,7 @@ const statStripItems = computed(() => [
               :has-filtered-data="hasFilteredData"
               :active-filter="activeFilter"
               :formatter="formatInvestment"
-              title="Investment per Year"
+              :title="t('connectedViews.dashboard.investmentPerYear')"
               @set-filter="(event) => processClickOnChart(FILTER_TYPES.year, event)"
             />
           </div>

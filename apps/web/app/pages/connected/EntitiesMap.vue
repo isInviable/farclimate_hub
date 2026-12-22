@@ -2,11 +2,11 @@
   <div class="bg-neutral-lightest">
     <CaPageHeader
       n="02"
-      kicker="ENTITIES MAP"
-      title="Entities Map"
-      intro="Where the network lives. Every participating organisation is placed on the map of Europe; filter by climate risk or theme to see which regions are involved, and hover a NUTS3 region for its breakdown."
-      help-title="Reading the map"
-      help="Dot size reflects the total project funding tied to each entity; colour deepens with the number of projects it joins. In Entities mode: click a dot to filter, Shift+click to open the organization profile."
+      :kicker="t('connectedViews.nav.entitiesMap.label').toUpperCase()"
+      :title="t('connectedViews.nav.entitiesMap.label')"
+      :intro="t('connectedViews.entitiesMap.intro')"
+      :help-title="t('connectedViews.entitiesMap.helpTitle')"
+      :help="t('connectedViews.entitiesMap.help')"
     />
 
     <div class="mx-auto w-full max-w-[1920px]  mb-24">
@@ -51,7 +51,7 @@
               :color="selectionMode === 'entities' ? 'primary' : 'neutral'"
               @click="selectionMode = 'entities'"
             >
-              Entities
+              {{ t('connectedViews.entitiesMap.modeEntities') }}
             </UButton>
           </div>
 
@@ -96,7 +96,7 @@
           color="error"
           variant="soft"
           class="absolute inset-4"
-          title="Failed to load map data"
+          :title="t('connectedViews.entitiesMap.loadError')"
           :description="String(error)"
         />
 
@@ -109,12 +109,12 @@
           class="absolute bottom-4 right-4 z-50 shadow-lg"
           @click="showInfoModal = true"
         >
-          <span class="sr-only">Entities information</span>
+          <span class="sr-only">{{ t('connectedViews.entitiesMap.info') }}</span>
         </UButton>
       </div>
     </div>
 
-    <UModal v-model:open="showInfoModal" title="Entities Information" class="w-[90vw] max-w-5xl">
+    <UModal v-model:open="showInfoModal" :title="t('connectedViews.entitiesMap.info')" class="w-[90vw] max-w-5xl">
       <template #body>
         <UTabs v-model="selectedInfoTab" :items="infoModalTabs">
           <template #without-geolocation>
@@ -122,7 +122,7 @@
               <UTable
                 :data="entitiesWithoutGeolocation"
                 :columns="infoColumns"
-                empty="No entities without geolocation"
+                :empty="t('connectedViews.entitiesMap.emptyGeo')"
               />
             </div>
           </template>
@@ -131,7 +131,7 @@
               <UTable
                 :data="entitiesWithoutProjects"
                 :columns="infoColumns"
-                empty="No entities without projects"
+                :empty="t('connectedViews.entitiesMap.emptyProjects')"
               />
             </div>
           </template>
@@ -140,7 +140,7 @@
               <UTable
                 :data="entitiesWithoutNuts"
                 :columns="infoNutsColumns"
-                empty="No entities without NUTS"
+                :empty="t('connectedViews.entitiesMap.emptyNuts')"
               />
             </div>
           </template>
@@ -154,6 +154,8 @@
 
 <script lang="ts" setup>
 definePageMeta({ layout: "connected" });
+
+const { t } = useI18n();
 
 const { isOpen: isEntityOpen, entityId, openEntity } = useEntityDetailModal();
 const { indexes, ready, error, geo } = useConnectedCordisIndexes();
@@ -214,34 +216,34 @@ const mapNutsFeatures = computed(() => {
 const showInfoModal = ref(false);
 const selectedInfoTab = ref("without-geolocation");
 
-const infoColumns = [
+const infoColumns = computed(() => [
   { accessorKey: "id", header: "ID" },
-  { accessorKey: "legal_name", header: "Legal Name" },
-  { accessorKey: "short_name", header: "Short Name" },
-  { accessorKey: "address_country", header: "Country" },
-  { accessorKey: "projectsCount", header: "Projects" },
-  { accessorKey: "projectsTotalCost", header: "Total Cost" },
-];
+  { accessorKey: "legal_name", header: t('connectedViews.entitiesMap.col.legalName') },
+  { accessorKey: "short_name", header: t('connectedViews.entitiesMap.col.shortName') },
+  { accessorKey: "address_country", header: t('connectedViews.entitiesMap.col.country') },
+  { accessorKey: "projectsCount", header: t('connectedViews.common.projects') },
+  { accessorKey: "projectsTotalCost", header: t('connectedViews.entitiesMap.col.totalCost') },
+]);
 
-const infoNutsColumns = [
-  ...infoColumns,
-  { accessorKey: "related_nuts_code_nuts_code", header: "NUTS Code" },
-  { accessorKey: "related_region_nuts_code", header: "Region NUTS Code" },
-];
+const infoNutsColumns = computed(() => [
+  ...infoColumns.value,
+  { accessorKey: "related_nuts_code_nuts_code", header: t('connectedViews.entitiesMap.col.nutsCode') },
+  { accessorKey: "related_region_nuts_code", header: t('connectedViews.entitiesMap.col.regionNutsCode') },
+]);
 
 const infoModalTabs = computed(() => [
   {
-    label: `Without Geolocation (${entitiesWithoutGeolocation.value.length})`,
+    label: t('connectedViews.entitiesMap.tab.geo', { n: entitiesWithoutGeolocation.value.length }),
     value: "without-geolocation",
     slot: "without-geolocation",
   },
   {
-    label: `Without NUTS (${entitiesWithoutNuts.value.length})`,
+    label: t('connectedViews.entitiesMap.tab.nuts', { n: entitiesWithoutNuts.value.length }),
     value: "without-nuts",
     slot: "without-nuts",
   },
   {
-    label: `Without Projects (${entitiesWithoutProjects.value.length})`,
+    label: t('connectedViews.entitiesMap.tab.projects', { n: entitiesWithoutProjects.value.length }),
     value: "without-projects",
     slot: "without-projects",
   },

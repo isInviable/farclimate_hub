@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { t } = useI18n();
+
 const emit = defineEmits<{
   selectEntity: [id: string];
 }>();
@@ -8,6 +10,11 @@ const props = defineProps({
     type: String,
     required: true,
     validator: (value: string) => ['Projects', 'Institutions', 'Products'].includes(value),
+  },
+  /** display heading; defaults to type */
+  heading: {
+    type: String,
+    default: undefined,
   },
   items: {
     type: Array,
@@ -77,7 +84,7 @@ function onInstitutionClick(item: any) {
   <div class="space-y-4">
     <div class="flex items-center justify-between mb-4">
       <h3 class="text-lg font-semibold text-gray-900">
-        {{ type }} ({{ items.length }})
+        {{ heading ?? type }} ({{ items.length }})
       </h3>
     </div>
     
@@ -119,14 +126,14 @@ function onInstitutionClick(item: any) {
               class="text-blue-600 hover:text-blue-800 hover:underline transition-colors"
               @click.stop
             >
-              Website
+              {{ t('connectedViews.entity.website') }}
             </a>
           </div>
           <p v-if="type === 'Institutions'" class="mt-1 font-mono text-2xs text-neutral-dark">
-            Click for details
+            {{ t('connectedViews.dashboard.clickForDetails') }}
           </p>
           <div v-if="type === 'Projects' && (item as any).totalCost" class="text-xs text-gray-400 mt-1">
-            Cost: {{ formatter((item as any).totalCost) }} €
+            {{ t('connectedViews.dashboard.cost', { cost: formatter((item as any).totalCost) }) }}
           </div>
         </div>
       </div>

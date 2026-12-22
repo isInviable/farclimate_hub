@@ -23,9 +23,9 @@ Both pipelines write to the same hosted Supabase project. Explorer data lives in
 
 These are the items that will bite you if you forget them.
 
-### Skills and Connected nav point at demo prototypes
+### Skills nav points at a demo prototype
 
-The Skills and Connected Action items in the public nav open external prototypes. The in-app pages are unchanged. When those prototypes are integrated, follow [demo-external-prototypes.md](demo-external-prototypes.md) to point the nav back at `/skills` and `/connected`.
+The Skills item in the public nav opens an external prototype. The in-app pages are unchanged. When that prototype is integrated, follow [demo-external-prototypes.md](demo-external-prototypes.md) to point the nav back at `/skills`.
 
 ### Connected Action catalogue writes are too open
 

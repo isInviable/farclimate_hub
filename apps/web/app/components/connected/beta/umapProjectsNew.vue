@@ -59,7 +59,8 @@
           :width="project.r * 2"
           :height="Math.abs(scaleZ(project.entitiesCount)) + project.r * 2"
           :rx="project.r"
-          class="fill-[#1E63A2] transition-opacity duration-300 cursor-pointer"
+          :fill="props.colorByType ? missionTypeColor(project.type) : '#1E63A2'"
+          class="transition-opacity duration-300 cursor-pointer"
           :opacity="projectDimOpacity(project.id)"
           @mouseover="(e) => onProjectHover(e, project)"
           @mousemove="updateTooltipPosition"
@@ -132,11 +133,13 @@
 </template>
 
 <script lang="ts" setup>
+  const { t } = useI18n();
   import { useElementSize } from '@vueuse/core'
   import { useTemplateRef } from 'vue'
   import * as d3 from "d3";
   import { UMAP, cosine } from '@/utils/umapLayout'
   import smallestEnclosingCircle from 'smallest-enclosing-circle'
+  import { missionTypeColor, missionTypeLabel } from '~/utils/missionTypes'
 
   // deterministic PRNG so the UMAP layout is identical on every load
   const mulberry32 = (seed: number) => () => {
@@ -229,7 +232,13 @@
     themeCircles?: Array<any>
     categoryMode?: CategoryMode
     activeCategory?: string | null
+    /** Colour each project by its EU Mission type (RIA / IA / CSA / Cascade) */
+    colorByType?: boolean
+    /** If not empty, projects of other types are dimmed */
+    selectedTypes?: string[]
   }>(), {
+    colorByType: false,
+    selectedTypes: () => [],
     years: () => [2020, 2021, 2022, 2023, 2024, 2025],
     riskCircles: () => [],
     themeCircles: () => [],
@@ -244,6 +253,18 @@
       overCluster(label);
     } else {
       outCluster();
+    }
+  });
+
+  // The layout depends on the container size. On mount useElementSize still reports 0x0
+  // (ResizeObserver fires afterwards), so when the data arrives in a single tick every
+  // project collapses onto the origin. Re-run the (seeded, deterministic) layout once the
+  // real size is known and whenever it changes.
+  watch([width, height], ([w, h], [pw, ph]) => {
+    if (!w || !h || (w === pw && h === ph)) return;
+    if (props.projects && props.projects.length > 0) {
+      updateUmap(props.projects);
+      updateClusterCircles();
     }
   });
 
@@ -290,13 +311,15 @@
   // a reactive variable to hold visual variables from UMAP
   const umapVisualVariables = ref<any>(null);
   const umapPadding = computed(() => height.value * 0.333);
+  // horizontal padding: same idea, but capped so a narrower plot area keeps room to spread
+  const umapPadX = computed(() => Math.min(umapPadding.value, width.value * 0.2));
 
   // scale X and Y to fit in SVG
   const scaleX = computed(() => {
     if (!umapVisualVariables.value) return d3.scaleLinear().domain([-10, 10]).range([0, width.value]);
     const extent = d3.extent(umapVisualVariables.value, (d: any) => d.umapX as number);
     const domain = extent[0] !== undefined && extent[1] !== undefined ? extent : [-10, 10];
-    return d3.scaleLinear().domain(domain).range([umapPadding.value, width.value - umapPadding.value]);
+    return d3.scaleLinear().domain(domain).range([umapPadX.value, width.value - umapPadX.value]);
   });
 
   const scaleY = computed(() => {
@@ -443,7 +466,12 @@
 
   const isSelectionActive = computed(() => activeProjectsArray.value.length > 0);
 
+  const typeById = computed(() => new Map((props.projects ?? []).map((p: any) => [p.id, p.type])));
+
   const projectDimOpacity = (projectId: string) => {
+    if (props.selectedTypes.length > 0 && !props.selectedTypes.includes(typeById.value.get(projectId))) {
+      return DIMMED_OPACITY;
+    }
     if (!isSelectionActive.value) return 1;
     return activeProjectsArray.value.includes(projectId) ? 1 : DIMMED_OPACITY;
   };
@@ -474,7 +502,7 @@
       title: data.title,
       subtitle: data.subtitle || '',
       value: data.value,
-      valueLabel: data.valueLabel || 'Value',
+      valueLabel: data.valueLabel || t('connectedViews.umap.value'),
       value2: data.value2,
       value2Label: data.value2Label || ''
     };
@@ -508,9 +536,9 @@
     
     return {
       title: project.label || project.title || project.acronym || project.id,
-      subtitle: dateRange || undefined,
+      subtitle: [project.type ? missionTypeLabel(project.type, t) : null, dateRange || null].filter(Boolean).join(' · ') || undefined,
       value: project.totalCost,
-      valueLabel: 'Total Cost',
+      valueLabel: t('connectedViews.network.totalCost'),
       value2: project.entitiesCount,
       value2Label: 'Entities'
     };
@@ -537,8 +565,10 @@
     // Add keyboard event listener for SVG export (press "S")
     window.addEventListener('keydown', handleKeydown);
 
-    updateUmap(props.projects);
-    updateClusterCircles();
+    if (width.value && height.value) {
+      updateUmap(props.projects);
+      updateClusterCircles();
+    }
   });
 
   onUnmounted(() => {

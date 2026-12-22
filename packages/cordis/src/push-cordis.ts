@@ -787,6 +787,17 @@ async function main() {
         UNION ALL SELECT 'product_projects', count(*)::text FROM public.product_projects
       `;
 
+      // The Connected dashboard shows each source's cut-off date (data_sources, created
+      // by `mission:create`). Rolled back with everything else on --dry-run.
+      const [{ exists: hasDataSources }] = await tx<{ exists: boolean }[]>`
+        SELECT to_regclass('public.data_sources') IS NOT NULL AS exists
+      `;
+      if (hasDataSources) {
+        await tx`
+          UPDATE public.data_sources SET cutoff_date = ${stamp.slice(0, 10)} WHERE key = 'cordis'
+        `;
+      }
+
       if (dryRun) throw new DryRunRollback();
     });
   } catch (error) {

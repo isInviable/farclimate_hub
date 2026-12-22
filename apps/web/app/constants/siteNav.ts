@@ -7,11 +7,10 @@ export type SiteNavItem = {
 }
 
 /**
- * Temporary demo targets for Skills and Connected Action.
+ * Temporary demo target for Skills.
  * Revert steps: docs/demo-external-prototypes.md
  */
 export const demoSkillsUrl = 'https://adaptarium-skills.pages.dev/skills/'
-export const demoConnectedUrl = 'https://connected-action-v2.pages.dev/connected/'
 
 /** Single source for the public-site section menu. Class strings are literal so Tailwind can see them. */
 export const siteNavItems: SiteNavItem[] = [
@@ -45,7 +44,7 @@ export const siteNavItems: SiteNavItem[] = [
   },
   {
     key: 'network',
-    to: demoConnectedUrl,
+    to: '/connected',
     labelKey: 'siteNav.network',
     bgClass: 'bg-adapt-yellow',
     textClass: 'text-adapt-ink',

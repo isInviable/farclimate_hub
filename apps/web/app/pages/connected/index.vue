@@ -156,6 +156,22 @@ const cardDefs = [
     accent: CA_CAT.ochre,
     to: "/connected/ProjectsUmapNew",
   },
+  {
+    id: "territories",
+    key: "territories",
+    n: "05",
+    glyph: "⬢",
+    accent: "#7945ab",
+    to: "/connected/territories",
+  },
+  {
+    id: "links",
+    key: "links",
+    n: "06",
+    glyph: "⇄",
+    accent: "#534b4a",
+    to: "/connected/links",
+  },
 ] as const;
 
 function resolveMessageList(key: string): string[] {

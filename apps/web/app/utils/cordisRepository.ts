@@ -1,5 +1,13 @@
 import { useSupabaseClient } from "~/composables/useSupabaseClient";
 import type { CordisEntityDetail, CordisProjectDetail } from "~/types/cordis";
+import type {
+  Actor,
+  DataMeta,
+  EeaSignatory,
+  MissionProject,
+  MissionTerritory,
+  ProjectTerritory,
+} from "~/types/mission";
 
 // Core table fetchers (mirror of legacy /api/tables.* endpoints)
 
@@ -692,4 +700,94 @@ export async function fetchProjectDetail(id: string): Promise<CordisProjectDetai
   };
 }
 
+// ---------------------------------------------------------------------------------------------
+// EU Mission layer (packages/cordis/sql/03-05). Read through the *_v views, which return the
+// Connected Action Lab's JSON shapes plus the CORDIS uuids. Each fetch is cached for the session,
+// because several views and components ask for the same rows.
+// ---------------------------------------------------------------------------------------------
 
+const MISSION_PAGE_SIZE = 1000;
+const missionCache = new Map<string, Promise<unknown>>();
+
+function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+  if (!missionCache.has(key)) {
+    missionCache.set(
+      key,
+      load().catch((error) => {
+        missionCache.delete(key);
+        throw error;
+      }),
+    );
+  }
+  return missionCache.get(key) as Promise<T>;
+}
+
+/**
+ * Reads every row in pages, so a PostgREST max_rows lower than the row count cannot truncate.
+ * orderBy must be unique for the pages to be stable.
+ */
+async function fetchAllRows<T>(relation: string, orderBy: string): Promise<T[]> {
+  const supabase = getSupabaseClient();
+  const rows: T[] = [];
+  for (let from = 0; ; from += MISSION_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from(relation)
+      .select("*")
+      .order(orderBy, { ascending: true })
+      .range(from, from + MISSION_PAGE_SIZE - 1);
+    if (error) throw error;
+    rows.push(...((data ?? []) as T[]));
+    if (!data || data.length < MISSION_PAGE_SIZE) return rows;
+  }
+}
+
+export function fetchMissionProjects(): Promise<MissionProject[]> {
+  return cached("mission_projects", () => fetchAllRows<MissionProject>("mission_projects_v", "cordis_id"));
+}
+
+export function fetchTerritories(): Promise<MissionTerritory[]> {
+  return cached("territories", () => fetchAllRows<MissionTerritory>("mission_territories_v", "id"));
+}
+
+export function fetchProjectTerritories(): Promise<ProjectTerritory[]> {
+  // (territory, project, code) is unique, so paging over that order is stable.
+  return cached("project_territories", async () => {
+    const supabase = getSupabaseClient();
+    const rows: ProjectTerritory[] = [];
+    for (let from = 0; ; from += MISSION_PAGE_SIZE) {
+      const { data, error } = await supabase
+        .from("mission_project_territories_v")
+        .select("*")
+        .order("territory_id", { ascending: true })
+        .order("project_id", { ascending: true })
+        .order("code", { ascending: true, nullsFirst: true })
+        .range(from, from + MISSION_PAGE_SIZE - 1);
+      if (error) throw error;
+      rows.push(...((data ?? []) as ProjectTerritory[]));
+      if (!data || data.length < MISSION_PAGE_SIZE) return rows;
+    }
+  });
+}
+
+export function fetchEeaSignatories(): Promise<EeaSignatory[]> {
+  return cached("eea_signatories", () => fetchAllRows<EeaSignatory>("mission_eea_signatories", "id"));
+}
+
+export function fetchActors(): Promise<Actor[]> {
+  return cached("actors", () => fetchAllRows<Actor>("mission_actors_v", "id"));
+}
+
+export function fetchDataMeta(): Promise<DataMeta> {
+  return cached("data_meta", async () => {
+    const rows = await fetchAllRows<{
+      key: string;
+      label: string;
+      cutoff_date: string | null;
+      url: string | null;
+      refresh: string | null;
+    }>("data_sources", "key");
+    return {
+      sources: rows.map((r) => ({ key: r.key, label: r.label, date: r.cutoff_date, url: r.url, refresh: r.refresh })),
+    };
+  });
+}

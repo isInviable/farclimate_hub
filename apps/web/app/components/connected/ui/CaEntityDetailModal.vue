@@ -14,20 +14,20 @@
         v-else-if="error"
         color="error"
         variant="subtle"
-        title="Could not load organization"
+        :title="t('connectedViews.entity.loadError')"
         :description="error.message"
       />
 
       <div v-else-if="detail" class="flex max-h-[65vh] flex-col gap-6 overflow-y-auto pr-1">
         <section v-if="addressLines.length" class="space-y-1">
-          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">ADDRESS</h3>
+          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.entity.address') }}</h3>
           <p class="text-sm leading-relaxed text-neutral-darkest">
             <span v-for="(line, index) in addressLines" :key="index" class="block">{{ line }}</span>
           </p>
         </section>
 
         <section v-if="regionLines.length" class="space-y-1">
-          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">REGION</h3>
+          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.entity.region') }}</h3>
           <p class="text-sm text-neutral-darkest">
             <span v-for="(line, index) in regionLines" :key="index" class="block">{{ line }}</span>
           </p>
@@ -35,26 +35,26 @@
 
         <section class="grid grid-cols-2 gap-3 border border-neutral-lighter p-4">
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">PROJECTS</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.entity.projects') }}</span>
             <span class="text-sm text-neutral-darkest">{{ detail.projectCount }}</span>
           </div>
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">VAT</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.entity.vat') }}</span>
             <span class="text-sm text-neutral-darkest">{{ detail.entity.vatNumber || '—' }}</span>
           </div>
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">TOTAL FUNDING</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.entity.totalFunding') }}</span>
             <span class="text-sm text-neutral-darkest">{{ formatCurrency(totalFunding) }}</span>
           </div>
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">EC CONTRIBUTION</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.entity.ecContribution') }}</span>
             <span class="text-sm text-neutral-darkest">{{ formatCurrency(totalEcContribution) }}</span>
           </div>
         </section>
 
         <section v-if="detail.projects.length" class="space-y-2">
           <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">
-            PROJECTS ({{ detail.projects.length }})
+            {{ t('connectedViews.entity.projectsCount', { n: detail.projects.length }) }}
           </h3>
           <div class="max-h-48 overflow-y-auto border border-neutral-lighter">
             <div
@@ -82,7 +82,7 @@
     <template #footer>
       <div class="flex w-full flex-wrap justify-end gap-2">
         <UButton variant="ghost" color="neutral" @click="open = false">
-          Close
+          {{ t('connectedViews.common.close') }}
         </UButton>
         <UButton
           v-if="websiteUrl"
@@ -93,7 +93,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Website
+          {{ t('connectedViews.entity.website') }}
         </UButton>
         <UButton
           v-if="portalUrl"
@@ -103,7 +103,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          View on EU Portal
+          {{ t('connectedViews.common.viewOnPortal') }}
         </UButton>
       </div>
     </template>
@@ -113,6 +113,8 @@
 <script setup lang="ts">
 import type { CordisEntityDetail } from '~/types/cordis';
 import { getFundingTendersOrganizationUrl } from '~/utils/cordisLinks';
+
+const { t } = useI18n();
 
 const open = defineModel<boolean>('open', { default: false });
 
@@ -146,7 +148,7 @@ const formatDate = (value: string | null) => {
 };
 
 const modalTitle = computed(() => {
-  if (!detail.value) return 'Organization';
+  if (!detail.value) return t('connectedViews.entity.fallbackTitle');
   return detail.value.entity.legalName || detail.value.entity.shortName || detail.value.entity.id;
 });
 
@@ -214,7 +216,7 @@ async function loadDetail(id: string) {
   try {
     detail.value = await fetchEntityDetail(id);
   } catch (e) {
-    error.value = e instanceof Error ? e : new Error('Failed to load organization');
+    error.value = e instanceof Error ? e : new Error(t('connectedViews.entity.loadError'));
   } finally {
     pending.value = false;
   }

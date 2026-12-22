@@ -12,6 +12,8 @@
     "cordis:audit": "tsx src/audit-xml.ts",
     "cordis:audit-quality": "tsx src/audit-quality.ts",
     "cordis:drift": "tsx src/drift-report.ts",
+    "mission:create": "tsx src/create-mission-tables.ts",
+    "mission:push": "tsx src/push-mission.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

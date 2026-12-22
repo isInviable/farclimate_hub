@@ -2,7 +2,7 @@
 
 CORDIS ingest for Connected Action (EU Mission Adaptation projects). Schema and loaders live here so the Hub can rebuild the dataset after `farclimate/connected` is deleted.
 
-**Every command that writes uses `DATABASE_URL` and bypasses RLS.** Only `cordis:push` and `cordis:create` write; `cordis:drift` and `cordis:audit` are strictly read-only.
+**Every command that writes uses `DATABASE_URL` and bypasses RLS.** Only `cordis:push`, `cordis:create`, `mission:push` and `mission:create` write; `cordis:drift` and `cordis:audit` are strictly read-only.
 
 ## Ordered commands
 
@@ -17,6 +17,19 @@ pnpm cordis:push              # the same, committed
 pnpm cordis:audit             # read-only: does the database match the XML and the catalogue CSVs
 pnpm cordis:audit-quality     # read-only: client-facing CORDIS source-quality report (shortName / VAT / web / keywords)
 ```
+
+EU Mission layer (static, see [`docs/cordis-pipeline.md`](../../docs/cordis-pipeline.md#eu-mission-layer)
+and `data/mission/README.md`):
+
+```bash
+pnpm mission:create --remote          # 03 tables + 04 RLS + 05 read views (idempotent)
+pnpm mission:push --remote --dry-run  # replace the mission_* tables in one transaction, roll back
+pnpm mission:push --remote            # the same, committed
+```
+
+Both refuse a non-local `DATABASE_URL` without `--remote`. Rehearse first with
+`pnpm mission:create:local` / `pnpm mission:push:local`, which run against the local Supabase stack
+(`docs/getting-started.md`, "Local database").
 
 `cordis:download` skips projects already on disk, so growing `sources.csv` only fetches the new
 projects. Pass `--refresh` to re-fetch everything, e.g. when CORDIS has revised existing records.
