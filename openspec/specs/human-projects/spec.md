@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+Define the `human.projects` model, owned directly by Supabase Auth users: reproducible setup, owner-only access, a default project for new users, and the guarantee that users always retain at least one project.
+
+## Requirements
 
 ### Requirement: Human project setup is bootstrap reproducible
 The system SHALL provision human-domain project infrastructure through `packages/supabase-setup` so a brand-new Supabase project can recreate the same project structure by running the setup pipeline.

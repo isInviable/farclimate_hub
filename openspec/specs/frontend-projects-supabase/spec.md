@@ -1,3 +1,7 @@
+## Purpose
+
+Define how the frontend lists, creates, updates, deletes and selects projects using Supabase `human.projects` for authenticated users, without exposing database projects to demo users.
+
 ## Requirements
 
 ### Requirement: Projects list comes from Supabase when authenticated

@@ -1,3 +1,9 @@
+## Purpose
+
+Generation of document embeddings with the Gemini Embedding API: input text composition, API parameters, result caching, and upsert into `knowledge.embeddings` during push or through a standalone script.
+
+## Requirements
+
 ### Requirement: Compose embedding input text from document fields
 
 The system SHALL compose the embedding input text by concatenating `title`, `summary`, and a truncated `fulltext` (max 6000 characters), separated by double newlines. Missing fields SHALL be treated as empty strings. The composed text SHALL be trimmed of leading/trailing whitespace.

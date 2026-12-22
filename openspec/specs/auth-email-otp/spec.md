@@ -1,8 +1,10 @@
 # Auth Email OTP
 
+## Purpose
+
 Self-service sign-up and sign-in via email OTP — the composable methods, two-step UI flow, Supabase configuration, and tabbed login/register experience.
 
----
+## Requirements
 
 ### Requirement: Users can request an OTP code by entering their email
 

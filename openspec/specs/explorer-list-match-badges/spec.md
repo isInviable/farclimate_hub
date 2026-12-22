@@ -1,8 +1,10 @@
 # Explorer list match badges
 
+## Purpose
+
 List view rows surface active search/filter context as badges beside the title.
 
----
+## Requirements
 
 ### Requirement: Row layout for title and badge region
 

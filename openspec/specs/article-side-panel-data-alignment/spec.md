@@ -1,8 +1,10 @@
 # Article side panel data alignment spec
 
+## Purpose
+
 Alignment of ArticleSidePanel.vue with the canonical SearchResult/document shape and Supabase-backed identifiers. No dependency on legacy ORAMA-only fields (e.g. local_id).
 
----
+## Requirements
 
 ### Requirement: Article side panel uses canonical document shape
 

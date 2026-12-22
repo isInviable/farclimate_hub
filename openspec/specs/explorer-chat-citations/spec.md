@@ -1,5 +1,7 @@
 # Explorer chat citations
 
+## Purpose
+
 Structured per-response citations from `POST /api/chat` for multi-article (corpus) explorer and pinboard chat, plus UI to view and open cited papers.
 
 ## Requirements

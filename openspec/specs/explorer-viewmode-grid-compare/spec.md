@@ -1,8 +1,10 @@
 # Explorer view mode: grid compare
 
+## Purpose
+
 Grid comparison in the explorer SHALL use bounded text (recipe sections and short fields), optional LLM compression, a custom-question mode, batch server API with parallel model calls, and a hard cap on how many articles are summarized per action to control token cost.
 
----
+## Requirements
 
 ### Requirement: Bounded comparison source from recipe or short fields
 

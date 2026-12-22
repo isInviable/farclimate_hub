@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+GIN indexes on the filterable array fields of `knowledge.summary`, so that array containment and overlap filters use an index, and their creation as part of the pipeline setup script.
+
+## Requirements
 
 ### Requirement: GIN indexes exist on filterable array fields
 `knowledge.summary` SHALL have GIN indexes on `sectors`, `climate_impacts`, `adaptation_approaches` and `keywords` to support efficient array containment and overlap queries (`&&`, `@>`, `<@`).

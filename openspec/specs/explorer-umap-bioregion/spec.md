@@ -1,8 +1,10 @@
 # Explorer UMAP bioregion (bubble) view
 
+## Purpose
+
 The explorer “by bioRegions” (bubble) mode SHALL show a **two-dimensional UMAP** of **search hits**, **one uniform dot per hit**, and **one dashed enclosing circle per distinct bioregion** that contains all dots for hits attributed to that region. Region labels SHALL be visible without hover. The canvas SHALL be pannable. Users SHALL focus one bioregion to dim unrelated geometry. Tooltips SHALL surface counts and per-hit bioregion lists. **Overlapping region circles** are expected: a hit with a single bioregion MAY still lie inside another region’s circle in screen space because layout is similarity-based and circles are geometric hulls, not territorial partitions.
 
----
+## Requirements
 
 ### Requirement: Bubble view replaces placeholder
 

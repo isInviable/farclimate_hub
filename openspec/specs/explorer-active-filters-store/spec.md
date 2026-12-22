@@ -1,8 +1,10 @@
 # Explorer active filters (Pinia)
 
+## Purpose
+
 Central snapshot of effective explorer sidebar filter state for use across the explorer page and result views.
 
----
+## Requirements
 
 ### Requirement: Pinia snapshot of effective UI filters
 

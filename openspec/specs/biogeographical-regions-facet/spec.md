@@ -1,10 +1,10 @@
 # Biogeographical regions facet (new capability)
 
+## Purpose
+
 Backend and data contract for faceting and filtering by EU biogeographical regions derived from `summary.geographic_characterisation.biogeographical_regions` (JSONB). No new column: derivation is done in SQL. Documents where the value could not be extracted (null or missing) are exposed as **"no-identificados"**.
 
----
-
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Biogeographical regions derived from JSONB; null/empty as "no-identificados"
 

@@ -1,3 +1,9 @@
+## Purpose
+
+Define Postgres full-text search over `knowledge.fulltext`: the trigger-maintained `fts` tsvector column, its GIN index and backfill, and the `knowledge.keyword_search` RPC function.
+
+## Requirements
+
 ### Requirement: Add tsvector column to fulltext table
 
 The system SHALL add a nullable `fts` column of type `tsvector` to the `knowledge.fulltext` table. This column stores the pre-computed full-text search index for the `fulltext` text column.

@@ -1,10 +1,10 @@
 # Platform login and demo mode
 
+## Purpose
+
 Baseline access model: demo mode for unauthenticated visitors, authenticated sessions for signed-in users, login-gated persistence actions. Demo/authenticated UI is shown in the explorer (browser) header.
 
----
-
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Demo users can access public platform flows without login
 

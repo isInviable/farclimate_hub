@@ -1,5 +1,7 @@
 # Explorer chat pin capture
 
+## Purpose
+
 Saving full chat threads and selection-based text pins from corpus chat surfaces in the explorer and pinboard.
 
 ## Requirements

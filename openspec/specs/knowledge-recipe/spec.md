@@ -1,10 +1,10 @@
 # Knowledge recipe (pipeline + database)
 
+## Purpose
+
 Standardized “Recipe” extraction from case-study text, stored per document and language in `knowledge.recipe`.
 
----
-
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Recipe table in knowledge schema
 

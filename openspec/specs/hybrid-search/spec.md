@@ -1,3 +1,9 @@
+## Purpose
+
+Define the `knowledge.hybrid_search` Postgres function, which combines keyword and semantic search using Reciprocal Ranked Fusion (RRF), including its scoring formula and the drop/truncate behavior of its artifacts.
+
+## Requirements
+
 ### Requirement: Provide hybrid_search RPC function
 
 The system SHALL create a Postgres function `knowledge.hybrid_search` that combines keyword search and semantic search using Reciprocal Ranked Fusion (RRF).

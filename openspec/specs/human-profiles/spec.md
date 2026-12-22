@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+Define the `human.profiles` model, one-to-one with Supabase Auth users: reproducible setup, metadata and preferences, owner-scoped access, and automatic creation of the profile and default project for new users.
+
+## Requirements
 
 ### Requirement: Human profile setup is bootstrap reproducible
 The system SHALL provision human-domain profile infrastructure through `packages/supabase-setup` so a brand-new Supabase project can recreate the same structure by running the setup pipeline.

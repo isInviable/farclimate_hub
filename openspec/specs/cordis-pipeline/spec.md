@@ -1,8 +1,10 @@
 # cordis-pipeline
 
+## Purpose
+
 Connected Action CORDIS ingest owned by `@farclimate/cordis`. Synced from `openspec/changes/import-cordis-pipeline-package` on 2026-09-17.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: CORDIS pipeline lives in a dedicated workspace package
 

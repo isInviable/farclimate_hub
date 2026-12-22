@@ -1,3 +1,9 @@
+## Purpose
+
+Define vector similarity search in Supabase: the pgvector extension, the `knowledge.embeddings` table and its index, and the `knowledge.match_documents` RPC function.
+
+## Requirements
+
 ### Requirement: Enable pgvector extension
 
 The system SHALL enable the `vector` Postgres extension in Supabase via a SQL migration (`CREATE EXTENSION IF NOT EXISTS vector`). This SHALL be included in the schema creation SQL files and run before the embeddings table is created.

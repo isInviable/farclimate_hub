@@ -1,8 +1,10 @@
 # Profile preferences
 
+## Purpose
+
 Composable access to `human.profiles.preferences` JSONB for authenticated users, with no-op behavior in demo mode and non-blocking writes.
 
----
+## Requirements
 
 ### Requirement: Read user preferences from profile
 
