@@ -99,26 +99,8 @@ async function main() {
   const dbThemes = await sql<{ project_id: string; theme_id: number }[]>`
     SELECT project_id::text, theme_id FROM public.project_themes
   `;
-  const dbProducts = await sql<
-    { cordis_id: string; product_category_id: number | null; title: string | null }[]
-  >`
-    SELECT pc.cordis_id, p.product_category_id, pc.title
-    FROM public.products_cordis pc
-    JOIN public.products p ON p.id = pc.product_id
-  `;
-  const dbProductProjects = await sql<{ product_cordis_id: string; project_cordis_id: string }[]>`
-    SELECT pc.cordis_id AS product_cordis_id, pr.cordis_id AS project_cordis_id
-    FROM public.product_projects pp
-    JOIN public.products_cordis pc ON pc.product_id = pp.product_id
-    JOIN public.projects_cordis pr ON pr.id = pp.project_id
-  `;
   const dbOrphans = await sql<{ check: string; n: string }[]>`
-    SELECT 'products without a project' AS check, count(*)::text AS n
-    FROM public.products p
-    WHERE p.type = 'cordis'
-      AND NOT EXISTS (SELECT 1 FROM public.product_projects pp WHERE pp.product_id = p.id)
-    UNION ALL
-    SELECT 'projects without entities', count(*)::text
+    SELECT 'projects without entities' AS check, count(*)::text AS n
     FROM public.projects_cordis pr
     WHERE NOT EXISTS (SELECT 1 FROM public.project_entities pe WHERE pe.project_id = pr.id)
     UNION ALL
@@ -129,11 +111,6 @@ async function main() {
     SELECT 'projects without themes', count(*)::text
     FROM public.projects_cordis pr
     WHERE NOT EXISTS (SELECT 1 FROM public.project_themes x WHERE x.project_id = pr.id)
-    UNION ALL
-    SELECT 'cordis products with no products_cordis detail', count(*)::text
-    FROM public.products p
-    WHERE p.type = 'cordis'
-      AND NOT EXISTS (SELECT 1 FROM public.products_cordis pc WHERE pc.product_id = p.id)
   `;
 
   const dbProjectByCordis = new Map(dbProjects.map((row) => [row.cordis_id, row]));
@@ -258,40 +235,6 @@ async function main() {
     dbThemes.map((row) => ({ project_id: row.project_id, tagId: row.theme_id })),
   );
 
-  // ---- products ---------------------------------------------------------
-  const dbProductByCordis = new Map(dbProducts.map((row) => [row.cordis_id, row]));
-  for (const product of parsed.products) {
-    const dbRow = dbProductByCordis.get(product.id);
-    if (!dbRow) {
-      problems.push({
-        check: "product missing",
-        subject: `${product.id} (${truncate(product.title, 50)})`,
-        detail: "In the XML corpus but not in products_cordis.",
-      });
-      continue;
-    }
-    if (normalise(dbRow.product_category_id) !== normalise(product.productCategoryId)) {
-      problems.push({
-        check: "product category differs",
-        subject: product.id,
-        detail: `expected ${product.productCategoryId}, database has ${dbRow.product_category_id ?? "null"}`,
-      });
-    }
-  }
-
-  const dbProductLinks = new Set(
-    dbProductProjects.map((row) => `${row.product_cordis_id}|${row.project_cordis_id}`),
-  );
-  for (const product of parsed.products) {
-    const key = `${product.id}|${product.projectId}`;
-    if (dbProductLinks.has(key)) continue;
-    problems.push({
-      check: "product-project link missing",
-      subject: key.replace("|", " / "),
-      detail: "Present in the XML corpus but not in product_projects.",
-    });
-  }
-
   // ---- render -----------------------------------------------------------
   const byCheck = new Map<string, Problem[]>();
   for (const problem of problems) {
@@ -319,7 +262,6 @@ async function main() {
         ["project-entity pairs", parsed.projectEntities.length],
         ["risk tags (catalogue CSV)", parsed.projectRisks.length],
         ["theme tags (catalogue CSV)", parsed.projectThemes.length],
-        ["publications", parsed.products.length],
       ],
     ),
     "",
@@ -333,8 +275,6 @@ async function main() {
         ["project_entities", dbProjectEntities.length],
         ["project_risks", dbRisks.length],
         ["project_themes", dbThemes.length],
-        ["products_cordis", dbProducts.length],
-        ["product_projects", dbProductProjects.length],
       ],
     ),
     "",
@@ -377,8 +317,6 @@ async function main() {
       projectEntities: parsed.projectEntities.length,
       projectRisks: parsed.projectRisks.length,
       projectThemes: parsed.projectThemes.length,
-      products: parsed.products.length,
-      unmappedProductTypeCodes: Object.fromEntries(parsed.unmappedProductTypeCodes),
     },
     database: {
       projects_cordis: dbProjects.length,
@@ -386,8 +324,6 @@ async function main() {
       project_entities: dbProjectEntities.length,
       project_risks: dbRisks.length,
       project_themes: dbThemes.length,
-      products_cordis: dbProducts.length,
-      product_projects: dbProductProjects.length,
       referential: Object.fromEntries(dbOrphans.map((row) => [row.check, Number(row.n)])),
     },
     problemCount: problems.length,

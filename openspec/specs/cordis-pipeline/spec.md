@@ -36,7 +36,7 @@ The default input SHALL be a committed `data/sources.csv` copied from the old pr
 
 ### Requirement: Parse emits CSVs keyed by CORDIS ids
 
-Parse SHALL read downloaded XML and write CSVs for projects, entities, project-entity links, CORDIS products, project-risk and project-theme links, and aux taxonomies. Project and entity identifiers in CSV SHALL be the CORDIS numeric ids (text), not UUIDs. Risks and themes SHALL continue to be derived from the existing keyword lists in the old parser (Mission catalogue legend), not from CORDIS structured fields.
+Parse SHALL read downloaded XML and write CSVs for projects, entities, project-entity links, project-risk and project-theme links, and aux taxonomies. Project and entity identifiers in CSV SHALL be the CORDIS numeric ids (text), not UUIDs. Risks and themes SHALL continue to be derived from the existing keyword lists in the old parser (Mission catalogue legend), not from CORDIS structured fields. Parse SHALL NOT emit CORDIS publications (products).
 
 #### Scenario: Parser no longer depends on `downloadsnew`
 
@@ -48,9 +48,9 @@ Parse SHALL read downloaded XML and write CSVs for projects, entities, project-e
 - **WHEN** parse finishes
 - **THEN** `project_risks.csv` and `project_themes.csv` exist, and project CSV does not require `risks` / `themes` text columns that the live table no longer has
 
-### Requirement: Schema SQL matches the live UUID product model
+### Requirement: Schema SQL matches the live UUID model
 
-Schema SQL SHALL create, if missing, the Connected Action tables in `public` with UUID primary keys and separate `cordis_id` text unique keys where the live database uses them, plus the product catalogue split (`products`, `products_cordis`, `products_custom`, `product_projects`, `aux_product_categories`). SQL SHALL use `CREATE TABLE IF NOT EXISTS` and SHALL NOT `DROP` existing tables.
+Schema SQL SHALL create, if missing, the Connected Action tables in `public` with UUID primary keys and separate `cordis_id` text unique keys where the live database uses them. It SHALL NOT define the retired product tables (`products`, `products_cordis`, `products_custom`, `product_projects`, `aux_product_categories`). SQL SHALL use `CREATE TABLE IF NOT EXISTS` and SHALL NOT `DROP` existing tables.
 
 #### Scenario: Fresh local database can be created without dropping CORDIS tables
 
@@ -62,24 +62,24 @@ Schema SQL SHALL create, if missing, the Connected Action tables in `public` wit
 - **WHEN** `cordis:create` runs on a database that already has these tables
 - **THEN** existing rows are not deleted by the create command
 
-### Requirement: Upsert load preserves UUIDs and custom products
+### Requirement: Upsert load preserves UUIDs
 
-Push SHALL upsert from CSVs using `cordis_id` as the natural key for projects, entities, and CORDIS products. Existing UUID `id` values SHALL be reused on conflict. Join tables for projects present in the current source list MAY be replaced for those projects only. Rows in `products_custom` SHALL NOT be deleted by push.
+Push SHALL upsert from CSVs using `cordis_id` as the natural key for projects and entities. Existing UUID `id` values SHALL be reused on conflict. Join tables for projects present in the current source list MAY be replaced for those projects only. Push, audit and drift SHALL NOT read or write the retired product tables, so they keep working once those tables are dropped.
 
 #### Scenario: Re-push keeps project UUIDs
 
 - **WHEN** a project with `cordis_id = '101112860'` already exists with a UUID primary key and push runs again
 - **THEN** that UUID is unchanged and scalar CORDIS fields are updated from XML
 
-#### Scenario: Custom products survive a CORDIS refresh
+#### Scenario: Pipeline works without the product tables
 
-- **WHEN** `products_custom` contains editorially added rows
-- **THEN** after `cordis:push` those rows still exist
+- **WHEN** the retired product tables do not exist in the database
+- **THEN** `cordis:push`, `cordis:audit` and `cordis:drift` complete without querying them
 
 #### Scenario: Loader does not DROP tables
 
 - **WHEN** push runs
-- **THEN** it does not execute `DROP TABLE` on CORDIS or product tables
+- **THEN** it does not execute `DROP TABLE` on CORDIS tables
 
 ### Requirement: Public read and connected-admin write policies exist in SQL
 

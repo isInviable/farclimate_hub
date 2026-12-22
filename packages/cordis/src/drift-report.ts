@@ -1,10 +1,7 @@
-import { readdir, readFile } from "node:fs/promises";
-import { resolve } from "node:path";
-import { XMLParser } from "fast-xml-parser";
+import { readFile } from "node:fs/promises";
 import { sql } from "./config.js";
 import {
   DEFAULT_AUDIT_DIR,
-  DEFAULT_DOWNLOADS_DIR,
   DEFAULT_SOURCES_PATH,
   getArgValue,
 } from "./paths.js";
@@ -12,8 +9,6 @@ import { markdownTable, nowStamp, truncate, writeTextReport } from "./report.js"
 import { normaliseType, readExpectedPolicies, readExpectedSchema } from "./schema-expectation.js";
 import {
   ENTITY_TYPES,
-  PRODUCT_TYPE_LOOKUP,
-  PRODUCT_TYPES,
   RISKS,
   THEMES,
 } from "./taxonomy.js";
@@ -26,16 +21,11 @@ const CORDIS_TABLES = [
   "aux_climate_risks",
   "aux_themes",
   "aux_entity_types",
-  "aux_product_categories",
   "projects_cordis",
   "entities_cordis",
   "project_entities",
   "project_risks",
   "project_themes",
-  "products",
-  "products_cordis",
-  "products_custom",
-  "product_projects",
 ];
 
 type Severity = "BLOCKS_PUSH" | "LIVE_IS_BETTER" | "REPO_IS_BETTER" | "INFO";
@@ -53,7 +43,7 @@ const SEVERITY_ORDER: Severity[] = ["BLOCKS_PUSH", "LIVE_IS_BETTER", "REPO_IS_BE
 /**
  * Collapses findings that repeat verbatim across tables into one row listing the
  * affected subjects, so a schema-wide difference reads as one decision rather
- * than thirteen.
+ * than one per table.
  */
 function groupFindings(findings: Finding[]): Finding[] {
   const buckets = new Map<string, Finding[]>();
@@ -97,55 +87,8 @@ function normaliseDefault(value: string | null): string {
     .replace(/\s+/g, " ");
 }
 
-async function collectUnmappedProductCodes(downloadsDir: string) {
-  const parser = new XMLParser({
-    ignoreAttributes: false,
-    attributeNamePrefix: "",
-    removeNSPrefix: true,
-    trimValues: true,
-  });
-  const toArray = (value: unknown) =>
-    !value ? [] : Array.isArray(value) ? value : [value as Record<string, unknown>];
-
-  const counts = new Map<string, number>();
-  let files: string[] = [];
-  try {
-    files = (await readdir(downloadsDir)).filter((file) => file.endsWith(".xml"));
-  } catch {
-    return { counts, files: 0 };
-  }
-
-  for (const file of files) {
-    const xml = await readFile(resolve(downloadsDir, file), "utf8");
-    const project = (parser.parse(xml) as { project?: Record<string, unknown> }).project;
-    const associations = (project?.relations as Record<string, unknown> | undefined)
-      ?.associations as Record<string, unknown> | undefined;
-
-    for (const result of toArray(associations?.result)) {
-      const categories = toArray(
-        (
-          (result.relations as Record<string, unknown> | undefined)?.categories as
-            | Record<string, unknown>
-            | undefined
-        )?.category,
-      );
-      if (!categories.some((category) => category.code === "publication")) continue;
-
-      const typeCategory = categories.find(
-        (category) => String(category.classification ?? "").toLowerCase() === "projectpublication",
-      );
-      const code = String(typeCategory?.code ?? "").toUpperCase();
-      const key = code || "(no type code)";
-      counts.set(key, (counts.get(key) ?? 0) + 1);
-    }
-  }
-
-  return { counts, files: files.length };
-}
-
 async function main() {
   const outDir = getArgValue("--outDir") ?? DEFAULT_AUDIT_DIR;
-  const downloadsDir = getArgValue("--downloadsDir") ?? DEFAULT_DOWNLOADS_DIR;
   const sourcesPath = getArgValue("--sources") ?? DEFAULT_SOURCES_PATH;
   const stamp = nowStamp();
   const findings: Finding[] = [];
@@ -252,25 +195,12 @@ async function main() {
   const liveAuxThemes = await sql<{ id: number; name: string }[]>`
     SELECT id, name FROM public.aux_themes ORDER BY id
   `;
-  const liveAuxProductCategories = await sql<{ id: number; name: string }[]>`
-    SELECT id, name FROM public.aux_product_categories ORDER BY id
-  `;
   const liveAuxEntityTypes = await sql<{ id: number; name: string }[]>`
     SELECT id, name FROM public.aux_entity_types ORDER BY id
   `;
   const liveProjects = await sql<{ cordis_id: string; acronym: string | null }[]>`
     SELECT cordis_id, acronym FROM public.projects_cordis ORDER BY cordis_id
   `;
-  const liveProductCategoryByCode = await sql<
-    { type_code: string | null; product_category_id: number | null; n: string }[]
-  >`
-    SELECT pc.type_code, p.product_category_id, count(*)::text AS n
-    FROM public.products_cordis pc
-    JOIN public.products p ON p.id = pc.product_id
-    GROUP BY pc.type_code, p.product_category_id
-    ORDER BY pc.type_code
-  `;
-
   // ---- columns ------------------------------------------------------------
   type LiveColumn = (typeof liveColumns)[number];
   const liveColumnsByTable = new Map<string, LiveColumn[]>();
@@ -625,12 +555,6 @@ async function main() {
 
   compareAux("climate risks", liveAuxRisks, RISKS, "taxonomy.ts RISKS");
   compareAux("themes", liveAuxThemes, THEMES, "taxonomy.ts THEMES");
-  compareAux(
-    "product categories",
-    liveAuxProductCategories,
-    PRODUCT_TYPES.map(({ id, name }) => ({ id, name })),
-    "taxonomy.ts PRODUCT_TYPES",
-  );
 
   const codeEntityTypeNames = new Set(ENTITY_TYPES.map((type) => type.name));
   for (const row of liveAuxEntityTypes) {
@@ -670,66 +594,6 @@ async function main() {
     });
   }
 
-  // ---- product type code mapping ----------------------------------------
-  const { counts: xmlCodeCounts, files: xmlFileCount } = await collectUnmappedProductCodes(
-    downloadsDir,
-  );
-  const liveCategoryByCode = new Map<string, string>();
-  for (const row of liveProductCategoryByCode) {
-    const code = (row.type_code ?? "").toUpperCase() || "(no type code)";
-    const existing = liveCategoryByCode.get(code);
-    const entry = `${row.product_category_id ?? "null"} (${row.n} rows)`;
-    liveCategoryByCode.set(code, existing ? `${existing}, ${entry}` : entry);
-  }
-
-  // Which category the database currently holds for the bulk of a code's rows,
-  // so a changed mapping is visible before the loader moves those rows.
-  const dominantLiveCategoryByCode = new Map<string, { categoryId: number | null; rows: number }>();
-  for (const row of liveProductCategoryByCode) {
-    const code = (row.type_code ?? "").toUpperCase() || "(no type code)";
-    const rows = Number(row.n);
-    const current = dominantLiveCategoryByCode.get(code);
-    if (!current || rows > current.rows) {
-      dominantLiveCategoryByCode.set(code, { categoryId: row.product_category_id, rows });
-    }
-  }
-
-  const productCodeRows: (string | number)[][] = [];
-  for (const [code, count] of [...xmlCodeCounts.entries()].sort((a, b) => b[1] - a[1])) {
-    const mapped = PRODUCT_TYPE_LOOKUP.get(code);
-    productCodeRows.push([
-      code,
-      count,
-      mapped ? `${mapped.id} (${mapped.name})` : "unmapped -> fallback",
-      liveCategoryByCode.get(code) ?? "not loaded yet",
-    ]);
-
-    if (!mapped) {
-      findings.push({
-        severity: "LIVE_IS_BETTER",
-        area: "product type",
-        subject: code,
-        detail: `${count} publication(s) in the XML corpus with no PRODUCT_TYPES mapping.`,
-        action:
-          "Confirm the intended category, then add the code to taxonomy.ts PRODUCT_TYPES; it currently falls back.",
-      });
-      continue;
-    }
-
-    const dominant = dominantLiveCategoryByCode.get(code);
-    if (dominant && dominant.categoryId !== null && dominant.categoryId !== mapped.id) {
-      findings.push({
-        severity: "REPO_IS_BETTER",
-        area: "product type",
-        subject: code,
-        detail:
-          `taxonomy.ts now maps this code to category ${mapped.id} ("${mapped.name}"), but ${dominant.rows} ` +
-          `existing row(s) sit in category ${dominant.categoryId}. The next push will move them.`,
-        action: "Confirm the new mapping is the intended one; the push change log lists every moved row.",
-      });
-    }
-  }
-
   // ---- render -----------------------------------------------------------
   const grouped = groupFindings(findings);
   const bySeverity = new Map<Severity, Finding[]>(
@@ -743,7 +607,6 @@ async function main() {
     "so manual Supabase console edits can be confirmed and folded back into the scripts before a refresh.",
     "",
     `- Tables inspected: **${CORDIS_TABLES.length}**`,
-    `- XML files scanned for publication type codes: **${xmlFileCount}**`,
     `- Projects in \`sources.csv\`: **${sourceIds.length}**, in the database: **${liveProjects.length}**`,
     "",
     "## Summary",
@@ -772,16 +635,6 @@ async function main() {
         "",
       ];
     }),
-    "## CORDIS publication type codes",
-    "",
-    "How each code in the XML corpus maps today, next to what the database currently stores for it.",
-    "",
-    markdownTable(
-      ["type code", "publications in XML", "taxonomy.ts mapping", "current database categories"],
-      productCodeRows,
-      "_no publications found_",
-    ),
-    "",
   ].join("\n");
 
   const jsonPath = await writeTextReport(
@@ -800,7 +653,6 @@ async function main() {
           ]),
         ),
         findings,
-        productCodes: productCodeRows,
       },
       null,
       2,

@@ -4,7 +4,7 @@ import { parse } from "csv-parse/sync";
 import { sql } from "./config.js";
 import { DEFAULT_AUDIT_DIR, DEFAULT_CSV_DIR, getArgValue, hasFlag } from "./paths.js";
 import { markdownTable, nowStamp, truncate, writeCsvReport, writeTextReport } from "./report.js";
-import { DEFAULT_PRODUCT_CATEGORY_ID, FALLBACK_ENTITY_TYPE_NAME } from "./taxonomy.js";
+import { FALLBACK_ENTITY_TYPE_NAME } from "./taxonomy.js";
 
 type CsvRow = Record<string, string>;
 type Tx = typeof sql;
@@ -190,26 +190,6 @@ function buildEntityRow(row: CsvRow, activityTypeId: number) {
   };
 }
 
-const PRODUCT_CORDIS_COLUMNS = [
-  "product_id",
-  "cordis_id",
-  "title",
-  "details_authors",
-  "details_journal_number",
-  "details_journal_title",
-  "details_published_pages",
-  "details_published_year",
-  "details_publisher",
-  "type_code",
-  "type_title",
-  "product_type_id",
-  "product_type_name",
-  "sub_type_code",
-  "sub_type_title",
-  "doi",
-  "issn",
-] as const;
-
 // ---------------------------------------------------------------------------
 
 async function main() {
@@ -221,13 +201,11 @@ async function main() {
   const projects = readCsv(csvDir, "projects_cordis.csv");
   const entities = readCsv(csvDir, "entities_cordis.csv");
   const projectEntities = readCsv(csvDir, "project_entities.csv");
-  const products = readCsv(csvDir, "products_cordis.csv");
   const projectRisks = readCsv(csvDir, "project_risks.csv");
   const projectThemes = readCsv(csvDir, "project_themes.csv");
   const auxRisks = readCsv(csvDir, "aux_climate_risks.csv");
   const auxThemes = readCsv(csvDir, "aux_themes.csv");
   const auxEntityTypes = readCsv(csvDir, "aux_entity_types.csv");
-  const auxProductCategories = readCsv(csvDir, "aux_product_categories.csv");
 
   if (projects.length === 0) {
     throw new Error(
@@ -237,7 +215,7 @@ async function main() {
 
   console.log(
     `Loading ${projects.length} projects, ${entities.length} entities, ` +
-      `${projectEntities.length} project-entity links, ${products.length} products, ` +
+      `${projectEntities.length} project-entity links, ` +
       `${projectRisks.length} risk tags, ${projectThemes.length} theme tags` +
       `${dryRun ? " (DRY RUN, will roll back)" : ""}`,
   );
@@ -280,17 +258,6 @@ async function main() {
         return tx`
           INSERT INTO public.aux_entity_types ${tx(rows, "name")}
           ON CONFLICT (name) DO NOTHING
-        `;
-      });
-
-      await inChunks(auxProductCategories, (chunk) => {
-        const rows = chunk.map((row) => ({
-          id: toIntegerOrNull(row.id),
-          name: emptyToNull(row.name),
-        }));
-        return tx`
-          INSERT INTO public.aux_product_categories ${tx(rows, "id", "name")}
-          ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name
         `;
       });
 
@@ -611,158 +578,8 @@ async function main() {
         `,
       );
 
-      // ---- products ------------------------------------------------------
-      const productRows = products.flatMap((row) => {
-        const cordisId = emptyToNull(row.id);
-        if (!cordisId) {
-          skipped.push(`product with empty id skipped (project ${row.projectId})`);
-          return [];
-        }
-        // products.product_category_id is NOT NULL, so never send null here.
-        const categoryId =
-          toIntegerOrNull(row.productCategoryId) ??
-          toIntegerOrNull(row.productTypeId) ??
-          DEFAULT_PRODUCT_CATEGORY_ID;
-        return [{ csv: row, cordisId, categoryId }];
-      });
-
-      const productCordisIds = productRows.map((row) => row.cordisId);
-      if (productCordisIds.length > 0) {
-        const existingProducts = await tx<
-          { cordis_id: string; product_category_id: number | null }[]
-        >`
-          SELECT cordis_id, product_category_id
-          FROM public.products
-          WHERE cordis_id IN ${tx(productCordisIds)}
-        `;
-        const existingCategoryByCordis = new Map(
-          existingProducts.map((row) => [row.cordis_id, row.product_category_id]),
-        );
-        for (const row of productRows) {
-          if (!existingCategoryByCordis.has(row.cordisId)) continue;
-          const before = existingCategoryByCordis.get(row.cordisId);
-          if (normaliseForCompare(before) === normaliseForCompare(row.categoryId)) continue;
-          fieldChanges.push({
-            table: "products",
-            cordis_id: row.cordisId,
-            label: truncate(row.csv.title ?? "", 60),
-            column: "product_category_id",
-            before: normaliseForCompare(before),
-            after: String(row.categoryId),
-          });
-        }
-      }
-
-      await inChunks(productRows, (chunk) => {
-        const rows = chunk.map((row) => ({
-          cordis_id: row.cordisId,
-          type: "cordis",
-          product_category_id: row.categoryId,
-        }));
-        return tx`
-          INSERT INTO public.products ${tx(rows, "cordis_id", "type", "product_category_id")}
-          ON CONFLICT (cordis_id) DO UPDATE SET
-            product_category_id = EXCLUDED.product_category_id
-        `;
-      });
-
-      const productIdRows = await tx<{ id: string; cordis_id: string }[]>`
-        SELECT id::text, cordis_id FROM public.products WHERE cordis_id IS NOT NULL
-      `;
-      const productUuidByCordis = new Map(productIdRows.map((r) => [r.cordis_id, r.id]));
-
-      const productCordisRows = productRows.flatMap(({ csv, cordisId }) => {
-        const productId = productUuidByCordis.get(cordisId);
-        if (!productId) {
-          skipped.push(`product ${cordisId}: uuid lookup failed after upsert`);
-          return [];
-        }
-        return [
-          {
-            product_id: productId,
-            cordis_id: cordisId,
-            title: emptyToNull(csv.title),
-            details_authors: emptyToNull(csv.detailsAuthors),
-            details_journal_number: emptyToNull(csv.detailsJournalNumber),
-            details_journal_title: emptyToNull(csv.detailsJournalTitle),
-            details_published_pages: emptyToNull(csv.detailsPublishedPages),
-            details_published_year: emptyToNull(csv.detailsPublishedYear),
-            details_publisher: emptyToNull(csv.detailsPublisher),
-            type_code: emptyToNull(csv.typeCode),
-            type_title: emptyToNull(csv.typeTitle),
-            product_type_id: toIntegerOrNull(csv.productTypeId),
-            product_type_name: emptyToNull(csv.productTypeName),
-            sub_type_code: emptyToNull(csv.subTypeCode),
-            sub_type_title: emptyToNull(csv.subTypeTitle),
-            doi: emptyToNull(csv.doi),
-            issn: emptyToNull(csv.issn),
-          },
-        ];
-      });
-
-      await inChunks(productCordisRows, (chunk) =>
-        tx`
-          INSERT INTO public.products_cordis ${tx(chunk, ...PRODUCT_CORDIS_COLUMNS)}
-          ON CONFLICT (product_id) DO UPDATE SET
-            cordis_id = EXCLUDED.cordis_id,
-            title = EXCLUDED.title,
-            details_authors = EXCLUDED.details_authors,
-            details_journal_number = EXCLUDED.details_journal_number,
-            details_journal_title = EXCLUDED.details_journal_title,
-            details_published_pages = EXCLUDED.details_published_pages,
-            details_published_year = EXCLUDED.details_published_year,
-            details_publisher = EXCLUDED.details_publisher,
-            type_code = EXCLUDED.type_code,
-            type_title = EXCLUDED.type_title,
-            product_type_id = EXCLUDED.product_type_id,
-            product_type_name = EXCLUDED.product_type_name,
-            sub_type_code = EXCLUDED.sub_type_code,
-            sub_type_title = EXCLUDED.sub_type_title,
-            doi = EXCLUDED.doi,
-            issn = EXCLUDED.issn
-        `,
-      );
-
-      // Re-link only the publications in this batch. Deleting by project instead
-      // would strip the links of publications CORDIS has since withdrawn,
-      // leaving unreachable rows behind; those are reported below instead.
-      const incomingProductUuids = productRows.flatMap(({ cordisId }) => {
-        const productId = productUuidByCordis.get(cordisId);
-        return productId ? [productId] : [];
-      });
-      await inChunks(incomingProductUuids, (chunk) =>
-        tx`DELETE FROM public.product_projects WHERE product_id IN ${tx(chunk)}`,
-      );
-
-      const productProjectRows = productRows.flatMap(({ csv, cordisId }) => {
-        const productId = productUuidByCordis.get(cordisId);
-        const projectId = projectUuidByCordis.get(csv.projectId);
-        if (!productId || !projectId) return [];
-        return [{ product_id: productId, project_id: projectId }];
-      });
-      await inChunks(productProjectRows, (chunk) =>
-        tx`
-          INSERT INTO public.product_projects ${tx(chunk, "product_id", "project_id")}
-          ON CONFLICT (product_id, project_id) DO NOTHING
-        `,
-      );
-
       // Rows the previous batch loaded that this one no longer mentions. The
       // loader never deletes catalogue data, so they are listed for a human.
-      const staleProducts = await tx<{ cordis_id: string; title: string | null }[]>`
-        SELECT pc.cordis_id, pc.title
-        FROM public.products_cordis pc
-        JOIN public.products p ON p.id = pc.product_id
-        WHERE p.type = 'cordis'
-          AND pc.cordis_id NOT IN ${tx(productCordisIds.length ? productCordisIds : [""])}
-      `;
-      for (const row of staleProducts) {
-        stale.push(
-          `publication ${row.cordis_id} ("${truncate(row.title ?? "", 60)}") is in the database but ` +
-            "no longer in the CORDIS corpus; kept with its existing project link",
-        );
-      }
-
       const staleEntities = await tx<{ cordis_id: string; short_name: string | null }[]>`
         SELECT e.cordis_id, e.short_name
         FROM public.entities_cordis e
@@ -781,10 +598,6 @@ async function main() {
         UNION ALL SELECT 'project_entities', count(*)::text FROM public.project_entities
         UNION ALL SELECT 'project_risks', count(*)::text FROM public.project_risks
         UNION ALL SELECT 'project_themes', count(*)::text FROM public.project_themes
-        UNION ALL SELECT 'products', count(*)::text FROM public.products
-        UNION ALL SELECT 'products_cordis', count(*)::text FROM public.products_cordis
-        UNION ALL SELECT 'products_custom', count(*)::text FROM public.products_custom
-        UNION ALL SELECT 'product_projects', count(*)::text FROM public.product_projects
       `;
 
       // The Connected dashboard shows each source's cut-off date (data_sources, created

@@ -7,8 +7,8 @@ The Hub is a Nuxt 3 + Supabase platform with three product blocks:
 | Block | What it is | Where it lives |
 | --- | --- | --- |
 | **Explorer** | Climate-ADAPT case studies: search, filters, pinboards, chat, artifacts | `pipeline/` → `packages/db/` → `apps/web` (`/explorer`) |
-| **Connected Action** | CORDIS Mission Adaptation catalogue: projects, organisations, products, dashboards | `packages/cordis/` → `public.*_cordis` tables → `apps/web` (`/connected`) |
-| **Admin** | Manual edits to Connected Action aux tables and products | `apps/web/app/pages/admin/` (gated by `connected_admin`) |
+| **Connected Action** | CORDIS Mission Adaptation catalogue: projects, organisations, dashboards | `packages/cordis/` → `public.*_cordis` tables → `apps/web` (`/connected`) |
+| **Admin** | Manual edits to Connected Action projects, entities and aux tables | `apps/web/app/pages/admin/` (gated by `connected_admin`) |
 
 Both pipelines write to the same hosted Supabase project. Explorer data lives in the `knowledge` and `human` schemas. Connected Action data lives in `public` (`projects_cordis`, `entities_cordis`, …).
 
