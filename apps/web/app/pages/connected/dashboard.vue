@@ -688,7 +688,7 @@ const statStripItems = computed(() => [
   },
   {
     type: "Institutions",
-    label: t("connectedViews.common.institutions"),
+    label: t("connectedViews.common.entities"),
     value: totalEntities.value,
     accent: "#1e63a2",
     items: processedData.value.entities,
