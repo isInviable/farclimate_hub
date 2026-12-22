@@ -96,10 +96,10 @@
   "connected": {
     "index": {
       "metaTitle": "Connected Action",
-      "metaDescription": "Browse the EU Climate Adaptation Mission network of projects and organisations across four interactive views.",
+      "metaDescription": "Browse the EU Climate Adaptation Mission network of projects and organisations across six interactive views.",
       "kicker": ["Explore", "the ecosystem of the"],
       "title": ["EU Climate Adaptation", "Mission"],
-      "heroIntro": "Browse the network of projects and organisations shaping climate adaptation across Europe. Four lenses reveal how Mission-funded initiatives connect across topics, places and partnerships.",
+      "heroIntro": "Browse the network of projects and organisations shaping climate adaptation across Europe. Six lenses reveal how Mission-funded initiatives connect across topics, places and partnerships.",
       "stats": {
         "projects": "projects",
         "entities": "entities",
@@ -146,6 +146,26 @@
             "Semantic 2-D layout",
             "Thematic clusters",
             "Size = entities involved"
+          ]
+        },
+        "territories": {
+          "title": "Territories",
+          "lede": "What the Mission is doing in each place.",
+          "body": "Pick a place: which regions and local authorities have signed the Charter, which work with Mission projects as demonstrators, replicators or research partners, which receive technical assistance, and which local organisations are partners in Mission projects.",
+          "shows": [
+            "Where the Mission is active (map)",
+            "Place profile: projects, Charter Signatories, local organisations",
+            "Flows and three layers side by side"
+          ]
+        },
+        "links": {
+          "title": "Research ↔ demonstration",
+          "lede": "Where research and demonstration projects meet.",
+          "body": "Organisations that take part in both research (RIA) and demonstration (IA) Mission projects, and regions where both work. It looks in the data for the links the 2026 assessment of the Missions asks for.",
+          "shows": [
+            "RIA × IA matrix of shared partners and regions",
+            "Bridge organisations",
+            "Research projects without a link"
           ]
         }
       }

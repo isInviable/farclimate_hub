@@ -19,7 +19,9 @@ schemas = ["public", "graphql_public"]
 extra_search_path = ["public", "extensions"]
 # The maximum number of rows returns from a view, table, or stored procedure. Limits payload size
 # for accidental or malicious requests.
-max_rows = 1000
+# The hosted project returns more than 1000 rows per request (project_entities: all 1632),
+# and the Connected pages read whole tables, so the local default of 1000 would truncate them.
+max_rows = 10000
 
 [api.tls]
 # Enable HTTPS endpoints locally using a self-signed certificate.

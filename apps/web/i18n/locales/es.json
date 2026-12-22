@@ -96,10 +96,10 @@
   "connected": {
     "index": {
       "metaTitle": "Acción Conectada",
-      "metaDescription": "Explora la red de proyectos y organizaciones de la Misión de Adaptación Climática de la UE en cuatro vistas interactivas.",
+      "metaDescription": "Explora la red de proyectos y organizaciones de la Misión de Adaptación Climática de la UE en seis vistas interactivas.",
       "kicker": ["Explora", "el ecosistema de la"],
       "title": ["Misión de Adaptación Climática", "de la UE"],
-      "heroIntro": "Navega por la red de proyectos y organizaciones que impulsan la adaptación climática en Europa. Cuatro perspectivas muestran cómo se conectan las iniciativas financiadas por la Misión en temas, lugares y alianzas.",
+      "heroIntro": "Navega por la red de proyectos y organizaciones que impulsan la adaptación climática en Europa. Seis perspectivas muestran cómo se conectan las iniciativas financiadas por la Misión en temas, lugares y alianzas.",
       "stats": {
         "projects": "proyectos",
         "entities": "entidades",
@@ -146,6 +146,26 @@
             "Disposición semántica 2D",
             "Agrupaciones temáticas",
             "Tamaño = entidades implicadas"
+          ]
+        },
+        "territories": {
+          "title": "Territorios",
+          "lede": "Qué hace la Misión en cada lugar.",
+          "body": "Elige un lugar: qué regiones y autoridades locales han firmado la Charter, cuáles trabajan con proyectos de la Misión como demostradoras, replicadoras o socias de investigación, cuáles reciben asistencia técnica y qué organizaciones locales son socias de proyectos de la Misión.",
+          "shows": [
+            "Dónde está activa la Misión (mapa)",
+            "Ficha del lugar: proyectos, firmantes de la Charter, organizaciones locales",
+            "Flujos y tres capas lado a lado"
+          ]
+        },
+        "links": {
+          "title": "Investigación ↔ demostración",
+          "lede": "Dónde se encuentran los proyectos de investigación y los de demostración.",
+          "body": "Organizaciones que participan a la vez en proyectos de investigación (RIA) y de demostración (IA) de la Misión, y regiones donde trabajan ambos. Busca en los datos los vínculos que pide la evaluación de las Misiones de 2026.",
+          "shows": [
+            "Matriz RIA × IA de socios y regiones compartidos",
+            "Organizaciones puente",
+            "Proyectos de investigación sin vínculo"
           ]
         }
       }

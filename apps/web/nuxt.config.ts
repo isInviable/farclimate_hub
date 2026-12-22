@@ -36,6 +36,10 @@ export default defineNuxtConfig({
       pathPrefix: false
     },
     {
+      path: '~/components/mission',
+      pathPrefix: false
+    },
+    {
       path: '~/components/global',
       pathPrefix: false
     },

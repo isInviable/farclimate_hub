@@ -2,14 +2,23 @@
 -- so the web repository can read each one with a single select. They also derive the values
 -- that would go stale if stored: whether a project is ongoing, and projects per territory.
 --
+-- Keys: every project and entity reference is the projects_cordis / entities_cordis uuid, the
+-- same id the CORDIS tables and the web app's indexes use; the CORDIS identifiers come alongside.
+--
 -- security_invoker: the views run with the caller's rights, so the base tables' RLS applies.
--- Idempotent (create or replace). Safe against the hosted project: `pnpm mission:create`.
+-- Idempotent: views hold no data, so each is dropped and recreated (create or replace cannot
+-- change a view's columns). Safe against the hosted project: `pnpm mission:create`.
 
 set client_min_messages = warning;
 
+drop view if exists public.mission_projects_v;
+drop view if exists public.mission_territories_v;
+drop view if exists public.mission_project_territories_v;
+drop view if exists public.mission_actors_v;
+
 -- MissionProject. lifecycle comes from the live CORDIS dates; project_id is the uuid in
 -- projects_cordis, cordis_id the identifier the Lab's code joins on.
-create or replace view public.mission_projects_v
+create view public.mission_projects_v
 with (security_invoker = true) as
 select
   m.project_id,
@@ -40,7 +49,7 @@ from public.mission_projects m
 join public.projects_cordis p on p.id = m.project_id;
 
 -- MissionTerritory, with n_projects counted from the links (MIP4Adapt counts as one).
-create or replace view public.mission_territories_v
+create view public.mission_territories_v
 with (security_invoker = true) as
 select
   t.id,
@@ -59,13 +68,13 @@ select
   t.lon
 from public.mission_territories t;
 
--- ProjectTerritory. project_id is the CORDIS identifier, or the programme name for
--- MIP4Adapt, as in the Lab; project_uuid is the projects_cordis uuid (null for MIP4Adapt).
-create or replace view public.mission_project_territories_v
+-- ProjectTerritory. project_id is the projects_cordis uuid, or the programme name for
+-- MIP4Adapt (not a CORDIS project); cordis_id is null for MIP4Adapt.
+create view public.mission_project_territories_v
 with (security_invoker = true) as
 select
-  coalesce(p.cordis_id, pt.programme) as project_id,
-  pt.project_id as project_uuid,
+  coalesce(pt.project_id::text, pt.programme) as project_id,
+  p.cordis_id,
   pt.territory_id,
   pt.code,
   pt.code_system,
@@ -79,7 +88,7 @@ left join public.projects_cordis p on p.id = pt.project_id;
 -- Actor, with its links rebuilt as arrays. cordis_ids are CORDIS identifiers (what the
 -- Lab's code matches), entity_ids the entities_cordis uuids, cordis_types the entity types
 -- as they are now in the live catalogue.
-create or replace view public.mission_actors_v
+create view public.mission_actors_v
 with (security_invoker = true) as
 select
   a.id,

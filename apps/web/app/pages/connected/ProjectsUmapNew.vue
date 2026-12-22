@@ -15,7 +15,8 @@
           <USkeleton class="h-full w-full" />
         </div>
 
-        <div v-else class="absolute inset-0">
+        <!-- plot area stops where the legend panel starts so bubbles never sit under it -->
+        <div v-else class="absolute inset-y-0 left-0 right-0 md:right-[312px]">
           <UmapProjectsNew
             :projects="projectItems"
             :years="yearsRange"
@@ -23,6 +24,8 @@
             :theme-circles="themeItems"
             :category-mode="categoryMode"
             :active-category="activeCategory"
+            :color-by-type="colorByType"
+            :selected-types="selectedTypes"
             @select-project="openProject"
           />
         </div>
@@ -34,19 +37,48 @@
         />
         <CaEntityDetailModal v-model:open="isEntityOpen" :entity-id="entityId" />
 
-        <!-- bubble-size legend -->
-        <div class="absolute bottom-3 left-3 z-10 border border-neutral-darkest bg-neutral-lightest p-3">
-          <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">BUBBLE SIZE = FUNDING</span>
-          <div class="flex items-end gap-3">
-            <span v-for="b in [6, 11, 16]" :key="b" class="flex flex-col items-center gap-1">
-              <span class="block rounded-full border-2 border-neutral-darkest bg-neutral-lightest" :style="{ width: `${b * 2}px`, height: `${b * 2}px` }" />
-            </span>
-            <span class="font-mono text-2xs text-neutral-dark">low → high</span>
-          </div>
-        </div>
-
         <!-- category clusters (floating panel) -->
         <div class="absolute right-3 top-3 z-10 max-h-[calc(100%-24px)] w-[280px] overflow-y-auto border border-neutral-darkest bg-neutral-lightest">
+          <!-- EU Mission project type -->
+          <header class="flex items-center gap-2 border-b border-neutral-darkest px-4 py-3">
+            <span class="font-mono text-xs font-bold tracking-[0.06em]">MISSION PROJECT TYPE</span>
+            <CaHelp title="Project type" align="right" :w="280">
+              Classification used by the EU Mission on Adaptation (Barometer, Appendix 4): research (RIA),
+              demonstration (IA), technical support with cascade funding, and coordination (CSA).
+              Click a type to highlight it; click again to clear.
+            </CaHelp>
+          </header>
+          <div class="flex flex-col gap-1.5 border-b border-neutral-darkest p-4">
+            <button
+              v-for="t in typeItems"
+              :key="t.code"
+              type="button"
+              class="flex items-center gap-2.5 text-left transition-opacity"
+              :class="selectedTypes.length && !selectedTypes.includes(t.code) ? 'opacity-40' : ''"
+              @click="toggleType(t.code)"
+            >
+              <span class="h-3 w-3 shrink-0" :style="{ background: colorByType ? t.color : '#1E63A2' }" />
+              <span class="font-mono text-[11px] text-neutral-darkest">{{ t.code }} · {{ t.short }}</span>
+              <span class="ml-auto font-mono text-[11px] text-neutral-dark">{{ t.count }}</span>
+            </button>
+            <label class="mt-2 flex cursor-pointer items-center gap-2 font-mono text-2xs text-neutral-dark">
+              <input v-model="colorByType" type="checkbox" class="accent-neutral-darkest" />
+              COLOUR BY TYPE
+            </label>
+            <p class="mt-1 font-sans text-[11px] leading-snug text-neutral-dark">
+              The fifth type, MIP · Mission support (MIP4Adapt), is a service contract with no CORDIS record, so it has no risks or themes to place here. It appears in Territories.
+            </p>
+          </div>
+          <!-- bubble-size legend (inside the panel so it never covers bubbles) -->
+          <div class="border-b border-neutral-darkest px-4 py-3">
+            <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">BUBBLE SIZE = FUNDING</span>
+            <div class="flex items-end gap-3">
+              <span v-for="b in [6, 11, 16]" :key="b" class="flex flex-col items-center gap-1">
+                <span class="block rounded-full border-2 border-neutral-darkest bg-neutral-lightest" :style="{ width: `${b * 2}px`, height: `${b * 2}px` }" />
+              </span>
+              <span class="font-mono text-2xs text-neutral-dark">low → high</span>
+            </div>
+          </div>
           <div class="flex border-b border-neutral-darkest">
             <button
               type="button"
@@ -97,6 +129,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: "connected" });
 import * as d3 from "d3";
+import { fetchMissionProjects } from "~/utils/cordisRepository";
+import { CORDIS_TYPES } from "~/utils/missionTypes";
 
 type CategoryMode = "risks" | "themes";
 
@@ -108,6 +142,21 @@ function onSelectEntityFromProject(id: string) {
   openEntity(id);
 }
 const { indexes, ready } = useConnectedCordisIndexes();
+const { data: missionProjects } = await useAsyncData("mission-projects", fetchMissionProjects);
+const typeByProject = computed(() => new Map((missionProjects.value ?? []).map((m) => [m.project_id, m.project_type])));
+const colorByType = ref(true);
+const selectedTypes = ref<string[]>([]);
+const toggleType = (code: string) => {
+  selectedTypes.value = selectedTypes.value.includes(code)
+    ? selectedTypes.value.filter((c) => c !== code)
+    : [...selectedTypes.value, code];
+};
+const typeItems = computed(() =>
+  CORDIS_TYPES.map((t) => ({
+    ...t,
+    count: (missionProjects.value ?? []).filter((m) => m.project_type === t.code).length,
+  }))
+);
 
 const categoryMode = ref<CategoryMode>("risks");
 const activeCategory = ref<string | null>(null);
@@ -163,6 +212,7 @@ const projectItems = computed(() =>
   (indexes.value?.projectsWithSimpleEntities ?? []).map((project) => ({
     id: project.id,
     label: project.title ?? project.id,
+    type: typeByProject.value.get(project.id) ?? null,
     value: project.id,
     description: project.acronym ?? undefined,
     startDate: project.start_date ?? undefined,
