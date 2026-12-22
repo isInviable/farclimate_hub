@@ -148,30 +148,6 @@
           </div>
         </section>
 
-        <section v-if="detail.products.length" class="space-y-2">
-          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">
-            {{ t('connectedViews.project.products', { n: detail.products.length }) }}
-          </h3>
-          <div class="max-h-40 overflow-y-auto border border-neutral-lighter">
-            <div
-              v-for="product in detail.products"
-              :key="product.id"
-              class="border-b border-neutral-lighter px-3 py-2 last:border-b-0"
-            >
-              <div class="text-sm text-neutral-darkest">
-                {{ product.title || product.id }}
-              </div>
-              <div
-                v-if="product.detailsPublishedYear || product.typeTitle"
-                class="mt-0.5 font-mono text-2xs text-neutral-dark"
-              >
-                <span v-if="product.detailsPublishedYear">{{ product.detailsPublishedYear }}</span>
-                <span v-if="product.detailsPublishedYear && product.typeTitle"> · </span>
-                <span v-if="product.typeTitle">{{ product.typeTitle }}</span>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     </template>
 

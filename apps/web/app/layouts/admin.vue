@@ -21,16 +21,6 @@ const items: NavigationMenuItem[][] = [
       to: "/admin/projects",
     },
     {
-      label: "Products (CORDIS)",
-      icon: "i-lucide-package-search",
-      to: "/admin/products",
-    },
-    {
-      label: "Products (custom)",
-      icon: "i-lucide-package-plus",
-      to: "/admin/products-custom",
-    },
-    {
       label: "Climate risks",
       icon: "i-lucide-zap",
       to: "/admin/aux-climate-risks",

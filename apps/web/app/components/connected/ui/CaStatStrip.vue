@@ -49,7 +49,7 @@
 import BANDetail from "../dashboard/BANDetail.vue";
 
 export interface CaStatStripItem {
-  /** stable id BANDetail switches on ('Projects' | 'Institutions' | 'Products'); label is display only */
+  /** stable id BANDetail switches on ('Projects' | 'Institutions'); label is display only */
   type?: string;
   label: string;
   value: number;

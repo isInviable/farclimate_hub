@@ -3,7 +3,6 @@ import {
   fetchAuxEntityTypes,
   fetchAuxThemes,
   fetchEntitiesTable,
-  fetchProductsTable,
   fetchProjectEntitiesTable,
   fetchProjectRisksTable,
   fetchProjectThemesTable,
@@ -14,7 +13,6 @@ import type { ConnectedProjectEntity } from "~/types/connectedCordis";
 export const CONNECTED_CORDIS_KEYS = {
   projects: "connected-cordis-projects",
   entities: "connected-cordis-entities",
-  products: "connected-cordis-products",
   projectEntities: "connected-cordis-project-entities",
   projectRisks: "connected-cordis-project-risks",
   projectThemes: "connected-cordis-project-themes",
@@ -149,12 +147,4 @@ export function useConnectedCordisData() {
     error,
     refreshConnectedCordisData,
   };
-}
-
-export function useConnectedCordisProducts() {
-  const { data: products, pending, error } = useAsyncData(
-    CONNECTED_CORDIS_KEYS.products,
-    fetchProductsTable
-  );
-  return { products, pending, error };
 }

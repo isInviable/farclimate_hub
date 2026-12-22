@@ -7,7 +7,6 @@ import { CONNECTED_CORDIS_KEYS } from "~/composables/useConnectedCordisData";
 import {
   fetchProjectsTable,
   fetchEntitiesTable,
-  fetchProductsTable,
   fetchProjectEntitiesTable,
   fetchProjectRisksTable,
   fetchProjectThemesTable,
@@ -40,7 +39,6 @@ function formatInvestment(value: number) {
 // Fetch all data
 const { data: rawProjects } = await useAsyncData(CONNECTED_CORDIS_KEYS.projects, fetchProjectsTable);
 const { data: rawEntities } = await useAsyncData(CONNECTED_CORDIS_KEYS.entities, fetchEntitiesTable);
-const { data: rawProducts } = await useAsyncData(CONNECTED_CORDIS_KEYS.products, fetchProductsTable);
 const { data: rawProjectEntities } = await useAsyncData(CONNECTED_CORDIS_KEYS.projectEntities, fetchProjectEntitiesTable);
 const { data: rawProjectRisks } = await useAsyncData(CONNECTED_CORDIS_KEYS.projectRisks, fetchProjectRisksTable);
 const { data: rawProjectThemes } = await useAsyncData(CONNECTED_CORDIS_KEYS.projectThemes, fetchProjectThemesTable);
@@ -91,7 +89,6 @@ const processedDataBase = computed(() => {
   return {
     projects,
     entities,
-    products: rawProducts.value || [],
     projectEntities: rawProjectEntities.value || [],
     projectRisks: rawProjectRisks.value || [],
     projectThemes: rawProjectThemes.value || [],
@@ -284,13 +281,12 @@ const processedData = computed(() => {
           )
         : base.entities.filter((e) => entityIds.has(e.id));
 
-    return { projects, entities, products: base.products };
+    return { projects, entities };
   }
 
   return {
     projects,
     entities: base.entities,
-    products: base.products,
   };
 });
 
@@ -663,7 +659,6 @@ const dataForProjectsEvolutionByTopic = computed(() => {
 // Big numbers
 const totalProjects = computed(() => processedData.value.projects.length);
 const totalEntities = computed(() => processedData.value.entities.length);
-const totalProducts = computed(() => processedData.value.products.length);
 
 // Filter handlers
 function processClickOnChart(filterType: string, clickedObject: any) {
