@@ -12,7 +12,7 @@ describe('siteNav', () => {
       'about',
     ])
     expect(siteNavItems.map(item => item.to)).toEqual([
-      '/explorer/',
+      '/explorer/explorer',
       '/how-to',
       '/stories',
       'https://adaptarium-skills.pages.dev/skills/',

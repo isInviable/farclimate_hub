@@ -3,24 +3,28 @@
     "title": "Menu principale",
     "links": [
       {
-        "label": "Informazioni",
-        "to": "/about"
+        "label": "Soluzioni",
+        "to": "/explorer/explorer"
+      },
+      {
+        "label": "Come usare le soluzioni",
+        "to": "/how-to"
       },
       {
         "label": "Storie",
         "to": "/stories"
       },
       {
-        "label": "Soluzioni",
-        "to": "/explorer/explorer"
-      },
-      {
-        "label": "Skills",
-        "to": "/skills"
+        "label": "Competenze",
+        "to": "https://adaptarium-skills.pages.dev/skills/"
       },
       {
         "label": "Connected Action",
-        "to": "/connected/dashboard"
+        "to": "/connected"
+      },
+      {
+        "label": "Chi siamo",
+        "to": "/about"
       }
     ]
   },
