@@ -36,7 +36,7 @@ The default input SHALL be a committed `data/sources.csv` copied from the old pr
 
 ### Requirement: Parse emits CSVs keyed by CORDIS ids
 
-Parse SHALL read downloaded XML and write CSVs for projects, entities, project-entity links, project-risk and project-theme links, and aux taxonomies. Project and entity identifiers in CSV SHALL be the CORDIS numeric ids (text), not UUIDs. Risks and themes SHALL continue to be derived from the existing keyword lists in the old parser (Mission catalogue legend), not from CORDIS structured fields. Parse SHALL NOT emit CORDIS publications (products).
+Parse SHALL read downloaded XML and write CSVs for projects, entities, project-entity links, project-risk and project-theme links, and aux taxonomies. Project and entity identifiers in CSV SHALL be the CORDIS numeric ids (text), not UUIDs. Parse SHALL NOT emit CORDIS publications (products).
 
 #### Scenario: Parser no longer depends on `downloadsnew`
 
@@ -47,6 +47,15 @@ Parse SHALL read downloaded XML and write CSVs for projects, entities, project-e
 
 - **WHEN** parse finishes
 - **THEN** `project_risks.csv` and `project_themes.csv` exist, and project CSV does not require `risks` / `themes` text columns that the live table no longer has
+
+### Requirement: Risks and themes come from the Mission catalogue
+
+Risks and themes SHALL come from the committed CSVs extracted from the Mission catalogue PDF legend (`data/project_climate_risks.csv` and `data/project_main_themes.csv`), not from keyword matching or CORDIS fields. Parse SHALL abort when those CSVs disagree with `src/taxonomy.ts` or when a parsed project has no risks or no themes.
+
+#### Scenario: Project without catalogue tags stops the parse
+
+- **WHEN** a parsed project has no rows in the risks CSV or in the themes CSV
+- **THEN** parse exits with an error instead of writing it untagged
 
 ### Requirement: Schema SQL matches the live UUID model
 
@@ -106,7 +115,7 @@ The package SHALL include a port of `auditXmlSupabase.js` that parses XML and co
 
 ### Requirement: Generated artifacts are not committed
 
-Downloaded XML, generated CSVs, and audit reports SHALL be gitignored. The committed inputs SHALL be the source URL list and the pipeline code/SQL.
+Downloaded XML, generated CSVs, and JSON reports SHALL be gitignored. Markdown and CSV reports in `data/audit_output/` SHALL be committable, because they are the record of what was reconciled. The committed inputs SHALL be the source URL list, the two catalogue CSVs, the EU Mission data, the parser fixture, and the pipeline code/SQL.
 
 #### Scenario: Fresh clone can rebuild data
 
