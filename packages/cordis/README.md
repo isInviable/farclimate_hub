@@ -47,7 +47,7 @@ pnpm --filter @farclimate/cordis cordis:parse-fixture
 | `data/sources.csv` | CORDIS XML URLs, one per project. The catalogue edition to load. |
 | `data/project_climate_risks.csv` | Climate risks per project, parsed from the catalogue PDF. |
 | `data/project_main_themes.csv` | Main themes per project, parsed from the catalogue PDF. |
-| `src/taxonomy.ts` | The risk, theme, entity-type, and product-category vocabularies. |
+| `src/taxonomy.ts` | The risk, theme, and entity-type vocabularies. |
 
 Climate risks and main themes come from the **catalogue PDF**, not from CORDIS. The PDF shows them
 as legend icons, so they were extracted once into the two CSVs above. This replaced a keyword
@@ -83,8 +83,8 @@ confirming admin JWTs really carry the `connected_admin` claim.
 
 ## Recording manual database changes
 
-The hosted database has been improved by hand (NOT NULL constraints, RLS policies, extra product
-categories, corrected aux names). `cordis:drift` finds those differences and classifies them:
+The hosted database has been improved by hand (NOT NULL constraints, RLS policies,
+corrected aux names). `cordis:drift` finds those differences and classifies them:
 
 | severity | meaning |
 | --- | --- |
@@ -97,19 +97,15 @@ Reports land in `data/audit_output/drift_<stamp>.md` and `.json` and are committ
 what was reconciled survives. Run `cordis:drift` after any console edit; a `LIVE_IS_BETTER` finding
 means this package is out of date.
 
-It also lists every CORDIS publication type code in the corpus next to its `taxonomy.ts` mapping and
-the category the database currently holds, so a new code or a changed mapping is visible before it
-moves any rows.
-
 ## Upsert semantics
 
 - Projects and entities upsert on unique `cordis_id`. Existing UUID `id` values are kept, so Hub
-  links and `products_custom` rows keyed on them survive.
+  links keyed on them survive.
 - `project_entities`, `project_risks`, and `project_themes` are replaced **only** for projects in the
   current CSV. Projects absent from `sources.csv` are never touched or deleted; `cordis:drift` lists
   them so removals stay a deliberate manual act.
-- CORDIS products upsert into `products` + `products_cordis` + `product_projects`. Rows in
-  `products_custom` are never deleted, and only `type = 'cordis'` links are refreshed.
+- CORDIS publications are not loaded. The old product tables are still in the hosted database; see
+  "Retired product tables" in [`docs/cordis-pipeline.md`](../../docs/cordis-pipeline.md).
 - The same organisation appears in many projects with varying completeness, so entity fields are
   merged fill-in-blanks across the corpus rather than taken from whichever file parsed first.
 - CORDIS XML is authoritative for the fields it owns, so a push overwrites values edited through

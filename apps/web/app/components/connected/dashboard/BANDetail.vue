@@ -9,7 +9,7 @@ const props = defineProps({
   type: {
     type: String,
     required: true,
-    validator: (value: string) => ['Projects', 'Institutions', 'Products'].includes(value),
+    validator: (value: string) => ['Projects', 'Institutions'].includes(value),
   },
   /** display heading; defaults to type */
   heading: {
@@ -31,8 +31,6 @@ const getItemTitle = (item: any) => {
     return item.title || item.id;
   } else if (props.type === 'Institutions') {
     return item.legal_name || item.short_name || item.id;
-  } else if (props.type === 'Products') {
-    return item.title || item.id;
   }
   return item.id;
 };
@@ -45,8 +43,6 @@ const getItemSubtitle = (item: any) => {
     return item.acronym || '';
   } else if (props.type === 'Institutions') {
     return item.country || item.address_country || '';
-  } else if (props.type === 'Products') {
-    return item.type_title || item.product_type_name || '';
   }
   return '';
 };

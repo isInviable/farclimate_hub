@@ -37,26 +37,6 @@ export interface ProjectRow {
   entities_labels?: string[];
 }
 
-export interface ProductRow {
-  id: string;
-  product_id: string;
-  title: string | null;
-  details_authors: string | null;
-  details_journal_number: string | null;
-  details_journal_title: string | null;
-  details_published_pages: string | null;
-  details_published_year: string | null;
-  details_publisher: string | null;
-  type_code: string | null;
-  type_title: string | null;
-  product_type_id: number | null;
-  product_type_name: string | null;
-  sub_type_code: string | null;
-  sub_type_title: string | null;
-  doi: string | null;
-  issn: string | null;
-}
-
 export interface AuxClimateRisk {
   id: number;
   name: string;
@@ -70,32 +50,6 @@ export interface AuxTheme {
 export interface AuxEntityType {
   id: number;
   name: string;
-}
-
-export interface AuxProductCategory {
-  id: number;
-  name: string;
-}
-
-// Custom products domain
-
-export interface ProductBase {
-  id: string;
-  type: string;
-  product_category_id: number;
-}
-
-export interface ProductCustom {
-  product_id: string;
-  title: string | null;
-  description: string | null;
-  URL: string | null;
-  image: string[] | null;
-}
-
-export interface ProductWithCustomAndProjects extends ProductBase {
-  custom?: ProductCustom | null;
-  project_labels?: string[];
 }
 
 export interface CordisProjectDetailProject {
@@ -127,22 +81,11 @@ export interface CordisProjectDetailEntity {
   organizationActivityType: string | null;
 }
 
-export interface CordisProjectDetailProduct {
-  id: string;
-  projectId?: string;
-  title: string | null;
-  detailsAuthors: string | null;
-  detailsPublishedYear: string | null;
-  typeTitle: string | null;
-  productTypeName: string | null;
-}
-
 export interface CordisProjectDetail {
   project: CordisProjectDetailProject;
   risks: AuxClimateRisk[];
   themes: AuxTheme[];
   entities: CordisProjectDetailEntity[];
-  products: CordisProjectDetailProduct[];
 }
 
 export interface CordisEntityDetailEntity {

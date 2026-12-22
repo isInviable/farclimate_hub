@@ -77,7 +77,6 @@
       "totalCost": "COSTO TOTALE",
       "ecMax": "CONTRIBUTO MASSIMO CE",
       "participants": "PARTECIPANTI ({n})",
-      "products": "PRODOTTI ({n})",
       "viewOnCordis": "Vedi su CORDIS"
     },
     "missionTypes": {

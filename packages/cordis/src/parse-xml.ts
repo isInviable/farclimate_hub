@@ -11,13 +11,9 @@ import {
 } from "./paths.js";
 import { loadPdfCategories } from "./pdf-categories.js";
 import {
-  DEFAULT_PRODUCT_CATEGORY_ID,
   ENTITY_TYPE_LOOKUP,
   ENTITY_TYPES,
   FALLBACK_ENTITY_TYPE_NAME,
-  PRODUCT_TYPE_BY_ID,
-  PRODUCT_TYPE_LOOKUP,
-  PRODUCT_TYPES,
   RISKS,
   THEMES,
 } from "./taxonomy.js";
@@ -67,36 +63,6 @@ export type ProjectEntityCsvRow = {
   terminated: number;
 };
 
-export type ProductCsvRow = {
-  id: string;
-  projectId: string;
-  title: string;
-  detailsAuthors: string;
-  detailsJournalNumber: string;
-  detailsJournalTitle: string;
-  detailsPublishedPages: string;
-  detailsPublishedYear: string;
-  detailsPublisher: string;
-  typeCode: string;
-  typeTitle: string;
-  /**
-   * Mapping of the CORDIS type code onto PRODUCT_TYPES; blank when the code has
-   * no mapping. Mirrors the hosted `products_cordis.product_type_id` /
-   * `product_type_name`, which are null/empty for unmapped codes.
-   */
-  productTypeId: number | "";
-  productTypeName: string;
-  /**
-   * Always populated, falling back to DEFAULT_PRODUCT_CATEGORY_ID, because
-   * `products.product_category_id` is NOT NULL.
-   */
-  productCategoryId: number;
-  subTypeCode: string;
-  subTypeTitle: string;
-  doi: string;
-  issn: string;
-};
-
 const parser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: "",
@@ -141,11 +107,8 @@ export type ParsedCordisCorpus = {
   projects: ProjectCsvRow[];
   entities: EntityCsvRow[];
   projectEntities: ProjectEntityCsvRow[];
-  products: ProductCsvRow[];
   projectRisks: { projectId: string; riskId: number }[];
   projectThemes: { projectId: string; themeId: number }[];
-  /** CORDIS publication type codes with no PRODUCT_TYPES mapping, and their counts. */
-  unmappedProductTypeCodes: Map<string, number>;
   /** Non-fatal notes surfaced by the category loader and the entity merge. */
   warnings: string[];
 };
@@ -162,8 +125,6 @@ export async function parseCordisXmlDirectory(
   const projectRecords: ProjectCsvRow[] = [];
   const entityRecords = new Map<string, EntityCsvRow>();
   const projectEntityRecords = new Map<string, ProjectEntityCsvRow>();
-  const productRecords: ProductCsvRow[] = [];
-  const unmappedProductTypeCodes = new Map<string, number>();
   const warnings: string[] = [];
 
   for (const file of files) {
@@ -178,7 +139,6 @@ export async function parseCordisXmlDirectory(
     }
 
     const associations = (projectData.relations as XmlNode | undefined)?.associations as XmlNode | undefined;
-    const results = toArray(associations?.result);
 
     projectRecords.push({
       id: projectId,
@@ -263,65 +223,6 @@ export async function parseCordisXmlDirectory(
       });
     }
 
-    const publications = results.filter((result) => {
-      const categories = toArray(
-        ((result.relations as XmlNode | undefined)?.categories as XmlNode | undefined)?.category,
-      );
-      return categories.some((category) => category.code === "publication");
-    });
-
-    for (const publication of publications) {
-      const categories = toArray(
-        ((publication.relations as XmlNode | undefined)?.categories as XmlNode | undefined)?.category,
-      );
-      const typeCategory = categories.find(
-        (category) => asString(category.classification).toLowerCase() === "projectpublication",
-      );
-      const subTypeCategory = categories.find(
-        (category) => asString(category.classification).toLowerCase() === "projectpublicationsubtype",
-      );
-      const typeCode = typeCategory?.code ? asString(typeCategory.code).toUpperCase() : "";
-      const lookupKey = typeCode || asString(typeCategory?.title).toUpperCase();
-      const mappedProductType = lookupKey ? PRODUCT_TYPE_LOOKUP.get(lookupKey) : undefined;
-
-      // products.product_category_id is NOT NULL, so an unmapped code has to
-      // resolve to something. Record it so `cordis:drift` can list the codes
-      // that still need an explicit mapping.
-      if (!mappedProductType) {
-        const key = lookupKey || "(no type code)";
-        unmappedProductTypeCodes.set(key, (unmappedProductTypeCodes.get(key) ?? 0) + 1);
-      }
-      const productType = mappedProductType ?? PRODUCT_TYPE_BY_ID.get(DEFAULT_PRODUCT_CATEGORY_ID);
-      if (!productType) {
-        throw new Error(
-          `DEFAULT_PRODUCT_CATEGORY_ID ${DEFAULT_PRODUCT_CATEGORY_ID} is not present in PRODUCT_TYPES`,
-        );
-      }
-
-      const identifiers = (publication.identifiers as XmlNode | undefined) ?? {};
-      const details = (publication.details as XmlNode | undefined) ?? {};
-
-      productRecords.push({
-        id: asString(publication.id),
-        projectId,
-        title: asString(publication.title),
-        detailsAuthors: asString(details.authors),
-        detailsJournalNumber: asString(details.journalNumber),
-        detailsJournalTitle: asString(details.journalTitle),
-        detailsPublishedPages: asString(details.publishedPages),
-        detailsPublishedYear: asString(details.publishedYear),
-        detailsPublisher: asString(details.publisher),
-        typeCode: asString(typeCategory?.code),
-        typeTitle: asString(typeCategory?.title),
-        productTypeId: mappedProductType?.id ?? "",
-        productTypeName: mappedProductType?.name ?? "",
-        productCategoryId: productType.id,
-        subTypeCode: asString(subTypeCategory?.code),
-        subTypeTitle: asString(subTypeCategory?.title),
-        doi: asString(identifiers.doi),
-        issn: asString(identifiers.issn),
-      });
-    }
   }
 
   const categories = await loadPdfCategories({
@@ -335,7 +236,6 @@ export async function parseCordisXmlDirectory(
     projects: projectRecords,
     entities: [...entityRecords.values()],
     projectEntities: [...projectEntityRecords.values()],
-    products: productRecords,
     projectRisks: categories.projectRisks.map(({ projectId, categoryId }) => ({
       projectId,
       riskId: categoryId,
@@ -344,7 +244,6 @@ export async function parseCordisXmlDirectory(
       projectId,
       themeId: categoryId,
     })),
-    unmappedProductTypeCodes,
     warnings,
   };
 }
@@ -405,26 +304,6 @@ export async function writeCordisCsvs(
     "sme",
     "terminated",
   ]);
-  await writeCsv(csvDir, "products_cordis.csv", parsed.products as unknown as Record<string, unknown>[], [
-    "id",
-    "projectId",
-    "title",
-    "detailsAuthors",
-    "detailsJournalNumber",
-    "detailsJournalTitle",
-    "detailsPublishedPages",
-    "detailsPublishedYear",
-    "detailsPublisher",
-    "typeCode",
-    "typeTitle",
-    "productTypeId",
-    "productTypeName",
-    "productCategoryId",
-    "subTypeCode",
-    "subTypeTitle",
-    "doi",
-    "issn",
-  ]);
   await writeCsv(csvDir, "project_risks.csv", parsed.projectRisks as unknown as Record<string, unknown>[], [
     "projectId",
     "riskId",
@@ -451,12 +330,6 @@ export async function writeCordisCsvs(
     ENTITY_TYPES.map(({ name }) => ({ name })),
     ["name"],
   );
-  await writeCsv(
-    csvDir,
-    "aux_product_categories.csv",
-    PRODUCT_TYPES.map(({ id, name }) => ({ id, name })),
-    ["id", "name"],
-  );
 }
 
 async function main() {
@@ -474,17 +347,6 @@ async function main() {
   for (const warning of parsed.warnings) {
     console.warn(`WARN  ${warning}`);
   }
-  if (parsed.unmappedProductTypeCodes.size > 0) {
-    const codes = [...parsed.unmappedProductTypeCodes.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .map(([code, count]) => `${code} (${count})`)
-      .join(", ");
-    console.warn(
-      `WARN  ${parsed.unmappedProductTypeCodes.size} CORDIS publication type code(s) have no PRODUCT_TYPES ` +
-        `mapping and fell back to category ${DEFAULT_PRODUCT_CATEGORY_ID}: ${codes}`,
-    );
-  }
-
   console.log(
     [
       "CSV export completed:",
@@ -493,7 +355,6 @@ async function main() {
       `  project_entities: ${parsed.projectEntities.length}`,
       `  project_risks:    ${parsed.projectRisks.length}`,
       `  project_themes:   ${parsed.projectThemes.length}`,
-      `  products:         ${parsed.products.length}`,
       `Files written to ${csvDir}`,
     ].join("\n"),
   );

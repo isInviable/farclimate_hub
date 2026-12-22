@@ -15,9 +15,6 @@ Package-level command reference: [`packages/cordis/README.md`](../packages/cordi
 | `project_entities` | 1632 |
 | `project_risks` | 491 |
 | `project_themes` | 450 |
-| `products` | 385 (`products_custom` still 2) |
-| `products_cordis` | 383 |
-| `product_projects` | 387 |
 
 Post-load audit (`packages/cordis/data/audit_output/audit_2026-09-15_163926.md`) reported **0 problems**. The committed change log is `changes_2026-09-15_163918.md` in the same folder.
 
@@ -32,7 +29,7 @@ Backup taken immediately before the push: `backups/2026-09-15-163458/`.
 | `packages/cordis/data/sources.csv` | One CORDIS XML URL per project (`…/project/id/<number>`). This **is** the catalogue edition. |
 | `packages/cordis/data/project_climate_risks.csv` | Per-project climate risks extracted from the PDF legend. |
 | `packages/cordis/data/project_main_themes.csv` | Per-project main themes extracted from the PDF legend. |
-| `packages/cordis/src/taxonomy.ts` | Canonical names and ids for risks, themes, entity types, product categories. |
+| `packages/cordis/src/taxonomy.ts` | Canonical names and ids for risks, themes, entity types. |
 
 The PDF shows risks and themes as **icons**, not text. Someone (or a script) has to turn the legend into the two CSVs. The parser will **abort** if:
 
@@ -41,8 +38,6 @@ The PDF shows risks and themes as **icons**, not text. Someone (or a script) has
 - a project present in the XML has no tags
 
 That is intentional. A renamed or new legend entry must be added to `taxonomy.ts` (and then to the aux tables via the next push) on purpose.
-
-Product type codes that CORDIS has never sent before are **not** fatal: they fall back to category id `8` (`other`) and `cordis:drift` lists them so you can give them a real mapping.
 
 ## Runbook (every refresh)
 
@@ -73,12 +68,11 @@ That writes to `packages/cordis/data/tmp/`, not to `data/csv/`. Never point `cor
 
 ## What the loader will and will not do
 
-- Upserts projects and entities on `cordis_id`. Existing UUIDs stay, so Hub links and `products_custom` rows survive.
+- Upserts projects and entities on `cordis_id`. Existing UUIDs stay, so Hub links survive.
 - Replaces `project_entities`, `project_risks`, and `project_themes` **only** for projects in the current CSV.
-- **Never deletes** a project, entity, or publication that dropped out of the new list. Those stay in the database and are listed in the change log / drift report. Removal is a deliberate manual SQL act.
+- **Never deletes** a project or entity that dropped out of the new list. Those stay in the database and are listed in the change log / drift report. Removal is a deliberate manual SQL act.
 - Does not blank a populated field when the new XML omits it (a later CORDIS dump sometimes drops `short_name`).
-- Re-links publications by incoming product id, not by “delete every cordis link on this project”. Withdrawn publications keep their old links instead of becoming orphans.
-- Does not touch `products_custom`.
+- Does not load publications. See "Retired product tables" below.
 
 ## Schema files vs the live database
 
@@ -103,7 +97,7 @@ Reports land in `packages/cordis/data/audit_output/drift_<stamp>.md`.
 
 ## RLS follow-up
 
-Still open. Live write policies on all 13 CORDIS tables are:
+Still open. Live write policies on the CORDIS tables are:
 
 - `Authenticated insert`
 - `Authenticated update`
@@ -165,9 +159,16 @@ lists the projects whose derived `lifecycle` no longer matches the Barometer. Th
 expected to grow as projects end. It aborts, listing the missing ids, if any CORDIS project or entity it refers to is absent.
 `cordis:drift` does not cover these tables.
 
-## Judgement call already made (2026)
+## Retired product tables
 
-`CONFERENCE_PROCEEDING` publications were remapped from category 8 (*other*) to 3 (*conference proceedings*) because the old lookup only knew the plural `CONFERENCE_PROCEEDINGS`. That moved 48 existing rows. To undo it, remove `CONFERENCE_PROCEEDING` from id 3 in `taxonomy.ts` and re-run parse + push.
+Since December 2026 nothing reads or writes CORDIS publications ("products"): the project modal, the
+dashboard, the two `/admin` product pages and the pipeline all stopped using them. The hosted database
+still holds `products`, `products_cordis`, `products_custom`, `product_projects` and
+`aux_product_categories`, which are no longer in `sql/` and which `cordis:drift` ignores.
+
+To drop them later, take `pnpm db:backup` first and check that the published web no longer queries them.
+Drop in this order: `product_projects`, `products_custom`, `products_cordis`, `products`,
+`aux_product_categories`.
 
 ## ## Client-facing quality report
 

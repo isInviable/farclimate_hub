@@ -53,44 +53,6 @@ export const ENTITY_TYPES = [
 // .organization_activity_type_id is NOT NULL on the hosted database.
 export const FALLBACK_ENTITY_TYPE_NAME = "Other";
 
-// `name` values match the hosted aux_product_categories rows, including the
-// "peer rewied article" typo, because the Hub renders them and admins may have
-// bookmarked them. Ids 7 and 8 were added by hand in the Supabase console.
-export const PRODUCT_TYPES = [
-  { id: 1, name: "article", codes: ["ARTICLE", "ARTICLES"] },
-  { id: 2, name: "peer rewied article", codes: ["PEER_REVIEWED_ARTICLE", "PEER REVIEWED"] },
-  {
-    id: 3,
-    name: "conference proceedings",
-    codes: ["CONFERENCE_PROCEEDING", "CONFERENCE_PROCEEDINGS", "CONFERENCE PAPER"],
-  },
-  { id: 4, name: "report", codes: ["REPORT", "DOCUMENTS, REPORTS"] },
-  { id: 5, name: "dataset", codes: ["DATASET"] },
-  { id: 6, name: "platform", codes: ["PLATFORM"] },
-  { id: 7, name: "database", codes: ["DATABASE"] },
-  {
-    id: 8,
-    name: "other",
-    codes: ["OTHER", "BOOK_CHAPTER", "THESIS_DISSERTATION", "MONOGRAPHIC_BOOK"],
-  },
-];
-
-// products.product_category_id is NOT NULL on the hosted database, so every
-// publication needs a category. Unknown CORDIS codes land here and are listed
-// by `cordis:drift` so each one gets an explicit mapping decision.
-export const DEFAULT_PRODUCT_CATEGORY_ID = 8;
-
-export const PRODUCT_TYPE_LOOKUP = new Map<string, (typeof PRODUCT_TYPES)[number]>();
-for (const type of PRODUCT_TYPES) {
-  for (const code of type.codes) {
-    PRODUCT_TYPE_LOOKUP.set(code.toUpperCase(), type);
-  }
-}
-
-export const PRODUCT_TYPE_BY_ID = new Map<number, (typeof PRODUCT_TYPES)[number]>(
-  PRODUCT_TYPES.map((type) => [type.id, type]),
-);
-
 export const ENTITY_TYPE_LOOKUP = new Map<string, string>();
 for (const type of ENTITY_TYPES) {
   for (const code of type.codes) {

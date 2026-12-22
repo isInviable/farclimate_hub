@@ -37,32 +37,22 @@ grant select on table
   public.aux_climate_risks,
   public.aux_themes,
   public.aux_entity_types,
-  public.aux_product_categories,
   public.projects_cordis,
   public.entities_cordis,
   public.project_entities,
   public.project_risks,
-  public.project_themes,
-  public.products,
-  public.products_cordis,
-  public.products_custom,
-  public.product_projects
+  public.project_themes
 to anon, authenticated;
 
 grant insert, update, delete on table
   public.aux_climate_risks,
   public.aux_themes,
   public.aux_entity_types,
-  public.aux_product_categories,
   public.projects_cordis,
   public.entities_cordis,
   public.project_entities,
   public.project_risks,
-  public.project_themes,
-  public.products,
-  public.products_cordis,
-  public.products_custom,
-  public.product_projects
+  public.project_themes
 to authenticated;
 
 grant usage, select on sequence public.aux_entity_types_id_seq to authenticated;
@@ -70,16 +60,11 @@ grant usage, select on sequence public.aux_entity_types_id_seq to authenticated;
 alter table public.aux_climate_risks enable row level security;
 alter table public.aux_themes enable row level security;
 alter table public.aux_entity_types enable row level security;
-alter table public.aux_product_categories enable row level security;
 alter table public.projects_cordis enable row level security;
 alter table public.entities_cordis enable row level security;
 alter table public.project_entities enable row level security;
 alter table public.project_risks enable row level security;
 alter table public.project_themes enable row level security;
-alter table public.products enable row level security;
-alter table public.products_cordis enable row level security;
-alter table public.products_custom enable row level security;
-alter table public.product_projects enable row level security;
 
 -- SELECT for everyone
 drop policy if exists "Public read access" on public.aux_climate_risks;
@@ -88,8 +73,6 @@ drop policy if exists "Public read access" on public.aux_themes;
 create policy "Public read access" on public.aux_themes for select to anon, authenticated using (true);
 drop policy if exists "Public read access" on public.aux_entity_types;
 create policy "Public read access" on public.aux_entity_types for select to anon, authenticated using (true);
-drop policy if exists "Public read access" on public.aux_product_categories;
-create policy "Public read access" on public.aux_product_categories for select to anon, authenticated using (true);
 drop policy if exists "Public read access" on public.projects_cordis;
 create policy "Public read access" on public.projects_cordis for select to anon, authenticated using (true);
 drop policy if exists "Public read access" on public.entities_cordis;
@@ -100,14 +83,6 @@ drop policy if exists "Public read access" on public.project_risks;
 create policy "Public read access" on public.project_risks for select to anon, authenticated using (true);
 drop policy if exists "Public read access" on public.project_themes;
 create policy "Public read access" on public.project_themes for select to anon, authenticated using (true);
-drop policy if exists "Public read access" on public.products;
-create policy "Public read access" on public.products for select to anon, authenticated using (true);
-drop policy if exists "Public read access" on public.products_cordis;
-create policy "Public read access" on public.products_cordis for select to anon, authenticated using (true);
-drop policy if exists "Public read access" on public.products_custom;
-create policy "Public read access" on public.products_custom for select to anon, authenticated using (true);
-drop policy if exists "Public read access" on public.product_projects;
-create policy "Public read access" on public.product_projects for select to anon, authenticated using (true);
 
 -- Writes for connected_admin
 drop policy if exists "Connected admins can manage aux_climate_risks" on public.aux_climate_risks;
@@ -122,11 +97,6 @@ with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> '
 
 drop policy if exists "Connected admins can manage aux_entity_types" on public.aux_entity_types;
 create policy "Connected admins can manage aux_entity_types" on public.aux_entity_types for all to authenticated
-using ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true')
-with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true');
-
-drop policy if exists "Connected admins can manage aux_product_categories" on public.aux_product_categories;
-create policy "Connected admins can manage aux_product_categories" on public.aux_product_categories for all to authenticated
 using ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true')
 with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true');
 
@@ -152,25 +122,5 @@ with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> '
 
 drop policy if exists "Connected admins can manage project_themes" on public.project_themes;
 create policy "Connected admins can manage project_themes" on public.project_themes for all to authenticated
-using ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true')
-with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true');
-
-drop policy if exists "Connected admins can manage products" on public.products;
-create policy "Connected admins can manage products" on public.products for all to authenticated
-using ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true')
-with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true');
-
-drop policy if exists "Connected admins can manage products_cordis" on public.products_cordis;
-create policy "Connected admins can manage products_cordis" on public.products_cordis for all to authenticated
-using ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true')
-with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true');
-
-drop policy if exists "Connected admins can manage products_custom" on public.products_custom;
-create policy "Connected admins can manage products_custom" on public.products_custom for all to authenticated
-using ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true')
-with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true');
-
-drop policy if exists "Connected admins can manage product_projects" on public.product_projects;
-create policy "Connected admins can manage product_projects" on public.product_projects for all to authenticated
 using ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true')
 with check ((auth.jwt() ->> 'user_role') = 'connected_admin' or (auth.jwt() -> 'app_metadata' ->> 'connected_admin') = 'true');

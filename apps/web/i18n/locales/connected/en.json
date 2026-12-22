@@ -77,7 +77,6 @@
       "totalCost": "TOTAL COST",
       "ecMax": "EC MAX CONTRIBUTION",
       "participants": "PARTICIPANTS ({n})",
-      "products": "PRODUCTS ({n})",
       "viewOnCordis": "View on CORDIS"
     },
     "missionTypes": {

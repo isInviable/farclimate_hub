@@ -35,18 +35,6 @@ export async function fetchEntitiesTable() {
   return data ?? [];
 }
 
-export async function fetchProductsTable() {
-  const supabase = getSupabaseClient();
-  const { data, error } = await supabase
-    .from("products_cordis")
-    .select("*")
-    .order("details_published_year", { ascending: false })
-    .order("title", { ascending: true });
-
-  if (error) throw error;
-  return data ?? [];
-}
-
 export async function fetchProjectEntitiesTable() {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
@@ -151,55 +139,38 @@ export async function fetchAuxEntityTypes() {
   return data ?? [];
 }
 
-export async function fetchAuxProductTypes() {
-  const supabase = getSupabaseClient();
-  const { data, error } = await supabase
-    .from("aux_product_types")
-    .select("id, name")
-    .order("id", { ascending: true });
-
-  if (error) throw error;
-  return data ?? [];
-}
-
 // Higher-level helpers mirroring legacy /api endpoints
 
 export async function fetchTablesOverview() {
   const [
     projects,
     entities,
-    products,
     projectEntities,
     projectRisks,
     projectThemes,
     auxClimateRisks,
     auxThemes,
     auxEntityTypes,
-    auxProductTypes,
   ] = await Promise.all([
     fetchProjectsTable(),
     fetchEntitiesTable(),
-    fetchProductsTable(),
     fetchProjectEntitiesTable(),
     fetchProjectRisksTable(),
     fetchProjectThemesTable(),
     fetchAuxClimateRisks(),
     fetchAuxThemes(),
     fetchAuxEntityTypes(),
-    fetchAuxProductTypes(),
   ]);
 
   return {
     projects,
     entities,
-    products,
     projectEntities,
     projectRisks,
     projectThemes,
     auxClimateRisks,
     auxThemes,
     auxEntityTypes,
-    auxProductTypes,
   };
 }
 
@@ -411,79 +382,6 @@ export async function fetchProjectEntities(projectId: string) {
   };
 }
 
-export async function fetchProjectProducts(projectId: string) {
-  const supabase = getSupabaseClient();
-
-  const { data: links, error: linksError } = await supabase
-    .from("product_projects")
-    .select("product_id")
-    .eq("project_id", projectId);
-
-  if (linksError) throw linksError;
-
-  const productIds = Array.from(
-    new Set((links ?? []).map((row) => row.product_id as string)),
-  );
-
-  if (productIds.length === 0) {
-    return { projectId, products: [] };
-  }
-
-  const { data, error } = await supabase
-    .from("products_cordis")
-    .select(
-      `
-      product_id,
-      title,
-      details_authors,
-      details_journal_number,
-      details_journal_title,
-      details_published_pages,
-      details_published_year,
-      details_publisher,
-      type_code,
-      type_title,
-      product_type_id,
-      product_type_name,
-      sub_type_code,
-      sub_type_title,
-      doi,
-      issn
-    `,
-    )
-    .in("product_id", productIds)
-    .order("details_published_year", { ascending: false })
-    .order("title", { ascending: true });
-
-  if (error) throw error;
-
-  const rows =
-    (data ?? []).map((row: any) => ({
-      id: row.product_id as string,
-      projectId,
-      title: row.title as string | null,
-      detailsAuthors: row.details_authors as string | null,
-      detailsJournalNumber: row.details_journal_number as string | null,
-      detailsJournalTitle: row.details_journal_title as string | null,
-      detailsPublishedPages: row.details_published_pages as string | null,
-      detailsPublishedYear: row.details_published_year as string | null,
-      detailsPublisher: row.details_publisher as string | null,
-      typeCode: row.type_code as string | null,
-      typeTitle: row.type_title as string | null,
-      productTypeId: row.product_type_id as number | null,
-      productTypeName: row.product_type_name as string | null,
-      subTypeCode: row.sub_type_code as string | null,
-      subTypeTitle: row.sub_type_title as string | null,
-      doi: row.doi as string | null,
-      issn: row.issn as string | null,
-    })) ?? [];
-
-  return {
-    projectId,
-    products: rows,
-  };
-}
-
 export async function fetchEntityDetail(id: string): Promise<CordisEntityDetail> {
   const supabase = getSupabaseClient();
   const { data: entityRow, error: entityError } = await supabase
@@ -652,7 +550,7 @@ export async function fetchProjectDetail(id: string): Promise<CordisProjectDetai
     duration: projectRow.duration ?? null,
   };
 
-  const [riskRows, themeRows, entitiesResult, productsResult] = await Promise.all([
+  const [riskRows, themeRows, entitiesResult] = await Promise.all([
     supabase
       .from("project_risks")
       .select(
@@ -678,7 +576,6 @@ export async function fetchProjectDetail(id: string): Promise<CordisProjectDetai
       )
       .eq("project_id", id),
     fetchProjectEntities(id),
-    fetchProjectProducts(id),
   ]);
 
   if (riskRows.error) throw riskRows.error;
@@ -696,7 +593,6 @@ export async function fetchProjectDetail(id: string): Promise<CordisProjectDetai
     risks,
     themes,
     entities: (entitiesResult as any).entities ?? [],
-    products: (productsResult as any).products ?? [],
   };
 }
 
