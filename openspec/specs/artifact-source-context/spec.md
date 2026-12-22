@@ -1,7 +1,8 @@
 # artifact-source-context Specification
 
 ## Purpose
-TBD - created by archiving change improve-artifact-llm-context. Update Purpose after archive.
+Defines how selected pins become the context an LLM receives when it generates presentations and podcasts: grouping by document, provenance labels, filtering, and size limits.
+
 ## Requirements
 ### Requirement: Selected pins are assembled into document-centric sources
 The system SHALL provide a shared context-assembly module that converts selected pins into LLM source blocks grouped by `source_document_uid`. Pins sharing a `source_document_uid` MUST be merged into a single source that includes the parent article content once, with each contributing pin attached as a typed annotation. Pins without a `source_document_uid` MUST be emitted as standalone "loose" sources.

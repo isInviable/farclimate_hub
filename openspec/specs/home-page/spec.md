@@ -47,7 +47,7 @@ All home texts, figures, and image references SHALL come from per-locale content
 - **THEN** the Spanish carousel shows the new title and no component code changes are needed
 
 ### Requirement: Responsive layout
-Below 1024px the hero SHALL stack wordmark, sea-glass image, intro, and call to action in a single column, the stats block SHALL span the content width, the recipe diagram SHALL stack its groups, stone pile, and solutions link in one column, the carousel SHALL show one full-bleed slide with dots and without arrows, and the stories heading and link SHALL sit over the photograph.
+Below 1024px the hero SHALL stack wordmark, sea-glass image, intro, and call to action in a single column, the stats block SHALL span the content width, the recipe diagram SHALL stack its groups, stone pile, and solutions link in one column, the carousel SHALL show one full-bleed slide with dots and arrows, and the stories heading and link SHALL sit over the photograph.
 
 #### Scenario: Phone layout
 - **WHEN** the home is opened on a 390px-wide viewport
@@ -76,15 +76,19 @@ The recipe section SHALL show an editable lead and count, the component groups, 
 - **THEN** the solutions explorer opens in the current locale
 
 ### Requirement: Inspiration carousel
-The carousel SHALL show one full-bleed photograph at a time, with a title and a card that holds a kicker, a body, and a stone image. Dots SHALL move between slides at every width. Arrows SHALL appear at 1024px and above.
+The carousel SHALL show one full-bleed photograph at a time, with a title and a card that holds a kicker, a body, and a stone image. Each card SHALL link to the recipe it describes, in the current locale. Dots and arrows SHALL move between slides, and the slides SHALL also advance on their own.
 
 #### Scenario: Three slides
 - **WHEN** the Spanish home renders the carousel
-- **THEN** the slides are, in order, the amphibious-architecture title on the orange-and-blue waterside photograph with a blue card about Maasbommel, the walnut-and-wheat title on the yellow-and-green field photograph with a yellow card about SAFE, and the water-management title on the blue snow-canal photograph with an aqua card about Brenta
+- **THEN** the slides are, in order, the amphibious houses of Maasbommel with a blue card, the SAFE agroforestry project with a yellow card, and Bosco Limite in Carmignano di Brenta with an aqua card
 
 #### Scenario: Change slide
-- **WHEN** the user activates a dot, or an arrow at 1024px or above
+- **WHEN** the user activates a dot or an arrow
 - **THEN** the carousel shows the corresponding slide
+
+#### Scenario: Open a recipe
+- **WHEN** the user activates the Maasbommel card on the Spanish home
+- **THEN** that case study opens in Spanish
 
 ### Requirement: Stories call to action
 The stories section SHALL show the stories photograph full-bleed, with an editable heading and a link to the stories index. The link label SHALL be text beside the stories stone image.

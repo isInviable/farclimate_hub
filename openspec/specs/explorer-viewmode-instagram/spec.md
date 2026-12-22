@@ -23,7 +23,7 @@ The Instagram results viewmode (`ViewModeInstagram` or documented successor) SHA
 #### Scenario: Missing or empty images uses placeholder
 
 - **WHEN** `document.images` is absent, empty, or no entry has a usable `public_url`
-- **THEN** the media header SHALL show the same placeholder treatment the viewmode used for a failed hero image before this change (e.g. project placeholder asset) and SHALL NOT error
+- **THEN** the media header SHALL show the project placeholder image and SHALL NOT error
 
 ### Requirement: Multi-image posts expose Instagram-style slide indicators
 

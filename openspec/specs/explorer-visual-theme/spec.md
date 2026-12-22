@@ -105,7 +105,7 @@ On a themed explorer page, the secondary, error, and warning colors SHALL use th
 
 #### Scenario: Unthemed semantic colors unchanged
 - **WHEN** a user opens an admin page
-- **THEN** its secondary, error, and warning colors are the same as before this change
+- **THEN** its secondary, error, and warning colors do not use the ADAPTARIUM palette
 
 ### Requirement: Theme reaches overlays and dialogs
 The theme SHALL apply to everything a themed explorer page opens: the article side panel, the chat, insights, mind map, PowerPoint, podcast, comments, pin capture, and auth-required dialogs, dropdown menus, and tooltips.

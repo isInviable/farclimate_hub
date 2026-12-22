@@ -44,8 +44,9 @@
 
 - [ ] 7.1 Translate all 146 articles into French, stopping and resuming at least once; verify `status` shows 146 completed or lists a reason for each failure
 - [ ] 7.2 Load French into a local copy of the database, recording the time taken; verify 146 French rows in full text and embeddings, and that English, Spanish and Italian text is unchanged
-- [ ] 7.3 Prepare a review sheet with at least 5 French articles, their English text and the repeated headings; verify the reviewer can complete it without repository access
-- [ ] 7.4 Record the reviewer's decision, add the agreed headings and run `rebuild`; verify the headings appear in the files and no translation request was sent
+- [ ] 7.3 Compare semantic search with and without the vector index for a set of French, Spanish and Italian queries; verify the same documents are returned, or record the difference and propose a separate change before loading more languages
+- [ ] 7.4 Prepare a review sheet with at least 5 French articles, their English text and the repeated headings; verify the reviewer can complete it without repository access
+- [ ] 7.5 Record the reviewer's decision, add the agreed headings and run `rebuild`; verify the headings appear in the files and no translation request was sent
 
 ## 8. Remaining languages
 

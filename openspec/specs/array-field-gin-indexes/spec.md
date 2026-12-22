@@ -29,10 +29,3 @@ Queries filtering on `sectors`, `climate_impacts`, `adaptation_approaches` or `k
 #### Scenario: Contains filter uses GIN index
 - **WHEN** a query contains `WHERE climate_impacts @> ARRAY['Drought', 'Flooding']`
 - **THEN** the query plan shows a Bitmap Index Scan on the GIN index
-
-### Requirement: Setup script includes new SQL file
-The pipeline setup entrypoint (`packages/db/src/create-tables.ts`) SHALL include `12_add_gin_indexes.sql` in the ordered list of SQL files, executed after `11_public_search_wrappers.sql`.
-
-#### Scenario: New file runs in correct order
-- **WHEN** `create-tables.ts` runs from scratch
-- **THEN** `12_add_gin_indexes.sql` executes after all table creation scripts have completed

@@ -131,6 +131,8 @@ The VPS has 1.2 GB free (88 % used). The full run would need roughly 200 MB if n
 - [The queue limit is lower or different from what we inferred] → The quota response is authoritative and limits are configurable.
 - [Sleep on the Mac pauses the run] → Results wait on the VPS. The documentation recommends `caffeinate`.
 - [Loading 3,066 files is slow: the embedding cache is one JSON file, 11 MB today, that is rewritten after each new embedding, and would grow to about 50 MB] → Measure it with the pilot language, and batch those writes in a separate change if needed.
+- [Semantic search may miss results: the vector index (`ivfflat`, `lists = 10`) was sized for about 200 documents, and the language filter is applied after the index picks candidates. With 24 languages, few candidates may be in the requested one] → Compare indexed and exact results after loading the pilot, and again before loading the rest. If they differ, change the index or its settings in a separate change.
+- [Keyword search is weaker in the new languages: `ts_config_for_lang` maps only English, Spanish and Italian, so the others match exact word forms] → Accepted for loading. Map the languages PostgreSQL supports before enabling them in the web app.
 - [Per-language embeddings become unnecessary if search moves to a single English index] → Accepted: they cost little and keep search working until then.
 
 ## Migration Plan

@@ -97,7 +97,7 @@ For a greenfield database, CORDIS tables SHALL enable RLS. Anonymous and authent
 
 ### Requirement: Read-only audit compares XML to the database
 
-The package SHALL include a port of `auditXmlSupabase.js` that parses XML and compares project/entity/`cordis_id` overlap to the database. It SHALL NOT write to the database. This change SHALL NOT execute the audit against the hosted Supabase project.
+The package SHALL include a port of `auditXmlSupabase.js` that parses XML and compares project/entity/`cordis_id` overlap to the database. It SHALL NOT write to the database.
 
 #### Scenario: Audit is read-only
 

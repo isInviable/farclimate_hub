@@ -73,5 +73,5 @@ The system SHALL provide a standalone script `packages/db/src/generate-embedding
 - **THEN** all embeddings SHALL be recomputed with the new model and the `model` column updated
 
 #### Scenario: Re-embed with different dimensions
-- **WHEN** the user sets `GEMINI_EMBEDDING_DIMENSIONS=1536` and runs `db:embed`
-- **THEN** all embeddings SHALL be recomputed at 1536 dimensions, the `dimensions` column updated, and the vector column re-created with the new size
+- **WHEN** the vector size needs to change from 768
+- **THEN** the `vector(768)` columns and function parameters in the SQL files, and the size used by the web search, SHALL be changed before running `db:embed`, because the script does not alter the schema
