@@ -1,8 +1,10 @@
 # Article side panel data alignment spec
 
+## Purpose
+
 Alignment of ArticleSidePanel.vue with the canonical SearchResult/document shape and Supabase-backed identifiers. No dependency on legacy ORAMA-only fields (e.g. local_id).
 
----
+## Requirements
 
 ### Requirement: Article side panel uses canonical document shape
 
@@ -35,3 +37,17 @@ The system SHALL handle cases where certain optional fields (e.g. `geographic_ch
 #### Scenario: Missing fields are tracked for follow-up
 - **WHEN** a field that the side panel previously relied on is not available in the new dataset
 - **THEN** its usage in the template and script SHALL be commented out with a clear reference to the missing-data report (capability `article-missing-data-report`) so future work can restore the section when data becomes available
+
+### Requirement: Explorer article modal preserves canonical document rules
+
+The explorer article surface implemented as `ArticleSidePanel.vue` (or a successor component retaining the same props and emit contract for callers) SHALL obey **Article side panel uses canonical document shape** and **Article side panel handles partial data gracefully** without weakening them. Replacing the slide-over with a blocking modal SHALL NOT change which fields are read from `ArticleDetail`, SHALL NOT introduce `local_id` or ORAMA-only dependencies, and SHALL continue to handle missing optional fields with omit or neutral empty states.
+
+#### Scenario: Modal opened from search hit
+
+- **WHEN** a user opens the article modal from an explorer search hit
+- **THEN** the selected hit's `document` SHALL be mapped into `ArticleDetail` and passed into the modal pipeline exactly as required by the baseline spec's search-hit scenario
+
+#### Scenario: Modal opened by document uid
+
+- **WHEN** the modal is opened with `documentUid` and without an inline `document` prop
+- **THEN** the implementation SHALL resolve the document through `/api/document-by-uid` and SHALL surface load and error states without throwing

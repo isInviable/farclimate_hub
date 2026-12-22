@@ -8,7 +8,7 @@ Define the shape of the consolidated SQL migration files under `packages/db/sql/
 
 ### Requirement: Consolidated SQL migration files produce identical schema
 
-The `packages/db/sql/` directory SHALL contain exactly 6 numbered SQL files that, when executed in order, produce a `knowledge` schema with the tables, indexes, and functions described by the remaining requirements in this spec. The files SHALL be:
+The `packages/db/sql/` directory SHALL contain 6 numbered setup files that, when executed in order, produce a `knowledge` schema with the tables, indexes, and functions described by the remaining requirements in this spec. The files SHALL be:
 
 1. `01_schema_and_extensions.sql` — schema creation and pgvector extension
 2. `02_tables.sql` — all tables with final column definitions and all indexes
@@ -16,6 +16,8 @@ The `packages/db/sql/` directory SHALL contain exactly 6 numbered SQL files that
 4. `04_search_functions.sql` — all knowledge-schema search functions
 5. `05_facet_functions.sql` — all knowledge-schema facet functions
 6. `06_public_api.sql` — public wrapper functions and GRANT statements
+
+The directory MAY also contain maintenance files that `db:create` does not run: `07_backfill_italian_fts.sql`, `drop_knowledge.sql` and `truncate_knowledge.sql`.
 
 #### Scenario: Fresh database setup produces correct tables
 - **WHEN** `db:create` runs the 6 consolidated SQL files on a fresh database with no `knowledge` schema
@@ -27,23 +29,15 @@ The `packages/db/sql/` directory SHALL contain exactly 6 numbered SQL files that
 
 #### Scenario: Fresh database setup produces correct functions
 - **WHEN** `db:create` completes on a fresh database
-- **THEN** the schema SHALL have functions: `knowledge.match_documents`, `knowledge.keyword_search`, `knowledge.hybrid_search`, `knowledge.get_filter_facets`, `knowledge.get_summary_facet_arrays`, and `knowledge.fulltext_fts_trigger`; plus public wrappers: `public.hybrid_search`, `public.keyword_search`, `public.get_all_documents`, `public.get_documents_by_ids`, `public.get_document_by_uid`, `public.get_filter_facets`, `public.get_summary_facet_arrays`
+- **THEN** the schema SHALL have functions: `knowledge.match_documents`, `knowledge.keyword_search`, `knowledge.hybrid_search`, `knowledge.get_filter_facets`, `knowledge.get_summary_facet_arrays`, `knowledge.ts_config_for_lang`, and `knowledge.fulltext_fts_trigger`; plus public wrappers: `public.hybrid_search`, `public.keyword_search`, `public.get_all_documents`, `public.get_documents_by_ids`, `public.get_document_by_uid`, `public.get_filter_facets`, `public.get_summary_facet_arrays`
 
 #### Scenario: GRANT statements are preserved
 - **WHEN** `db:create` completes
 - **THEN** the `anon` and `authenticated` roles SHALL have USAGE on `knowledge` schema and SELECT on all tables (including `knowledge.document_images`), with default privileges set for future tables
 
-### Requirement: Old migration files are removed
-
-All 16 original numbered SQL files (`00_create_schema.sql` through `15_add_health_impact_to_summary.sql`) SHALL be deleted from `packages/db/sql/`. The utility files `drop_knowledge.sql` and `truncate_knowledge.sql` SHALL remain unchanged.
-
-#### Scenario: No stale migration files remain
-- **WHEN** the refactoring is complete
-- **THEN** `packages/db/sql/` SHALL contain exactly 8 files: the 6 new consolidated files plus `drop_knowledge.sql` and `truncate_knowledge.sql`
-
 ### Requirement: create-tables.ts references consolidated files
 
-The `packages/db/src/create-tables.ts` file SHALL be updated to list the 6 new consolidated SQL files in order, replacing the previous 16-file list.
+The `packages/db/src/create-tables.ts` file SHALL list the 6 setup files in order.
 
 #### Scenario: create-tables.ts runs successfully
 - **WHEN** `npm run db:create` (or equivalent) is executed
@@ -55,7 +49,7 @@ The `packages/db/src/create-tables.ts` file SHALL be updated to list the 6 new c
 
 ### Requirement: No backfill UPDATE on fresh schema
 
-The consolidated migration files SHALL NOT contain any `UPDATE` statements intended to backfill existing data (such as `UPDATE knowledge.fulltext SET fulltext = fulltext`). The fts trigger SHALL fire naturally during data ingestion.
+The 6 setup files SHALL NOT contain any `UPDATE` statements intended to backfill existing data (such as `UPDATE knowledge.fulltext SET fulltext = fulltext`). The fts trigger SHALL fire naturally during data ingestion.
 
 #### Scenario: Trigger populates fts on insert
 - **WHEN** a row is inserted into `knowledge.fulltext` with a non-empty `fulltext` value and `lang = 'en'`

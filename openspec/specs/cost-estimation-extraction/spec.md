@@ -1,10 +1,10 @@
 # Cost estimation extraction
 
+## Purpose
+
 Pipeline extraction of a numeric cost (EUR) from `cost_benefit` text via Gemini, with caching and persistence to `knowledge.summary.cost_estimation`.
 
----
-
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Extract numeric cost estimation from cost_benefit text
 The pipeline SHALL provide a function `extract_cost_estimation(cost_benefit_text)` that sends the `cost_benefit` field to Gemini and returns a numeric value (float) or `null`. The prompt SHALL instruct Gemini to identify the total or most representative project cost in EUR from the text. If no clear numeric cost is present, the function SHALL return `null`.

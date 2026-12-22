@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+Provide filter facets with global and result-set counts through a public RPC, so that explorer facets represent the full matching set and their metadata is reused during page-only navigation.
+
+## Requirements
 
 ### Requirement: Filter facets available with global and result-set counts
 The system SHALL provide a way to obtain filter facets (unique values and counts) for the array fields `sectors`, `climate_impacts`, `adaptation_approaches`, `keywords`, and `biogeographical_regions` from `knowledge.summary`. The response SHALL include **global** counts (over the entire table) and, when a set of document IDs is supplied, **counts restricted to that set** (result set), so the UI can show both absolute counts and the percentage of available data in each category that the current results represent.

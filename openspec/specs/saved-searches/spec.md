@@ -1,3 +1,9 @@
+## Purpose
+
+Allow authenticated users to save, list, load and delete named searches scoped to a project, with owner-only access and availability from the filter sidebar and the pinboard.
+
+## Requirements
+
 ### Requirement: Database table for saved searches
 The system SHALL provide a `human.saved_searches` table with columns `id` (uuid PK), `project_id` (uuid FK to `human.projects`), `name` (text, not null), `filters` (jsonb, not null), `created_at` (timestamptz), and `updated_at` (timestamptz). The table SHALL cascade-delete when the parent project is deleted.
 

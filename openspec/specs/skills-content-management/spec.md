@@ -1,3 +1,7 @@
+## Purpose
+
+Allow connected admins to manage localized skills, tags and header images from the admin panel, with Supabase access control that exposes only published skills to the public.
+
 ## Requirements
 
 ### Requirement: Admin panel exposes skills management

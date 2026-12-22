@@ -355,12 +355,12 @@ The application SHALL NOT perform backfill of `body.data.location` for pins crea
 
 ### Requirement: Pinboard provides an in-page article side panel
 
-The pinboard (`PinBoardView` or successor, as used on both `/explorer/board` and `/explorer/board/public/[id]`) SHALL provide an in-page side-panel article reader powered by the existing `ArticleSidePanel` component. Opening the panel SHALL NOT navigate away from the pinboard; closing the panel SHALL leave the pinboard state unchanged (same view, same selected kind, same map/grid choice).
+The pinboard (`PinBoardView` or successor, as used on both `/explorer/board` and `/explorer/board/public/[id]`) SHALL provide an in-page article reader, shown as the modal defined in `explorer-article-modal-layout` and powered by the existing `ArticleSidePanel` component. Opening the panel SHALL NOT navigate away from the pinboard; closing the panel SHALL leave the pinboard state unchanged (same view, same selected kind, same map/grid choice).
 
 #### Scenario: Opening preserves pinboard state
 
 - **WHEN** the user opens the article drawer on the pinboard with any view selected (grid or map)
-- **THEN** the drawer SHALL appear as a side slideover without replacing the pinboard’s main area, and the pinboard view/section selection SHALL be preserved while the drawer is open
+- **THEN** the drawer SHALL appear as a modal over the pinboard without navigating away from it, and the pinboard view/section selection SHALL be preserved while the drawer is open
 
 #### Scenario: Drawer is available on the public shared board
 
@@ -416,17 +416,31 @@ The article side panel SHALL accept either a preloaded `ArticleDetail` or a `doc
 
 ### Requirement: Drawer renders an optional pins-in-article section
 
-When the caller passes a non-empty list of `HumanPinRow` belonging to the opened article, the side panel SHALL render a dedicated section inside its body showing those pins with their localized kind labels and, when non-empty, their `user_note`. When the caller passes no pins (for example the explorer usage), the panel SHALL NOT render the section.
+When the opened article has one or more resolved pins (either passed explicitly by the caller or derived from the shared authenticated pin store for the article's `source_document_uid`), the article view inside the drawer SHALL surface those pins through the **Your pins** primary tab defined in capability `article-pins-tab`, not through a separate footer section in the drawer body.
+
+When no pins exist for the opened article, the drawer SHALL NOT render a pins section or **Your pins** tab.
+
+Callers MAY continue to pass an optional `pins` prop to `ArticleSidePanel` for contexts that do not use the authenticated pin store (for example public shared boards). The panel SHALL forward that prop to the article view for pin resolution.
 
 #### Scenario: Pins section appears when pins are provided
 
-- **WHEN** the drawer opens with a non-empty pins list
-- **THEN** the body SHALL include a clearly labeled section listing those pins
+- **WHEN** the drawer opens with a non-empty pins list for the article
+- **THEN** the article view SHALL show the **Your pins** primary tab with those pins and SHALL NOT render a separate footer pins card below the tab content
+
+#### Scenario: Explorer shows pins tab when store has rows
+
+- **WHEN** the explorer opens the article drawer without an explicit pins prop but the shared pin store contains pins for that article
+- **THEN** the article view SHALL show the **Your pins** tab with the filtered pins
 
 #### Scenario: Pins section is absent when pins are not provided
 
-- **WHEN** the drawer opens without a pins list (existing explorer usage)
-- **THEN** the body SHALL NOT render any pins section and behavior SHALL match the current explorer experience
+- **WHEN** the drawer opens and no pins exist for the article in the list the article view resolves
+- **THEN** the article view SHALL NOT show a **Your pins** tab or any pins footer section
+
+#### Scenario: Map and card entry still pass pins context
+
+- **WHEN** the user opens the drawer from a pin board map marker or pin card click
+- **THEN** the drawer SHALL pass the grouped sibling pins for that `source_document_uid` and the **Your pins** tab SHALL list them
 
 ### Requirement: Capturable blocks replace cosmetic block selection
 
@@ -619,7 +633,7 @@ The application SHALL persist pins that represent the **entire** catalog knowled
 
 #### Scenario: Document pin is not a text_segment
 
-- **WHEN** a user creates a pin intended to represent the whole document from an allowed write path in this change
+- **WHEN** a user creates a pin intended to represent the whole document from an allowed write path
 - **THEN** the inserted `human.pins` row SHALL have `body_kind` `document` and SHALL NOT have `body_kind` `text_segment` solely for that intent
 
 #### Scenario: Fragment pin remains a fragment kind

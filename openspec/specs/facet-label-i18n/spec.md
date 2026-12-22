@@ -1,5 +1,7 @@
 # Facet label i18n
 
+## Purpose
+
 Display-layer translation for canonical English taxonomy values (facets and keywords) using the `facets.*` locale namespace.
 
 ## Requirements

@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+Role-based authorization for Connected Action editors: durable `connected_admin` role assignments, exposed as a signal in the Supabase access token, without changing baseline authenticated access.
+
+## Requirements
 
 ### Requirement: Elevated Connected Action editors have explicit `connected_admin` role assignments
 The platform SHALL provide a durable role-assignment model that can associate specific authenticated users with the `connected_admin` application role for elevated Connected Action authorization.

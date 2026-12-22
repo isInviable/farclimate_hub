@@ -1,4 +1,8 @@
-## ADDED Requirements
+## Purpose
+
+Define the `human.projects` model, owned directly by Supabase Auth users: reproducible setup, owner-only access, a default project for new users, and the guarantee that users always retain at least one project.
+
+## Requirements
 
 ### Requirement: Human project setup is bootstrap reproducible
 The system SHALL provision human-domain project infrastructure through `packages/supabase-setup` so a brand-new Supabase project can recreate the same project structure by running the setup pipeline.
@@ -66,17 +70,6 @@ The system SHALL enforce row-level access so authenticated users can update and 
 #### Scenario: User cannot delete another user's project
 - **WHEN** an authenticated user deletes a project row owned by a different user
 - **THEN** the delete MUST be denied by policy
-
-### Requirement: Users always retain at least one owned project
-The system SHALL prevent deletion of a project when it is the only project owned by that user.
-
-#### Scenario: User cannot delete their last project
-- **WHEN** an authenticated user attempts to delete a project row and that row is their only owned project
-- **THEN** the delete MUST be rejected by the database
-
-#### Scenario: User can delete a project when another owned project exists
-- **WHEN** an authenticated user attempts to delete a project row and they own at least one other project
-- **THEN** the delete MUST succeed subject to existing owner-only RLS policies
 
 ### Requirement: Default project is provisioned for new auth users
 The system SHALL automatically create one default project per new auth user through the signup bootstrap path, without requiring a separate client-side create call.

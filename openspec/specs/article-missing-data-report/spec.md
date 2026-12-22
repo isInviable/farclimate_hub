@@ -1,8 +1,10 @@
 # Article missing data report spec
 
+## Purpose
+
 Developer-facing report describing which ArticleSidePanel.vue fields and sections cannot currently be populated from the Supabase-backed dataset.
 
----
+## Requirements
 
 ### Requirement: Missing data report for article side panel
 

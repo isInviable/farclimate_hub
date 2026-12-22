@@ -60,13 +60,12 @@ Each rendered section body SHALL be passed through MarkdownIt with `html`, `link
 
 ### Requirement: Nuxt UI layout
 
-Section blocks SHALL use Nuxt UI primitives (e.g. `UCard`) for visual consistency with the explorer; icons MAY be shown per section using `UIcon` / Iconify identifiers aligned with the previous structured view where applicable.
+Each visible recipe section SHALL be a distinct block with a numbered heading and a markdown body, inside the continuous scroll defined in `explorer-article-modal-navigation`. Loading, error and empty states SHALL use Nuxt UI components.
 
 #### Scenario: Default structured layout
 
-- **WHEN** the structured tab is displayed on desktop
-
-- **THEN** each visible section appears as a distinct card (or equivalent Nuxt UI container) with heading and markdown body
+- **WHEN** the recipe is displayed on desktop
+- **THEN** each visible section appears as a separate block with a numbered heading and its markdown body
 
 ### Requirement: Replace legacy UI with Nuxt UI on touched files
 

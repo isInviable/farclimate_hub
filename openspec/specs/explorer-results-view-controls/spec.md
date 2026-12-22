@@ -1,8 +1,10 @@
 # Explorer results view controls
 
+## Purpose
+
 Shared toolbar and state for explorer result viewmodes: pagination, sorting, and bulk selection using Nuxt UI.
 
----
+## Requirements
 
 ### Requirement: Shared paging and sorting state
 

@@ -7,31 +7,42 @@
 ## 2. Section-aware chunking for fulltext (Python)
 
 - [x] 2.1 Add a markdown-aware chunker that splits `fulltext` on heading / blank-line boundaries into chunks under a configurable char budget (~4,000), never splitting inside a fenced code block.
-- [x] 2.2 Translate each chunk and reassemble preserving original separators, heading hierarchy, lists, and links/URLs.
+- [ ] 2.2 Translate each chunk and reassemble preserving original separators, heading hierarchy, lists, and links/URLs.
 - [x] 2.3 Route only `fulltext` through the chunker when above the threshold; translate short fulltext in a single call.
 
 ## 3. Cache fidelity + versioning (Python)
 
 - [x] 3.1 Bump the field-translation cache key version `v2` → `v3` so prior truncated outputs are invalidated.
-- [x] 3.2 Cache `fulltext` at chunk granularity (`v3:{lang}:fulltext:{chunkHash}`) so unchanged sections reuse cache; never persist empty/failed results as final.
+- [ ] 3.2 Cache `fulltext` at chunk granularity (`v3:{lang}:fulltext:{chunkHash}`) so unchanged sections reuse cache; never persist empty/failed results as final.
 
 ## 4. Length-parity validation + reporting (Python)
 
 - [x] 4.1 After reassembly, compute translated/source length ratio per document and target language; warn when below a configurable floor (default 0.5).
-- [x] 4.2 Surface per-doc/lang ratios and below-floor flags in `apps/web/scripts/multilang-search-report.mjs` / `docs/multilang-free-text-search-report.md` (or an equivalent run summary).
+- [ ] 4.2 Surface per-doc/lang ratios and below-floor flags in `apps/web/scripts/multilang-search-report.mjs` / `docs/multilang-free-text-search-report.md` (or an equivalent run summary).
 
 ## 5. Regenerate translations + re-ingest (no DDL)
 
-- [x] 5.1 Run `python pipeline/translate_augmented.py --lang es` and `--lang it`; confirm output JSON keeps the existing structure (`source_file`, `lang`, `title`, `subtitle`, `summary`, `fulltext`, `recipe`) with complete `fulltext`. *(ES: 140 docs avg ratio 1.13; IT: 145 docs avg ratio 1.12; 0 below floor both)*
+- [ ] 5.1 Run `python pipeline/translate_augmented.py --lang es` and `--lang it`; confirm output JSON keeps the existing structure (`source_file`, `lang`, `title`, `subtitle`, `summary`, `fulltext`, `recipe`) with complete `fulltext`. *(ES: 140 docs avg ratio 1.13; IT: 145 docs avg ratio 1.12; 0 below floor both)*
 - [x] 5.2 Run `cd packages/db && pnpm db:push` to persist updated `fulltext` / `summary_multilang`.
 - [x] 5.3 Run `pnpm db:embed -- --langs=es,it` to regenerate ES/IT embeddings from complete fulltext.
 
 ## 6. Verification
 
-- [x] 6.1 SQL sanity: `length(fulltext)` per lang per document; confirm ES/EN and IT/EN ratios are within the healthy band (no docs near ~0.01).
+- [ ] 6.1 SQL sanity: `length(fulltext)` per lang per document; confirm ES/EN and IT/EN ratios are within the healthy band (no docs near ~0.01).
 - [x] 6.2 Re-run the multilang matrix test + report (`pnpm --filter web test:multilang-search`, `report:multilang-search`) and compare per-intent totals + `document_uid` overlap against the pre-fix baseline.
-- [x] 6.3 Spot-check 2–3 translated docs for preserved markdown structure (headings, lists, links) and natural ES/IT prose.
+- [ ] 6.3 Spot-check 2–3 translated docs for preserved markdown structure (headings, lists, links) and natural ES/IT prose.
 
-## 7. OpenSpec (after implementation)
+## 7. Defects found in the audit of 2026-12-22
 
-- [ ] 7.1 When implementation is complete and verified, run the apply workflow through tasks, then archive the change per project OpenSpec archive rules.
+Tasks 2.2, 3.2, 4.2, 5.1, 6.1 and 6.3 were reopened because the generated files contradict them.
+
+- [ ] 7.1 Keep the whitespace around each chunk when rejoining; about 1,250 headings in the 285 non-empty translations are stuck to the preceding text
+- [ ] 7.2 Do not write a full text as final when a chunk fails; 7 documents have an empty `fulltext` (es: pages 31, 84, 108, 127, 138, 142; it: page 70)
+- [ ] 7.3 Record failed documents in the parity report, and keep the results of other languages when the script runs again
+- [ ] 7.4 Reject responses that stop at the output-token limit, and set the reasoning budget on the recipe request
+- [ ] 7.5 Split blocks over the chunk limit at line or sentence boundaries; 51 boundaries in 43 source documents fall mid-line
+- [ ] 7.6 Regenerate and reload `es` and `it`, then repeat the checks in section 6
+
+## 8. OpenSpec (after implementation)
+
+- [ ] 8.1 When implementation is complete and verified, run the apply workflow through tasks, then archive the change per project OpenSpec archive rules.
