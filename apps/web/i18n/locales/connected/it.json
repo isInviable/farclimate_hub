@@ -278,13 +278,13 @@
         "unmappedHelp": "Autorità fuori dal sistema NUTS e senza geometria di regione statistica Eurostat (Ucraina, Georgia, Armenia, Moldavia, Bosnia ed Erzegovina, territori d'oltremare e siti non europei)."
       },
       "count": {
-        "rlas": "{n} ALR coinvolta | {n} ALR coinvolte",
+        "rlas": "{n} RLA coinvolta | {n} RLA coinvolte",
         "partners": "{n} partner di progetto | {n} partner di progetto",
         "signatories": "{n} firmatario della Charter | {n} firmatari della Charter"
       },
       "multiples": {
         "hint": "Le tre mappe condividono zoom, spostamento e cursore: passa su una per vedere la stessa area nelle altre; fai clic per aprirne la scheda qui sopra.",
-        "rlas": "ALR COINVOLTE",
+        "rlas": "RLA COINVOLTE",
         "rlasMeasure": "regioni ed enti locali",
         "partners": "PARTNER DI PROGETTO (CORDIS)",
         "partnersMeasure": "organizzazioni",
@@ -321,7 +321,7 @@
     },
     "territories": {
       "intro": "Scegli un luogo e guarda cosa fa lì la Missione: quali regioni ed enti locali hanno firmato la Charter, quali lavorano con i progetti della Missione come dimostratori, replicatori o partner di ricerca, quali ricevono assistenza tecnica e quali organizzazioni locali sono partner di progetti della Missione.",
-      "help": "I luoghi sono mappati su aree NUTS 3 (NUTS 2 per le autorità regionali). Una ALR coinvolta è una regione o un ente locale che lavora con un progetto della Missione o con MIP4Adapt: è elencata nel Barometro della Missione (appendice 5) o è partner di un progetto della Missione (CORDIS). La mappa colloca ogni autorità nella propria area; un progetto che lavora con un'autorità regionale o nazionale compare nella scheda di ogni area che questa copre, come se vi lavorasse tramite quell'autorità, e non colora la mappa, perché l'appendice 5 non dice in quali aree si svolge il lavoro. Esempio, Østjylland (DK042): Aarhus City lavora con BLOSSOM e URBREATH; NBRACER, Precilience, RESIST e TRANSFORM lavorano con Central Denmark Region (DK04), che copre cinque aree NUTS 3.",
+      "help": "I luoghi sono mappati su aree NUTS 3 (NUTS 2 per le autorità regionali). Una RLA coinvolta è una regione o un ente locale che lavora con un progetto della Missione o con MIP4Adapt: è elencata nel Barometro della Missione (appendice 5) o è partner di un progetto della Missione (CORDIS). La mappa colloca ogni autorità nella propria area; un progetto che lavora con un'autorità regionale o nazionale compare nella scheda di ogni area che questa copre, come se vi lavorasse tramite quell'autorità, e non colora la mappa, perché l'appendice 5 non dice in quali aree si svolge il lavoro. Esempio, Østjylland (DK042): Aarhus City lavora con BLOSSOM e URBREATH; NBRACER, Precilience, RESIST e TRANSFORM lavorano con Central Denmark Region (DK04), che copre cinque aree NUTS 3.",
       "indicatorsFor": "INDICATORI PER {name} ({id}): un insieme diverso da quello della mappa intera",
       "showAll": "MOSTRA TUTTO",
       "aboutTitle": "Sui dati.",
@@ -352,20 +352,20 @@
       "hideLegend": "Nascondi legenda",
       "hide": "NASCONDI",
       "showLegend": "MOSTRA LEGENDA",
-      "legendRla": "ALR coinvolta",
+      "legendRla": "RLA coinvolta",
       "legendPartners": "Partner di progetto",
       "legendNote": "{rla}: una regione o un ente locale che lavora con un progetto della Missione o con MIP4Adapt. {partners}: organizzazioni con sede nell'area che partecipano a progetti della Missione (CORDIS). Le aree sono regioni {level}. I colori non indicano il tipo di progetto.",
       "legendSignatory": "Firmatario della Charter con sede qui",
-      "activitySummary": "Attività della Missione in {total} aree: {rla} con una ALR coinvolta, {partners} solo con partner di progetto.",
+      "activitySummary": "Attività della Missione in {total} aree: {rla} con una RLA coinvolta, {partners} solo con partner di progetto.",
       "zoomHint": "Ctrl/⌘ + rotellina per lo zoom · trascina per spostare",
       "cls": {
         "both": {
-          "short": "ALR coinvolta + partner di progetto",
-          "label": "ALR coinvolta + partner di progetto"
+          "short": "RLA coinvolta + partner di progetto",
+          "label": "RLA coinvolta + partner di progetto"
         },
         "projects": {
-          "short": "solo ALR coinvolta",
-          "label": "Solo ALR coinvolta"
+          "short": "solo RLA coinvolta",
+          "label": "Solo RLA coinvolta"
         },
         "partners": {
           "short": "solo partner di progetto",
@@ -383,7 +383,7 @@
       },
       "profileTitle": "SCHEDA DEL TERRITORIO",
       "profileEmpty": "Fai clic su un'area della mappa, o cerca un luogo, per vedere cosa fa lì la Missione: quali progetti della Missione lavorano con le sue regioni ed enti locali, quali di essi sono firmatari della Charter e quali organizzazioni locali partecipano a progetti della Missione, qui o altrove.",
-      "s1": "1 · PROGETTI DELLA MISSIONE CHE LAVORANO CON ALR DI QUI · {n}",
+      "s1": "1 · PROGETTI DELLA MISSIONE CHE LAVORANO CON RLA DI QUI · {n}",
       "s1Empty": "Nessun progetto della Missione elenca un ente locale di quest'area nell'appendice 5.",
       "s1Above": "TRAMITE UN'AUTORITÀ REGIONALE O NAZIONALE · {n}",
       "s1AboveNote": "Progetti che elencano un'autorità regionale o nazionale che copre quest'area; l'appendice 5 non dice in quali delle sue aree lavorano.",
@@ -405,7 +405,7 @@
       "none": "Nessuna",
       "layersTitle": "I tre livelli affiancati",
       "layersHelpTitle": "Piccoli multipli",
-      "layersHelp": "Le stesse {unit} e gli stessi filtri della mappa qui sopra, un livello per mappa: ALR coinvolte (regioni ed enti locali che lavorano con progetti della Missione o con MIP4Adapt), partner di progetto (CORDIS) e firmatari della Charter. Zoom, spostamento e cursore sono condivisi.",
+      "layersHelp": "Le stesse {unit} e gli stessi filtri della mappa qui sopra, un livello per mappa: RLA coinvolte (regioni ed enti locali che lavorano con progetti della Missione o con MIP4Adapt), partner di progetto (CORDIS) e firmatari della Charter. Zoom, spostamento e cursore sono condivisi.",
       "unitNuts3": "aree NUTS-3",
       "unitNuts2": "regioni NUTS-2",
       "entitiesOf": "Entità di {name}",
@@ -438,18 +438,18 @@
       "regionalNational": "REGIONALE / NAZIONALE",
       "showMore": "MOSTRA ALTRI 100",
       "stat": {
-        "engaged": "ALR COINVOLTE",
+        "engaged": "RLA COINVOLTE",
         "engagedSub": "Regioni ed enti locali in progetti della Missione o in MIP4Adapt · {n} con progetti di ricerca",
         "signatories": "FIRMATARI DELLA CHARTER",
         "signatoriesSub": "{engaged} coinvolti, {notYet} non ancora coinvolti",
-        "technical": "ALR CHE RICEVONO ASSISTENZA TECNICA",
-        "demonstrators": "ALR DIMOSTRATRICI",
-        "replicators": "ALR REPLICATRICI",
+        "technical": "RLA CHE RICEVONO ASSISTENZA TECNICA",
+        "demonstrators": "RLA DIMOSTRATRICI",
+        "replicators": "RLA REPLICATRICI",
         "inIA": "Nelle Azioni di innovazione",
         "partners": "PARTNER DI PROGETTO",
-        "partnersSub": "Tutte le organizzazioni nei progetti della Missione (CORDIS), comprese le ALR",
+        "partnersSub": "Tutte le organizzazioni nei progetti della Missione (CORDIS), comprese le RLA",
         "projectsHere": "PROGETTI DELLA MISSIONE QUI",
-        "projectsHereSub": "Lavorano con ALR di quest'area · altri {n} tramite un'autorità regionale o nazionale",
+        "projectsHereSub": "Lavorano con RLA di quest'area · altri {n} tramite un'autorità regionale o nazionale",
         "nDemonstrators": "{n} dimostratrice | {n} dimostratrici",
         "nReplicators": "{n} replicatrice | {n} replicatrici",
         "nTechnical": "{n} con assistenza tecnica",
