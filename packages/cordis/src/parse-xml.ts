@@ -115,6 +115,18 @@ function asString(value: unknown): string {
   return String(value);
 }
 
+/**
+ * A few CORDIS organisation names arrive CSV-escaped inside the XML itself, e.g.
+ * `"NATIONAL CENTER FOR SCIENTIFIC RESEARCH ""DEMOKRITOS"""` or `"NCSR ""D"""`.
+ * Undo that layer: drop the wrapping quotes and turn each `""` back into `"`.
+ */
+function organisationName(value: unknown): string {
+  let name = asString(value);
+  if (!name.includes('""')) return name;
+  if (name.length >= 2 && name.startsWith('"') && name.endsWith('"')) name = name.slice(1, -1);
+  return name.replace(/""/g, '"');
+}
+
 function parseFloatSafe(value: unknown): number | "" {
   if (value === undefined || value === null || value === "") return "";
   const num = Number(String(value).replace(/,/g, ""));
@@ -206,8 +218,8 @@ export async function parseCordisXmlDirectory(
       const candidate: EntityCsvRow = {
         id: entityId,
         vatNumber: asString(organization.vatNumber),
-        legalName: asString(organization.legalName),
-        shortName: asString(organization.shortName),
+        legalName: organisationName(organization.legalName),
+        shortName: organisationName(organization.shortName),
         addressStreet: asString(address?.street),
         addressCity: asString(address?.city),
         addressPostalCode: asString(address?.postalCode),

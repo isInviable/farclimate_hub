@@ -123,6 +123,48 @@ Safe sequence:
 
 If you apply `02_rls.sql` without dropping the live write policies, the database will look stricter and still be wide open.
 
+## EU Mission layer
+
+A second, static dataset sits on top of the CORDIS tables. It holds the EU Mission on Adaptation
+project types, the territories where projects act, Mission Charter signatories, and a unified
+catalogue of the organisations behind them. The Connected Action views Territories and
+Research ↔ Demonstration read it, and so do the project-type filters in the Dashboard and UMAP.
+
+- **Source:** `packages/cordis/data/mission/*.json`, the final outputs of the Connected Action Lab
+  prototype (provenance and expected counts are in that folder's README). No updates are expected,
+  so its cleaning pipeline was not ported.
+- **Tables** (`sql/03_mission_tables.sql`): `mission_projects`, `mission_territories`,
+  `mission_project_territories`, `mission_eea_signatories`, `mission_actors`, the three
+  `mission_actor_*` link tables, and `data_sources` (per-source cut-off dates for the dashboard).
+  They point at `projects_cordis` / `entities_cordis` by uuid and copy no CORDIS field.
+- **Read views** (`sql/05_mission_views.sql`): `mission_projects_v`, `mission_territories_v`,
+  `mission_project_territories_v` and `mission_actors_v` return the shape of the Lab's JSON
+  (`types/mission.ts`), so the web repository reads each with one select. They also derive what
+  would go stale if stored: `lifecycle` from the CORDIS dates, projects per territory, and the
+  actors' current CORDIS entity types. The views use `security_invoker`, so the tables' RLS applies.
+- **Codes, not labels**: `mission_actors.nature`, `signatory_source` and `nature_source` hold codes
+  (`local_authority`, `annex5`…) enforced by check constraints. The web app translates them.
+- **RLS** (`sql/04_mission_rls.sql`): public read, no API writes. Unlike `02_rls.sql`, it is safe
+  against hosted because these tables have no hand-made policies.
+- **New CORDIS projects** simply have no Mission row. Deleting a project cascades to its Mission rows.
+- **MIP4Adapt** is a Mission service contract, not a CORDIS project. Its territory links carry
+  `programme = 'MIP4Adapt'` instead of a `project_id`.
+- `cordis:push` sets `data_sources.cutoff_date` for `cordis` to the day of the push.
+
+```bash
+pnpm db:backup
+pnpm mission:create:local && pnpm mission:push:local --dry-run && pnpm mission:push:local   # rehearse
+pnpm mission:create --remote
+pnpm mission:push --remote --dry-run
+pnpm mission:push --remote
+```
+
+`mission:push` replaces the whole layer in one transaction. Before it commits, it checks every
+row count and checks that `mission_territories_v` reproduces the source project counts. Its report
+lists the projects whose derived `lifecycle` no longer matches the Barometer. That list is
+expected to grow as projects end. It aborts, listing the missing ids, if any CORDIS project or entity it refers to is absent.
+`cordis:drift` does not cover these tables.
+
 ## Judgement call already made (2026)
 
 `CONFERENCE_PROCEEDING` publications were remapped from category 8 (*other*) to 3 (*conference proceedings*) because the old lookup only knew the plural `CONFERENCE_PROCEEDINGS`. That moved 48 existing rows. To undo it, remove `CONFERENCE_PROCEEDING` from id 3 in `taxonomy.ts` and re-run parse + push.

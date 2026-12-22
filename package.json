@@ -17,12 +17,18 @@
     "db:push": "pnpm --filter @farclimate/db run db:push",
     "db:reset": "pnpm --filter @farclimate/db run db:reset",
     "db:backup": "bash scripts/backup-remote-db.sh",
+    "db:restore-local": "bash scripts/restore-local-db.sh",
     "cordis:download": "pnpm --filter @farclimate/cordis run cordis:download",
     "cordis:parse": "pnpm --filter @farclimate/cordis run cordis:parse",
     "cordis:create": "pnpm --filter @farclimate/cordis run cordis:create",
     "cordis:push": "pnpm --filter @farclimate/cordis run cordis:push",
     "cordis:audit": "pnpm --filter @farclimate/cordis run cordis:audit",
     "cordis:audit-quality": "pnpm --filter @farclimate/cordis run cordis:audit-quality",
-    "cordis:drift": "pnpm --filter @farclimate/cordis run cordis:drift"
+    "cordis:drift": "pnpm --filter @farclimate/cordis run cordis:drift",
+    "cordis:push:local": "bash scripts/with-local-db.sh pnpm --filter @farclimate/cordis run cordis:push",
+    "mission:create": "pnpm --filter @farclimate/cordis run mission:create",
+    "mission:push": "pnpm --filter @farclimate/cordis run mission:push",
+    "mission:create:local": "bash scripts/with-local-db.sh pnpm --filter @farclimate/cordis run mission:create",
+    "mission:push:local": "bash scripts/with-local-db.sh pnpm --filter @farclimate/cordis run mission:push"
   }
 }
