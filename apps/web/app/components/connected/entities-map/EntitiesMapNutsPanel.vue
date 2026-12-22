@@ -1,30 +1,30 @@
 <template>
   <article class="absolute right-3 top-3 z-10 w-[300px] text-xs">
     <SidePanel
-      title="regions NUTS3"
+      :title="t('connectedViews.entitiesMap.nutsPanel')"
       :tot="visibleRegionCount"
       :count_active="activeRegions.size"
       :count_selected="selectedNutsIds.length"
       :default-open="true"
     >
       <template #help>
-        <CaHelp title="NUTS3 regions" align="right" :w="280">
-          Filter by EU NUTS level-3 region. Selecting regions includes projects with entities there;
-          multiple regions use OR. Use <strong>NUTS3</strong> map mode to hover or click regions.
+        <CaHelp :title="t('connectedViews.entitiesMap.nutsTitle')" align="right" :w="280">
+          <i18n-t keypath="connectedViews.entitiesMap.nutsHelp" tag="span" scope="global">
+            <template #mode><strong>NUTS3</strong></template>
+          </i18n-t>
         </CaHelp>
       </template>
       <template #content>
         <div class="mb-3">
           <div class="mb-1 flex items-center justify-between gap-2">
             <span class="flex items-center gap-1 font-mono text-2xs uppercase tracking-widest text-neutral-dark">
-              Min entities
-              <CaHelp title="Min entities" align="right" :w="260">
-                Hides regions with fewer than this many entities, and removes their dots from the map.
-                Independent of risk/theme filters. Set to 0 to show all regions.
+              {{ t('connectedViews.entitiesMap.minEntities') }}
+              <CaHelp :title="t('connectedViews.entitiesMap.minEntities')" align="right" :w="260">
+                {{ t('connectedViews.entitiesMap.minEntitiesHelp') }}
               </CaHelp>
             </span>
             <span class="font-mono text-[11px] text-neutral-darkest">
-              {{ minEntitiesPerNuts > 0 ? `≥ ${minEntitiesPerNuts}` : "Off" }}
+              {{ minEntitiesPerNuts > 0 ? `≥ ${minEntitiesPerNuts}` : t('connectedViews.common.off') }}
             </span>
           </div>
           <USlider
@@ -40,7 +40,7 @@
           v-model="nutsSearch"
           icon="i-heroicons-magnifying-glass"
           size="sm"
-          placeholder="Search regions…"
+          :placeholder="t('connectedViews.entitiesMap.searchRegions')"
           class="mb-2"
         />
         <ul v-if="displayedRegions.length" class="max-h-[200px] overflow-y-auto">
@@ -58,17 +58,17 @@
             <span class="text-neutral-dark"> — {{ entityCountByRegion.get(id) ?? 0 }}</span>
           </li>
         </ul>
-        <p v-else class="py-2 text-neutral-dark">No matches</p>
+        <p v-else class="py-2 text-neutral-dark">{{ t('connectedViews.common.noMatches') }}</p>
       </template>
     </SidePanel>
 
     <div class="mt-2 border border-neutral-darkest bg-neutral-lightest p-3">
       <div class="flex justify-between gap-2">
         <p class="font-mono text-[11px] text-neutral-darkest">
-          {{ hoveredNutsId ? getNutsNameById(hoveredNutsId) : "Hover over a NUTS area" }}
+          {{ hoveredNutsId ? getNutsNameById(hoveredNutsId) : t('connectedViews.entitiesMap.hoverNuts') }}
         </p>
         <p class="text-right font-mono text-[11px]">
-          <strong class="text-trust-blue-darkest">{{ hoveredEntitiesCount }}</strong> entities
+          <strong class="text-trust-blue-darkest">{{ hoveredEntitiesCount }}</strong> {{ t('connectedViews.entitiesMap.entitiesWord', hoveredEntitiesCount) }}
         </p>
       </div>
 
@@ -88,6 +88,7 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
 import { matchesSearch, sortByRelevance } from "~/utils/sortFilterList";
 
 const props = defineProps<{

@@ -1,4 +1,5 @@
 <script setup>
+const { t } = useI18n();
 import BANDetail from "./BANDetail.vue";
 
 const props = defineProps({
@@ -47,7 +48,7 @@ const formattedValue = computed(() => props.formatter(props.value));
         v-if="props.items.length > 0"
         class="inline-flex h-[30px] w-[30px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-neutral-darkest p-0 transition-colors hover:border-[var(--ca-accent)] hover:bg-[var(--ca-accent)] hover:text-neutral-lightest"
         type="button"
-        aria-label="View details"
+        :aria-label="t('connectedViews.dashboard.viewDetails')"
         @click="slideoverOpen = true"
       >
         <svg

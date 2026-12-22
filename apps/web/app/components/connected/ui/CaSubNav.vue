@@ -22,7 +22,7 @@
           class="font-mono text-2xs tracking-widest"
           :class="isActive(item.to) ? 'font-bold' : 'font-medium'"
         >
-          {{ item.label.toUpperCase() }}
+          {{ t(`connectedViews.nav.${item.key}.label`).toUpperCase() }}
         </span>
       </NuxtLinkLocale>
     </nav>
@@ -31,6 +31,8 @@
 
 <script setup lang="ts">
 import { connectedNav } from "../connectedNav";
+
+const { t } = useI18n();
 
 const route = useRoute();
 

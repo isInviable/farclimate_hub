@@ -1,4 +1,5 @@
 <script setup>
+const { t } = useI18n();
 import { max, scaleQuantile, scaleLinear } from "d3";
 import * as geo from "d3-geo";
 import { useElementSize } from "@vueuse/core";
@@ -342,7 +343,7 @@ function onNonEuropeanClick(country) {
             class="text-sm fill-gray-600"
             text-anchor="start"
           >
-            Other Countries:
+            {{ t('connectedViews.dashboard.otherCountries') }}
           </text>
           <g
             v-for="(country, i) in nonEuropeanCountries"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n();
 import { scaleLinear, max, min } from "d3";
 import { useElementSize } from "@vueuse/core";
 
@@ -182,7 +183,7 @@ const hoveredSvgIndex = ref<number | null>(null);
   <div ref="containerRef" class="w-full bg-neutral-lightest border border-neutral-darkest">
     <div class="p-6">
       <h2 class="mb-6 font-mono text-xs font-bold uppercase tracking-[0.06em] text-neutral-darkest">
-        PROJECTS EVOLUTION <span class="text-neutral-dark font-normal">BY</span> TOPIC
+        {{ t('connectedViews.dashboard.evolution.before') }} <span class="text-neutral-dark font-normal">{{ t('connectedViews.dashboard.evolution.by') }}</span> {{ t('connectedViews.dashboard.evolution.after') }}
       </h2>
       
       <div class="relative flex">
@@ -359,7 +360,7 @@ const hoveredSvgIndex = ref<number | null>(null);
                 : 'bg-gray-50 cursor-not-allowed opacity-50'
             ]"
             type="button"
-            aria-label="Scroll up"
+            :aria-label="t('connectedViews.common.scrollUp')"
           >
             <svg
               width="24"
@@ -387,7 +388,7 @@ const hoveredSvgIndex = ref<number | null>(null);
                 : 'bg-gray-50 cursor-not-allowed opacity-50'
             ]"
             type="button"
-            aria-label="Scroll down"
+            :aria-label="t('connectedViews.common.scrollDown')"
           >
             <svg
               width="24"
@@ -417,7 +418,7 @@ const hoveredSvgIndex = ref<number | null>(null);
         }"
       >
         <div class="font-semibold">{{ tooltip.topicLabel }}</div>
-        <div>{{ tooltip.year }}: {{ tooltip.count }} projects</div>
+        <div>{{ tooltip.year }}: {{ t('connectedViews.dashboard.evolution.tooltip', { n: tooltip.count }, tooltip.count) }}</div>
       </div>
     </div>
   </div>

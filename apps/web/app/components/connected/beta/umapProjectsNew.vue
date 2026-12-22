@@ -133,6 +133,7 @@
 </template>
 
 <script lang="ts" setup>
+  const { t } = useI18n();
   import { useElementSize } from '@vueuse/core'
   import { useTemplateRef } from 'vue'
   import * as d3 from "d3";
@@ -501,7 +502,7 @@
       title: data.title,
       subtitle: data.subtitle || '',
       value: data.value,
-      valueLabel: data.valueLabel || 'Value',
+      valueLabel: data.valueLabel || t('connectedViews.umap.value'),
       value2: data.value2,
       value2Label: data.value2Label || ''
     };
@@ -535,9 +536,9 @@
     
     return {
       title: project.label || project.title || project.acronym || project.id,
-      subtitle: [project.type ? missionTypeLabel(project.type) : null, dateRange || null].filter(Boolean).join(' · ') || undefined,
+      subtitle: [project.type ? missionTypeLabel(project.type, t) : null, dateRange || null].filter(Boolean).join(' · ') || undefined,
       value: project.totalCost,
-      valueLabel: 'Total Cost',
+      valueLabel: t('connectedViews.network.totalCost'),
       value2: project.entitiesCount,
       value2Label: 'Entities'
     };

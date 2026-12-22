@@ -1,0 +1,501 @@
+{
+  "connectedViews": {
+    "nav": {
+      "overview": {
+        "label": "Panoramica",
+        "description": "Esplora la rete europea di adattamento climatico"
+      },
+      "dashboard": {
+        "label": "Dashboard",
+        "description": "Panoramica della rete europea di adattamento climatico"
+      },
+      "entitiesMap": {
+        "label": "Mappa delle entità",
+        "description": "Distribuzione geografica delle entità in Europa"
+      },
+      "network": {
+        "label": "Collegamenti progetto–entità",
+        "description": "Grafo delle relazioni tra progetti ed entità"
+      },
+      "umap": {
+        "label": "UMAP dei progetti",
+        "description": "Raggruppamento semantico dei progetti in uno spazio 2D"
+      },
+      "territories": {
+        "label": "Territori",
+        "description": "Dove agiscono i progetti della Missione, rispetto a dove hanno sede i loro partner"
+      },
+      "links": {
+        "label": "Ricerca ↔ dimostrazione",
+        "description": "Organizzazioni e territori condivisi dai progetti di ricerca (RIA) e di dimostrazione (IA)"
+      }
+    },
+    "common": {
+      "help": "Aiuto",
+      "close": "Chiudi",
+      "viewOnPortal": "Vedi sul portale UE",
+      "readingThisPage": "Come leggere questa pagina",
+      "projects": "Progetti",
+      "institutions": "Istituzioni",
+      "clear": "CANCELLA",
+      "and": " e ",
+      "scrollUp": "Scorri in alto",
+      "scrollDown": "Scorri in basso",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "resetZoom": "Ripristina zoom",
+      "noMatches": "Nessun risultato",
+      "off": "No"
+    },
+    "entity": {
+      "loadError": "Impossibile caricare l'organizzazione",
+      "fallbackTitle": "Organizzazione",
+      "address": "INDIRIZZO",
+      "region": "REGIONE",
+      "projects": "PROGETTI",
+      "vat": "PARTITA IVA",
+      "totalFunding": "FINANZIAMENTO TOTALE",
+      "ecContribution": "CONTRIBUTO CE",
+      "projectsCount": "PROGETTI ({n})",
+      "website": "Sito web"
+    },
+    "project": {
+      "loadError": "Impossibile caricare il progetto",
+      "fallbackTitle": "Progetto",
+      "euMission": "MISSIONE UE",
+      "authorities": "REGIONI / AUTORITÀ",
+      "signatories": "FIRMATARI DELLA CHARTER",
+      "demonstrators": "DIMOSTRATORI",
+      "replicators": "REPLICATORI",
+      "risks": "RISCHI",
+      "themes": "TEMI",
+      "keywords": "PAROLE CHIAVE",
+      "start": "INIZIO",
+      "end": "FINE",
+      "duration": "DURATA",
+      "months": "{n} mesi",
+      "totalCost": "COSTO TOTALE",
+      "ecMax": "CONTRIBUTO MASSIMO CE",
+      "participants": "PARTECIPANTI ({n})",
+      "products": "PRODOTTI ({n})",
+      "viewOnCordis": "Vedi su CORDIS"
+    },
+    "missionTypes": {
+      "RIA": {
+        "short": "Ricerca",
+        "long": "Azione di ricerca e innovazione: nuove conoscenze e metodi"
+      },
+      "IA": {
+        "short": "Dimostrazione",
+        "long": "Azione di innovazione: soluzioni testate e dimostrate nelle regioni"
+      },
+      "Cascade": {
+        "short": "Supporto tecnico",
+        "long": "Supporto tecnico e finanziario alle regioni tramite finanziamento a cascata"
+      },
+      "CSA": {
+        "short": "Coordinamento",
+        "long": "Azione di coordinamento e supporto"
+      },
+      "MIP": {
+        "short": "Supporto alla Missione",
+        "long": "Piattaforma di attuazione della Missione (MIP4Adapt): il meccanismo ufficiale di supporto della Missione UE sull'adattamento ai cambiamenti climatici. È un contratto di servizi, non un progetto Horizon, quindi non è in CORDIS"
+      }
+    },
+    "lifecycle": {
+      "not_started": "non iniziato",
+      "ongoing": "in corso",
+      "ended": "concluso"
+    },
+    "dashboard": {
+      "intro": "Una visione d'insieme della rete: quanti progetti ed entità ci sono, quali paesi ospitano più partecipanti e quali temi di adattamento sono più frequenti.",
+      "help": "Qui tutto è filtrato in modo incrociato. Selezionare un paese limita la vista alle istituzioni di quel paese e ai progetti a cui partecipano; i filtri per tema, rischio o anno restringono l'insieme dei progetti in tutti i grafici.",
+      "activeFilters": "Filtri attivi",
+      "filteringTitle": "Filtri",
+      "filteringHelp": "Fai clic su un paese per concentrarti sulle sue istituzioni e sui loro progetti. Fai clic su un tema, un rischio o un anno per restringere i progetti in tutta la dashboard. Le selezioni compaiono qui; cancellale per ripartire.",
+      "filter": "FILTRO",
+      "yearRange": "INTERVALLO DI ANNI",
+      "noFilter": "Fai clic su un paese, un tipo di progetto, un tema, un rischio o un anno per attivare un filtro.",
+      "cutoff": "DATA DI AGGIORNAMENTO DEI DATI",
+      "cutoffSource": {
+        "cordis": "CORDIS",
+        "types": "Tipi di progetto",
+        "annex5": "Territori"
+      },
+      "territoryCoverage": "TERRITORI · {with} progetti su {total} hanno regioni nell'appendice 5 (nessuna per {without}, che lavorano su scala nazionale o europea)",
+      "byType": "Progetti per tipo della Missione",
+      "byTopic": "Progetti per tema",
+      "byRisk": "Progetti per rischio",
+      "perYear": "Progetti per anno",
+      "investmentPerYear": "Investimento per anno",
+      "projectsPerCountry": "Progetti per paese",
+      "entitiesPerCountry": "Entità per paese",
+      "clickForDetails": "Fai clic per i dettagli",
+      "cost": "Costo: {cost} €",
+      "hint": {
+        "topicByTopic": "Barra scura: progetti etichettati «{label}» · Grigio: tutti i progetti",
+        "topicByCountry": "Barra scura: temi dei progetti con istituzioni di {label} · Grigio: tutti i progetti",
+        "topicByRisk": "Barra scura: progetti che affrontano «{label}», per tema · Grigio: tutti i progetti",
+        "topicByYear": "Barra scura: temi dei progetti iniziati nel {label} · Grigio: tutti i progetti",
+        "topicByType": "Barra scura: temi dei progetti {label} · Grigio: tutti i progetti",
+        "riskByRisk": "Barra scura: rischi concomitanti nei progetti che affrontano «{label}» · Grigio: tutti i progetti",
+        "riskByCountry": "Barra scura: rischi dei progetti con istituzioni di {label} · Grigio: tutti i progetti",
+        "riskByTopic": "Barra scura: rischi concomitanti nei progetti etichettati «{label}» · Grigio: tutti i progetti",
+        "riskByYear": "Barra scura: rischi dei progetti iniziati nel {label} · Grigio: tutti i progetti",
+        "riskByType": "Barra scura: rischi dei progetti {label} · Grigio: tutti i progetti",
+        "mapByCountry": "Barra scura: istituzioni di {label} · Grigio: tutte le istituzioni",
+        "mapByRisk": "Barra scura: progetti che affrontano «{label}», per paese · Grigio: tutti i progetti per paese",
+        "mapByTopic": "Barra scura: progetti etichettati «{label}», per paese · Grigio: tutti i progetti per paese",
+        "mapByYear": "Barra scura: progetti iniziati nel {label}, per paese · Grigio: tutti i progetti per paese",
+        "mapByType": "Barra scura: progetti {label}, per paese · Grigio: tutti i progetti per paese",
+        "typeDefault": "Classificazione della Missione (Barometro, appendice 4). Fai clic su un tipo per filtrare. MIP · Supporto alla Missione (MIP4Adapt) non è in CORDIS: vedi Territori.",
+        "typeByType": "Barra scura: {label} · Grigio: tutti i progetti",
+        "typeOther": "Barra scura: progetti corrispondenti a «{label}» · Grigio: tutti i progetti"
+      },
+      "evolution": {
+        "before": "EVOLUZIONE DEI PROGETTI",
+        "by": "PER",
+        "after": "TEMA",
+        "tooltip": "{n} progetto | {n} progetti"
+      },
+      "otherCountries": "Altri paesi:",
+      "viewDetails": "Vedi dettagli"
+    },
+    "entitiesMap": {
+      "intro": "Dove vive la rete. Ogni organizzazione partecipante è collocata sulla mappa d'Europa; filtra per rischio climatico o tema per vedere quali regioni sono coinvolte, e passa il cursore su una regione NUTS3 per il suo dettaglio.",
+      "helpTitle": "Come leggere la mappa",
+      "help": "La dimensione del punto riflette il finanziamento totale dei progetti di ciascuna entità; il colore si intensifica con il numero di progetti a cui partecipa. In modalità Entità: fai clic su un punto per filtrare, Maiusc+clic per aprire la scheda dell'organizzazione.",
+      "modeEntities": "Entità",
+      "loadError": "Impossibile caricare i dati della mappa",
+      "info": "Informazioni sulle entità",
+      "emptyGeo": "Nessuna entità senza geolocalizzazione",
+      "emptyProjects": "Nessuna entità senza progetti",
+      "emptyNuts": "Nessuna entità senza NUTS",
+      "col": {
+        "legalName": "Ragione sociale",
+        "shortName": "Nome breve",
+        "country": "Paese",
+        "totalCost": "Costo totale",
+        "nutsCode": "Codice NUTS",
+        "regionNutsCode": "Codice NUTS della regione"
+      },
+      "tab": {
+        "geo": "Senza geolocalizzazione ({n})",
+        "nuts": "Senza NUTS ({n})",
+        "projects": "Senza progetti ({n})"
+      },
+      "zoomHint": "{modifier} + rotellina per lo zoom · trascina per spostare · pizzica con due dita sui touch",
+      "projectsCount": "{n} progetto | {n} progetti",
+      "dotHint": "Clic per filtrare · Maiusc+clic per i dettagli",
+      "risks": "Rischi",
+      "themes": "Temi",
+      "any": "uno qualsiasi",
+      "and": "E",
+      "risksHelp": "Mostra i progetti etichettati con un rischio climatico. La mappa evidenzia le entità di quei progetti. Seleziona più rischi per includere i progetti con {any} di essi (O). Si combina con temi, progetti, entità o regioni tramite {and}. Barra blu: elementi corrispondenti. Barra rosa: le tue selezioni.",
+      "themesHelp": "Stessa logica dei rischi, ma per i temi dei progetti. Più temi si combinano con O all'interno di questo elenco. Restringi ancora combinandoli con i rischi o altri filtri (E tra tipi di filtro).",
+      "projectsHelp": "Filtra direttamente per progetto. Selezionare più progetti include uno qualsiasi di essi (O). Le entità mostrate sono tutte le organizzazioni dei progetti corrispondenti, non solo i coordinatori.",
+      "searchProjects": "Cerca progetti…",
+      "entitiesHelp": "Selezionare un'organizzazione filtra tramite i suoi progetti: tutte le entità di quei progetti restano visibili. Usa la modalità {mode} della mappa per vedere i dettagli passando sui punti o fare clic per selezionarli.",
+      "searchEntities": "Cerca entità…",
+      "entityLine": "Progetti: {n} | Costo totale: {cost}",
+      "nutsPanel": "regioni NUTS3",
+      "nutsTitle": "Regioni NUTS3",
+      "nutsHelp": "Filtra per regione NUTS di livello 3 dell'UE. Selezionare regioni include i progetti con entità in esse; più regioni si combinano con O. Usa la modalità {mode} della mappa per passare o fare clic sulle regioni.",
+      "minEntities": "Min. entità",
+      "minEntitiesHelp": "Nasconde le regioni con meno entità di questo numero e rimuove i loro punti dalla mappa. Indipendente dai filtri di rischio o tema. Imposta 0 per mostrare tutte le regioni.",
+      "searchRegions": "Cerca regioni…",
+      "hoverNuts": "Passa il cursore su un'area NUTS",
+      "entitiesWord": "entità | entità"
+    },
+    "network": {
+      "intro": "Come si collega il lavoro. Ogni progetto (in alto) è collegato ai rischi climatici che affronta e alle entità e ai paesi che vi hanno partecipato. Passa il cursore per seguire le relazioni; fai clic su un progetto per tutti i dettagli.",
+      "helpTitle": "Come leggere il diagramma",
+      "help": "I progetti sono in alto, ordinati per anno di inizio: l'altezza della barra indica la durata in anni. I rischi occupano la fascia centrale: l'altezza della barra indica quanti progetti affrontano ciascun rischio. Le entità si raggruppano in basso per paese e numero di progetti; la dimensione della bolla riflette il finanziamento totale.",
+      "band": {
+        "risks": "RISCHI",
+        "projects": "PROGETTI",
+        "entities": "ENTITÀ"
+      },
+      "entityType": "TIPO DI ENTITÀ",
+      "barHeight": "ALTEZZA DELLA BARRA",
+      "legendProjects": "progetti · lunghezza della linea = durata (anni)",
+      "legendRisks": "rischi · lunghezza della linea = n. di progetti",
+      "legendEntities": "entità · finanziamento (√ dimensione)",
+      "entityFunding": "FINANZIAMENTO DELL'ENTITÀ",
+      "logScale": "Scala logaritmica: passi più fini sotto 1 M€",
+      "totalCost": "Costo totale"
+    },
+    "umap": {
+      "intro": "Progetti collocati in uno spazio semantico 2D in base ai rischi climatici o ai temi che affrontano; cambia vista qui sotto. I progetti vicini condividono categorie simili; passa il cursore su una voce della legenda per evidenziarne il gruppo e attenuare il resto.",
+      "helpTitle": "Come leggere il grafico",
+      "help": "La posizione deriva da una proiezione UMAP della vista attiva (rischi o temi): gli assi non hanno unità. La dimensione della bolla riflette il finanziamento rispetto alla durata; l'ombra sovrapposta cresce con il numero di entità partecipanti.",
+      "typeHeader": "TIPO DI PROGETTO DELLA MISSIONE",
+      "typeTitle": "Tipo di progetto",
+      "typeHelp": "Classificazione usata dalla Missione UE sull'adattamento (Barometro, appendice 4): ricerca (RIA), dimostrazione (IA), supporto tecnico con finanziamento a cascata e coordinamento (CSA). Fai clic su un tipo per evidenziarlo; fai di nuovo clic per toglierlo.",
+      "colourByType": "COLORA PER TIPO",
+      "mipNote": "Il quinto tipo, MIP · Supporto alla Missione (MIP4Adapt), è un contratto di servizi senza scheda in CORDIS, quindi non ha rischi né temi per collocarlo qui. Compare in Territori.",
+      "bubbleSize": "DIMENSIONE DELLA BOLLA = FINANZIAMENTO",
+      "lowHigh": "basso → alto",
+      "risks": "RISCHI",
+      "themes": "TEMI",
+      "clusters": "Gruppi",
+      "riskClusters": "GRUPPI PER RISCHIO CLIMATICO",
+      "themeClusters": "GRUPPI PER TEMA",
+      "riskClustersHelp": "Gli anelli tratteggiati mostrano tutti i gruppi di rischio. Passa il cursore su un rischio per evidenziarne l'anello e attenuare i progetti non corrispondenti; fai clic per fissarlo.",
+      "themeClustersHelp": "Gli anelli tratteggiati mostrano tutti i gruppi di tema. Passa il cursore su un tema per evidenziarne l'anello e attenuare i progetti non corrispondenti; fai clic per fissarlo.",
+      "value": "Valore"
+    },
+    "mission": {
+      "roleName": {
+        "Demonstrator": "Dimostratore",
+        "Replicator": "Replicatore",
+        "none": "Ruolo non indicato"
+      },
+      "annex": {
+        "title": "Indicatori dall'appendice 5",
+        "helpTitle": "Indicatori in stile Barometro",
+        "help": "Calcolati dall'appendice 5 ripulita per tutti i progetti della Missione, con MIP4Adapt come tipo a sé (MIP), come li riporta il Barometro della Missione. Non seguono i filtri della mappa.",
+        "median": "MEDIANA DI AUTORITÀ PER PROGETTO",
+        "multi": "AUTORITÀ IN 2+ PROGETTI",
+        "signatoryShare": "AUTORITÀ CHE SONO FIRMATARIE",
+        "byType": "PER TIPO DI PROGETTO",
+        "col": {
+          "type": "TIPO",
+          "projects": "PROGETTI",
+          "authorities": "AUTORITÀ",
+          "signatories": "FIRMATARI",
+          "perProject": "PER PROGETTO",
+          "role": "RUOLO",
+          "links": "COLLEGAMENTI PROGETTO–AUTORITÀ",
+          "ofWhichSignatories": "DI CUI FIRMATARI"
+        },
+        "byRole": "PER RUOLO DEL TERRITORIO",
+        "topAuthorities": "AUTORITÀ IN PIÙ PROGETTI",
+        "signatory": "FIRMATARIA",
+        "nProjects": "{n} progetto | {n} progetti",
+        "unmappedTitle": "Territori fuori dalla mappa",
+        "unmappedHelpTitle": "Non mappati",
+        "unmappedHelp": "Autorità fuori dal sistema NUTS e senza geometria di regione statistica Eurostat (Ucraina, Georgia, Armenia, Moldavia, Bosnia ed Erzegovina, territori d'oltremare e siti non europei)."
+      },
+      "count": {
+        "rlas": "{n} ALR coinvolta | {n} ALR coinvolte",
+        "partners": "{n} partner di progetto | {n} partner di progetto",
+        "signatories": "{n} firmatario della Charter | {n} firmatari della Charter"
+      },
+      "multiples": {
+        "hint": "Le tre mappe condividono zoom, spostamento e cursore: passa su una per vedere la stessa area nelle altre; fai clic per aprirne la scheda qui sopra.",
+        "rlas": "ALR COINVOLTE",
+        "rlasMeasure": "regioni ed enti locali",
+        "partners": "PARTNER DI PROGETTO (CORDIS)",
+        "partnersMeasure": "organizzazioni",
+        "signatories": "FIRMATARI DELLA CHARTER",
+        "signatoriesMeasure": "firmatari"
+      },
+      "nature": {
+        "local_authority": "Ente locale",
+        "regional_authority": "Autorità regionale",
+        "national_authority": "Autorità nazionale",
+        "other_public_body": "Altro ente pubblico",
+        "university": "Università",
+        "research_centre": "Centro di ricerca",
+        "company": "Impresa",
+        "ngo": "ONG / fondazione / associazione",
+        "other": "Altro"
+      },
+      "natureGroup": {
+        "authority": "Autorità",
+        "academia": "Università e ricerca",
+        "company": "Imprese",
+        "ngo": "ONG e fondazioni",
+        "public": "Altri enti pubblici",
+        "other": "Altro"
+      },
+      "natureCount": {
+        "authority": "{n} autorità | {n} autorità",
+        "academia": "{n} università o centro di ricerca | {n} università e centri di ricerca",
+        "company": "{n} impresa | {n} imprese",
+        "ngo": "{n} ONG | {n} ONG",
+        "public": "{n} altro ente pubblico | {n} altri enti pubblici",
+        "other": "{n} altro | {n} altri"
+      }
+    },
+    "territories": {
+      "intro": "Scegli un luogo e guarda cosa fa lì la Missione: quali regioni ed enti locali hanno firmato la Charter, quali lavorano con i progetti della Missione come dimostratori, replicatori o partner di ricerca, quali ricevono assistenza tecnica e quali organizzazioni locali sono partner di progetti della Missione.",
+      "help": "I luoghi sono mappati su aree NUTS 3 (NUTS 2 per le autorità regionali). Una ALR coinvolta è una regione o un ente locale che lavora con un progetto della Missione o con MIP4Adapt: è elencata nel Barometro della Missione (appendice 5) o è partner di un progetto della Missione (CORDIS). La mappa colloca ogni autorità nella propria area; un progetto che lavora con un'autorità regionale o nazionale compare nella scheda di ogni area che questa copre, come se vi lavorasse tramite quell'autorità, e non colora la mappa, perché l'appendice 5 non dice in quali aree si svolge il lavoro. Esempio, Østjylland (DK042): Aarhus City lavora con BLOSSOM e URBREATH; NBRACER, Precilience, RESIST e TRANSFORM lavorano con Central Denmark Region (DK04), che copre cinque aree NUTS 3.",
+      "indicatorsFor": "INDICATORI PER {name} ({id}): un insieme diverso da quello della mappa intera",
+      "showAll": "MOSTRA TUTTO",
+      "aboutTitle": "Sui dati.",
+      "aboutBody": "inViable ha sviluppato questo prototipo a partire da tre fonti pubbliche: l'elenco dei firmatari della Charter, la banca dati del Barometro della Missione sulle regioni e gli enti locali sostenuti dai progetti della Missione e da MIP4Adapt (appendice 5, dati a marzo 2026) e i partner di progetto di CORDIS. Le organizzazioni sono abbinate per paese, luogo e nome; gli abbinamenti dubbi sono stati verificati uno per uno. La banca dati del Barometro copre 63 dei 65 progetti della Missione, poiché National Adaptation Hubs e REGILIENCE-plus lavorano su scala nazionale o europea. MIP4Adapt compare come tipo a sé (MIP). Confrontando le fonti abbiamo trovato alcune incoerenze, soprattutto nei codici territoriali, quindi alcune cifre potrebbero variare leggermente una volta corrette. Le cifre qui sopra seguono il filtro per tipo di progetto e non si sommano. Con un'area selezionata diventano un insieme di indicatori per quell'area.",
+      "level": "LIVELLO",
+      "find": "CERCA UN TERRITORIO O UN'ENTITÀ",
+      "findPlaceholder": "es. Galicia, Aarhus, Deltares…",
+      "projectType": "TIPO DI PROGETTO",
+      "roleOfTerritory": "RUOLO DEL TERRITORIO",
+      "entities": "ENTITÀ",
+      "all": "TUTTI",
+      "flows": "FLUSSI",
+      "flowMode": {
+        "both": "ENTRAMBI",
+        "out": "USCITA",
+        "in": "ENTRATA",
+        "none": "NO"
+      },
+      "flowOut": "Uscita.",
+      "flowOutText": "Partner di qui partecipano a {projects} con un ente locale in {areas} ({countries}).",
+      "flowIn": "Entrata.",
+      "flowInText": "Il {projects} con un ente locale qui ha partner con sede in {areas} ({countries}). | I {projects} con un ente locale qui hanno partner con sede in {areas} ({countries}).",
+      "nProjects": "{n} progetto | {n} progetti",
+      "nOtherAreas": "{n} altra area | {n} altre aree",
+      "nCountries": "{n} paese | {n} paesi",
+      "flowNote": "Spessore della linea: numero di collegamenti entità–progetto. Solo aree in cui i progetti hanno un ente locale.",
+      "legendTitle": "DOVE È ATTIVA LA MISSIONE",
+      "hideLegend": "Nascondi legenda",
+      "hide": "NASCONDI",
+      "showLegend": "MOSTRA LEGENDA",
+      "legendRla": "ALR coinvolta",
+      "legendPartners": "Partner di progetto",
+      "legendNote": "{rla}: una regione o un ente locale che lavora con un progetto della Missione o con MIP4Adapt. {partners}: organizzazioni con sede nell'area che partecipano a progetti della Missione (CORDIS). Le aree sono regioni {level}. I colori non indicano il tipo di progetto.",
+      "legendSignatory": "Firmatario della Charter con sede qui",
+      "activitySummary": "Attività della Missione in {total} aree: {rla} con una ALR coinvolta, {partners} solo con partner di progetto.",
+      "zoomHint": "Ctrl/⌘ + rotellina per lo zoom · trascina per spostare",
+      "cls": {
+        "both": {
+          "short": "ALR coinvolta + partner di progetto",
+          "label": "ALR coinvolta + partner di progetto"
+        },
+        "projects": {
+          "short": "solo ALR coinvolta",
+          "label": "Solo ALR coinvolta"
+        },
+        "partners": {
+          "short": "solo partner di progetto",
+          "label": "Solo partner di progetto"
+        },
+        "none": {
+          "short": "nessun progetto né partner",
+          "label": "Nessun progetto né partner"
+        }
+      },
+      "tip": {
+        "none": "Nessun progetto, partner o firmatario",
+        "missionProjects": "{n} progetto della Missione | {n} progetti della Missione",
+        "partnersHere": "{n} partner di progetto con sede qui | {n} partner di progetto con sede qui"
+      },
+      "profileTitle": "SCHEDA DEL TERRITORIO",
+      "profileEmpty": "Fai clic su un'area della mappa, o cerca un luogo, per vedere cosa fa lì la Missione: quali progetti della Missione lavorano con le sue regioni ed enti locali, quali di essi sono firmatari della Charter e quali organizzazioni locali partecipano a progetti della Missione, qui o altrove.",
+      "s1": "1 · PROGETTI DELLA MISSIONE CHE LAVORANO CON ALR DI QUI · {n}",
+      "s1Empty": "Nessun progetto della Missione elenca un ente locale di quest'area nell'appendice 5.",
+      "s1Above": "TRAMITE UN'AUTORITÀ REGIONALE O NAZIONALE · {n}",
+      "s1AboveNote": "Progetti che elencano un'autorità regionale o nazionale che copre quest'area; l'appendice 5 non dice in quali delle sue aree lavorano.",
+      "s2": "2 · FIRMATARI DELLA CHARTER CON SEDE QUI · {n}",
+      "s2Empty": "Nessuna entità di quest'area firma la Charter (elenco AEA e appendice 5).",
+      "s2Above": "FIRMATARI REGIONALI O NAZIONALI CHE COPRONO QUEST'AREA · {n}",
+      "s3": "3 · ORGANIZZAZIONI LOCALI NEI PROGETTI DELLA MISSIONE",
+      "here": "QUI",
+      "elsewhere": "ALTROVE",
+      "s3Here": "In progetti con un ente locale in quest'area o che lavorano qui tramite la sua autorità regionale: come partner (CORDIS) o come territorio di dimostrazione / replicazione (appendice 5).",
+      "s3Elsewhere": "Come partner (CORDIS) in progetti che agiscono in altri territori; i codici paese indicano dove.",
+      "signatoryWord": "firmatario",
+      "partnerTag": "PARTNER",
+      "territoryTag": "TERRITORIO",
+      "signsTag": "FIRMA",
+      "signsOnly": "SOLO FIRMA",
+      "roleNotGiven": "ruolo non indicato",
+      "noRegions": "nessuna regione",
+      "none": "Nessuna",
+      "layersTitle": "I tre livelli affiancati",
+      "layersHelpTitle": "Piccoli multipli",
+      "layersHelp": "Le stesse {unit} e gli stessi filtri della mappa qui sopra, un livello per mappa: ALR coinvolte (regioni ed enti locali che lavorano con progetti della Missione o con MIP4Adapt), partner di progetto (CORDIS) e firmatari della Charter. Zoom, spostamento e cursore sono condivisi.",
+      "unitNuts3": "aree NUTS-3",
+      "unitNuts2": "regioni NUTS-2",
+      "entitiesOf": "Entità di {name}",
+      "allEntities": "Tutte le entità",
+      "tableHelpTitle": "Entità e i loro ruoli",
+      "tableHelp": "Una riga per entità, dopo aver incrociato le autorità dell'appendice 5, i firmatari della Charter dell'AEA e i partner CORDIS. «Firma» = firmatario della Charter. «Partner» = progetti della Missione in cui è partner in CORDIS, divisi a seconda che il progetto agisca nell'area propria dell'entità, tramite un ente locale o regionale (qui), o altrove. «Dimostratore» / «Replicatore» = progetti in cui è territorio nell'appendice 5.",
+      "includeAbove": "INCLUDI LE AUTORITÀ REGIONALI E NAZIONALI CHE COPRONO QUEST'AREA",
+      "roleFilter": {
+        "both": "FIRMANO E PARTECIPANO",
+        "signs": "SOLO FIRMANO",
+        "takes": "SOLO PARTECIPANO"
+      },
+      "allCountries": "TUTTI I PAESI",
+      "filterByName": "Filtra per nome…",
+      "nEntities": "{n} entità | {n} entità",
+      "col": {
+        "entity": "ENTITÀ",
+        "nature": "NATURA",
+        "basedIn": "SEDE",
+        "signs": "FIRMA",
+        "partnerHere": "PARTNER · QUI",
+        "partnerHereTitle": "Partner in progetti che agiscono nella propria area",
+        "partnerElsewhere": "PARTNER · ALTROVE",
+        "partnerElsewhereTitle": "Partner in progetti che agiscono altrove",
+        "demonstrator": "DIMOSTRATORE",
+        "replicator": "REPLICATORE",
+        "noRole": "TERRITORIO, SENZA RUOLO",
+        "noRoleTitle": "Territorio dell'appendice 5 senza ruolo indicato"
+      },
+      "regionalNational": "REGIONALE / NAZIONALE",
+      "showMore": "MOSTRA ALTRI 100",
+      "stat": {
+        "engaged": "ALR COINVOLTE",
+        "engagedSub": "Regioni ed enti locali in progetti della Missione o in MIP4Adapt · {n} con progetti di ricerca",
+        "signatories": "FIRMATARI DELLA CHARTER",
+        "signatoriesSub": "{engaged} coinvolti, {notYet} non ancora coinvolti",
+        "technical": "ALR CHE RICEVONO ASSISTENZA TECNICA",
+        "demonstrators": "ALR DIMOSTRATRICI",
+        "replicators": "ALR REPLICATRICI",
+        "inIA": "Nelle Azioni di innovazione",
+        "partners": "PARTNER DI PROGETTO",
+        "partnersSub": "Tutte le organizzazioni nei progetti della Missione (CORDIS), comprese le ALR",
+        "projectsHere": "PROGETTI DELLA MISSIONE QUI",
+        "projectsHereSub": "Lavorano con ALR di quest'area · altri {n} tramite un'autorità regionale o nazionale",
+        "nDemonstrators": "{n} dimostratrice | {n} dimostratrici",
+        "nReplicators": "{n} replicatrice | {n} replicatrici",
+        "nTechnical": "{n} con assistenza tecnica",
+        "signatoriesHereSub": "Con sede qui: {engaged} coinvolti, {notYet} non ancora · {above} regionali o nazionali che la coprono",
+        "partnersHere": "PARTNER DI PROGETTO CON SEDE QUI",
+        "elsewhere": "ORGANIZZAZIONI LOCALI CHE LAVORANO ALTROVE",
+        "elsewhereSub": "{n} partecipano a progetti che lavorano qui",
+        "linked": "AREE COLLEGATE TRAMITE PROGETTI",
+        "linkedSub": "Dove lavorano i progetti dei partner locali ({countries} paesi) · i progetti di qui hanno partner in {areas} aree"
+      }
+    },
+    "links": {
+      "title": "Collegamenti tra ricerca e dimostrazione",
+      "intro": "Dove si incontrano i progetti di ricerca (RIA) e di dimostrazione (IA) della Missione: organizzazioni che partecipano a entrambi e territori in cui lavorano entrambi. La valutazione delle Missioni del 2026 trova poche prove di questi collegamenti; questa vista li cerca nei dati.",
+      "help": "Ogni cella incrocia un progetto di ricerca (riga) con uno di dimostrazione (colonna). La sua tonalità conta ciò che condividono: organizzazioni partner (CORDIS) o regioni NUTS-3 in cui agiscono entrambi (appendice 5, solo autorità regionali e locali). I progetti Cascade e CSA sono esclusi. Fai clic su una cella per vedere cosa condividono.",
+      "sharedOrgs": "ORGANIZZAZIONI CONDIVISE",
+      "sharedTerritories": "TERRITORI CONDIVISI",
+      "sharedRegions": "REGIONI NUTS-3 CONDIVISE",
+      "hideEmpty": "NASCONDI I PROGETTI SENZA COLLEGAMENTI",
+      "matrixNote": "Righe: progetti di ricerca {ria} ({rows}). Colonne: progetti di dimostrazione {ia} ({cols}). Ordinati per numero di collegamenti.",
+      "pair": "COPPIA",
+      "pairEmpty": "Fai clic su una cella per vedere le organizzazioni e le regioni che condividono un progetto di ricerca e uno di dimostrazione.",
+      "none": "Nessuna",
+      "bridges": "Organizzazioni ponte",
+      "bridgesHelp": "Organizzazioni che partecipano ad almeno un progetto di ricerca (RIA) e uno di dimostrazione (IA) della Missione, per numero di progetti. È attraverso di loro che la conoscenza può passare dalla ricerca alla dimostrazione.",
+      "nOrgs": "{n} organizzazione | {n} organizzazioni",
+      "col": {
+        "org": "ORGANIZZAZIONE",
+        "country": "PAESE",
+        "riaTitle": "Progetti di ricerca (RIA) a cui partecipa",
+        "iaTitle": "Progetti di dimostrazione (IA) a cui partecipa"
+      },
+      "unlinked": "Progetti di ricerca senza collegamento con la dimostrazione",
+      "unlinkedHelpTitle": "Ricerca non collegata",
+      "unlinkedHelp": "Progetti di ricerca (RIA) che non condividono alcuna organizzazione partner né alcuna regione NUTS-3 con nessun progetto di dimostrazione (IA). I loro risultati hanno bisogno di un'altra via per arrivare alle regioni.",
+      "allLinked": "Ogni progetto di ricerca ha almeno un collegamento.",
+      "territoryNote": "I collegamenti per territorio usano solo autorità regionali e locali (livelli NUTS 2 e 3), quindi i programmi nazionali non creano collegamenti da soli.",
+      "cellTitle": "{orgs} organizzazioni condivise, {regions} regioni NUTS-3 condivise",
+      "stat": {
+        "ria": "PROGETTI DI RICERCA (RIA)",
+        "ia": "PROGETTI DI DIMOSTRAZIONE (IA)",
+        "pairsOrgs": "COPPIE CHE CONDIVIDONO ORGANIZZAZIONI",
+        "pairsRegions": "COPPIE CHE CONDIVIDONO REGIONI",
+        "bridges": "ORGANIZZAZIONI PONTE",
+        "unlinked": "RIA SENZA ALCUN COLLEGAMENTO"
+      }
+    }
+  }
+}

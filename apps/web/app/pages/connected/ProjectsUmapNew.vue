@@ -2,11 +2,11 @@
   <div class="bg-neutral-lightest">
     <CaPageHeader
       n="04"
-      kicker="PROJECTS UMAP"
-      title="Projects UMAP"
-      intro="Projects placed in 2-D semantic space from the climate risks or themes they address — switch view below. Projects that sit close together share similar categories; hover a legend item to highlight its cluster and fade the rest."
-      help-title="Reading the plot"
-      help="Position comes from a UMAP projection of the active view (risks or themes) — axes have no units. Bubble size reflects funding relative to duration; the stacked shadow scales with the number of participating entities."
+      :kicker="t('connectedViews.nav.umap.label').toUpperCase()"
+      :title="t('connectedViews.nav.umap.label')"
+      :intro="t('connectedViews.umap.intro')"
+      :help-title="t('connectedViews.umap.helpTitle')"
+      :help="t('connectedViews.umap.help')"
     />
 
     <div class="mx-auto w-full max-w-[1920px] px-7 py-7 pb-24">
@@ -41,42 +41,40 @@
         <div class="absolute right-3 top-3 z-10 max-h-[calc(100%-24px)] w-[280px] overflow-y-auto border border-neutral-darkest bg-neutral-lightest">
           <!-- EU Mission project type -->
           <header class="flex items-center gap-2 border-b border-neutral-darkest px-4 py-3">
-            <span class="font-mono text-xs font-bold tracking-[0.06em]">MISSION PROJECT TYPE</span>
-            <CaHelp title="Project type" align="right" :w="280">
-              Classification used by the EU Mission on Adaptation (Barometer, Appendix 4): research (RIA),
-              demonstration (IA), technical support with cascade funding, and coordination (CSA).
-              Click a type to highlight it; click again to clear.
+            <span class="font-mono text-xs font-bold tracking-[0.06em]">{{ t('connectedViews.umap.typeHeader') }}</span>
+            <CaHelp :title="t('connectedViews.umap.typeTitle')" align="right" :w="280">
+              {{ t('connectedViews.umap.typeHelp') }}
             </CaHelp>
           </header>
           <div class="flex flex-col gap-1.5 border-b border-neutral-darkest p-4">
             <button
-              v-for="t in typeItems"
-              :key="t.code"
+              v-for="mt in typeItems"
+              :key="mt.code"
               type="button"
               class="flex items-center gap-2.5 text-left transition-opacity"
-              :class="selectedTypes.length && !selectedTypes.includes(t.code) ? 'opacity-40' : ''"
-              @click="toggleType(t.code)"
+              :class="selectedTypes.length && !selectedTypes.includes(mt.code) ? 'opacity-40' : ''"
+              @click="toggleType(mt.code)"
             >
-              <span class="h-3 w-3 shrink-0" :style="{ background: colorByType ? t.color : '#1E63A2' }" />
-              <span class="font-mono text-[11px] text-neutral-darkest">{{ t.code }} · {{ t.short }}</span>
-              <span class="ml-auto font-mono text-[11px] text-neutral-dark">{{ t.count }}</span>
+              <span class="h-3 w-3 shrink-0" :style="{ background: colorByType ? mt.color : '#1E63A2' }" />
+              <span class="font-mono text-[11px] text-neutral-darkest">{{ mt.code }} · {{ missionTypeShort(mt.code, t) }}</span>
+              <span class="ml-auto font-mono text-[11px] text-neutral-dark">{{ mt.count }}</span>
             </button>
             <label class="mt-2 flex cursor-pointer items-center gap-2 font-mono text-2xs text-neutral-dark">
               <input v-model="colorByType" type="checkbox" class="accent-neutral-darkest" />
-              COLOUR BY TYPE
+              {{ t('connectedViews.umap.colourByType') }}
             </label>
             <p class="mt-1 font-sans text-[11px] leading-snug text-neutral-dark">
-              The fifth type, MIP · Mission support (MIP4Adapt), is a service contract with no CORDIS record, so it has no risks or themes to place here. It appears in Territories.
+              {{ t('connectedViews.umap.mipNote') }}
             </p>
           </div>
           <!-- bubble-size legend (inside the panel so it never covers bubbles) -->
           <div class="border-b border-neutral-darkest px-4 py-3">
-            <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">BUBBLE SIZE = FUNDING</span>
+            <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.umap.bubbleSize') }}</span>
             <div class="flex items-end gap-3">
               <span v-for="b in [6, 11, 16]" :key="b" class="flex flex-col items-center gap-1">
                 <span class="block rounded-full border-2 border-neutral-darkest bg-neutral-lightest" :style="{ width: `${b * 2}px`, height: `${b * 2}px` }" />
               </span>
-              <span class="font-mono text-2xs text-neutral-dark">low → high</span>
+              <span class="font-mono text-2xs text-neutral-dark">{{ t('connectedViews.umap.lowHigh') }}</span>
             </div>
           </div>
           <div class="flex border-b border-neutral-darkest">
@@ -86,7 +84,7 @@
               :class="categoryMode === 'risks' ? 'bg-neutral-darkest text-neutral-lightest' : 'text-neutral-dark hover:bg-neutral-lighter'"
               @click="setCategoryMode('risks')"
             >
-              RISKS
+              {{ t('connectedViews.umap.risks') }}
             </button>
             <button
               type="button"
@@ -94,12 +92,12 @@
               :class="categoryMode === 'themes' ? 'bg-neutral-darkest text-neutral-lightest' : 'text-neutral-dark hover:bg-neutral-lighter'"
               @click="setCategoryMode('themes')"
             >
-              THEMES
+              {{ t('connectedViews.umap.themes') }}
             </button>
           </div>
           <header class="flex items-center gap-2 border-b border-neutral-darkest px-4 py-3">
             <span class="font-mono text-xs font-bold tracking-[0.06em]">{{ legendTitle }}</span>
-            <CaHelp title="Clusters" align="right" :w="260">
+            <CaHelp :title="t('connectedViews.umap.clusters')" align="right" :w="260">
               {{ legendHelp }}
             </CaHelp>
           </header>
@@ -128,9 +126,11 @@
 
 <script setup lang="ts">
 definePageMeta({ layout: "connected" });
+
+const { t } = useI18n();
 import * as d3 from "d3";
 import { fetchMissionProjects } from "~/utils/cordisRepository";
-import { CORDIS_TYPES } from "~/utils/missionTypes";
+import { CORDIS_TYPES, missionTypeShort } from "~/utils/missionTypes";
 
 type CategoryMode = "risks" | "themes";
 
@@ -152,9 +152,9 @@ const toggleType = (code: string) => {
     : [...selectedTypes.value, code];
 };
 const typeItems = computed(() =>
-  CORDIS_TYPES.map((t) => ({
-    ...t,
-    count: (missionProjects.value ?? []).filter((m) => m.project_type === t.code).length,
+  CORDIS_TYPES.map((mt) => ({
+    ...mt,
+    count: (missionProjects.value ?? []).filter((m) => m.project_type === mt.code).length,
   }))
 );
 
@@ -193,13 +193,13 @@ const legendItems = computed(() =>
 );
 
 const legendTitle = computed(() =>
-  categoryMode.value === "risks" ? "CLIMATE-RISK CLUSTERS" : "THEME CLUSTERS"
+  categoryMode.value === "risks" ? t("connectedViews.umap.riskClusters") : t("connectedViews.umap.themeClusters")
 );
 
 const legendHelp = computed(() =>
   categoryMode.value === "risks"
-    ? "Soft dashed rings show all risk clusters. Hover a risk below to emphasize its ring and fade non-matching projects; click to pin."
-    : "Soft dashed rings show all theme clusters. Hover a theme below to emphasize its ring and fade non-matching projects; click to pin."
+    ? t("connectedViews.umap.riskClustersHelp")
+    : t("connectedViews.umap.themeClustersHelp")
 );
 
 const fillUmapDimensions = (project: { risksList: string[]; themesList: string[] }, mode: CategoryMode) => {

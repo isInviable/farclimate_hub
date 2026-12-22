@@ -2,7 +2,7 @@
   <div class="flex flex-row w-fit max-w-full  border border-neutral-darkest bg-neutral-lightest col-span-3 flex-wrap gap-6 ">
     <button
       v-for="(item, i) in items"
-      :key="item.label"
+      :key="item.type ?? item.label"
       type="button"
       class="group relative px-7 py-4 text-left transition-colors hover:bg-warm-neutral-100"
       :class="[
@@ -33,7 +33,8 @@
     <template #body>
       <BANDetail
         v-if="activeItem"
-        :type="activeItem.label"
+        :type="activeItem.type ?? activeItem.label"
+        :heading="activeItem.label"
         :items="activeItem.items ?? []"
         :formatter="activeItem.formatter"
         @select-entity="openEntity"
@@ -48,6 +49,8 @@
 import BANDetail from "../dashboard/BANDetail.vue";
 
 export interface CaStatStripItem {
+  /** stable id BANDetail switches on ('Projects' | 'Institutions' | 'Products'); label is display only */
+  type?: string;
   label: string;
   value: number;
   accent: string;

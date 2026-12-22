@@ -30,18 +30,19 @@
     <p class="font-sans text-[12px] leading-snug text-neutral-dark lg:col-span-3">
       <template v-if="hovered && hoverInfo">
         <strong class="font-semibold text-neutral-darkest">{{ hoverInfo.name }}</strong> ({{ hovered }}):
-        {{ hoverInfo.rlas }} engaged RLA{{ hoverInfo.rlas === 1 ? "" : "s" }} ·
-        {{ hoverInfo.partners }} project partner{{ hoverInfo.partners === 1 ? "" : "s" }} ·
-        {{ hoverInfo.signatories }} Charter Signator{{ hoverInfo.signatories === 1 ? "y" : "ies" }}.
+        {{ t('connectedViews.mission.count.rlas', { n: hoverInfo.rlas }, hoverInfo.rlas) }} ·
+        {{ t('connectedViews.mission.count.partners', { n: hoverInfo.partners }, hoverInfo.partners) }} ·
+        {{ t('connectedViews.mission.count.signatories', { n: hoverInfo.signatories }, hoverInfo.signatories) }}.
       </template>
       <template v-else>
-        The three maps share zoom, pan and hover: move over one to see the same area in the others; click to open its profile above.
+        {{ t('connectedViews.mission.multiples.hint') }}
       </template>
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
 // Vista D: tres capas lado a lado (proyectos con autoridad local / socios locales / firmantes), sincronizadas.
 type NutsFeature = GeoJSON.Feature<GeoJSON.Geometry, { NUTS_ID: string; NUTS_NAME: string }>;
 type Profile = { projects: Set<string>; rlas: Set<string>; partners: Set<string>; signatories: Set<string> };
@@ -59,7 +60,7 @@ const empty = new Set<string>();
 const transform = ref<{ k: number; x: number; y: number } | null>(null);
 const hovered = ref<string | null>(null);
 
-// rampas: violeta = dónde actúan los proyectos; tinta = socios (como en el resto del Lab); rosa = firmantes
+// ramps: violet = where projects act; ink = partners (as in the rest of the Lab); pink = signatories
 const RAMPS = {
   rlas: ["#e6dcf5", "#cab1e8", "#a67ad6", "#7945ab"],
   partners: ["#d9cece", "#aca2a1", "#7e7574", "#534b4a"],
@@ -81,9 +82,9 @@ const maps = computed(() => {
     return { id, title, measure, fills, count, ramp: RAMPS[id], buckets };
   };
   return [
-    layer("rlas", "ENGAGED RLAs", "regions and local authorities", b1, ["1", "2", "3–4", "5+"]),
-    layer("partners", "PROJECT PARTNERS (CORDIS)", "organisations", b2, ["1", "2–3", "4–9", "10+"]),
-    layer("signatories", "CHARTER SIGNATORIES", "signatories", b1, ["1", "2", "3–4", "5+"]),
+    layer("rlas", t("connectedViews.mission.multiples.rlas"), t("connectedViews.mission.multiples.rlasMeasure"), b1, ["1", "2", "3–4", "5+"]),
+    layer("partners", t("connectedViews.mission.multiples.partners"), t("connectedViews.mission.multiples.partnersMeasure"), b2, ["1", "2–3", "4–9", "10+"]),
+    layer("signatories", t("connectedViews.mission.multiples.signatories"), t("connectedViews.mission.multiples.signatoriesMeasure"), b1, ["1", "2", "3–4", "5+"]),
   ];
 });
 

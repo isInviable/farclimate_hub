@@ -13,7 +13,7 @@
   >
     <button
       type="button"
-      aria-label="Help"
+      :aria-label="t('connectedViews.common.help')"
       class="inline-flex h-[18px] w-[18px] shrink-0 cursor-help items-center justify-center rounded-full border font-mono text-[10px] font-bold leading-none transition-colors"
       :class="
         open
@@ -42,6 +42,8 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
+
 interface Props {
   title?: string;
   w?: number;

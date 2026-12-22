@@ -253,6 +253,7 @@
 </template>
 
 <script lang="ts" setup>
+const { t } = useI18n();
   import { useElementSize } from '@vueuse/core'
   import { useTemplateRef } from 'vue'
   import * as d3 from "d3";
@@ -820,8 +821,8 @@
       title: project.acronym || project.title || project.id,
       subtitle: `${project.start_year || '?'} - ${project.end_year || '?'}`,
       value: project.total_cost,
-      valueLabel: 'Total Cost',
-      hint: 'Click for details'
+      valueLabel: t('connectedViews.network.totalCost'),
+      hint: t('connectedViews.dashboard.clickForDetails')
     });
   };
 
@@ -841,8 +842,8 @@
       title: entity.short_name || entity.legal_name || entity.id,
       subtitle: entity.organization_activity_type_name,
       value: entity.projectsTotalCost,
-      valueLabel: 'Total Cost',
-      hint: 'Click for details'
+      valueLabel: t('connectedViews.network.totalCost'),
+      hint: t('connectedViews.dashboard.clickForDetails')
     });
   };
 

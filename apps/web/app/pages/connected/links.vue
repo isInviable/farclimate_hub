@@ -2,11 +2,11 @@
   <div class="bg-neutral-lightest">
     <CaPageHeader
       n="06"
-      kicker="RESEARCH ↔ DEMONSTRATION"
-      title="Links between research and demonstration"
-      intro="Where Mission research projects (RIA) and demonstration projects (IA) meet: organisations that take part in both, and territories where both work. The 2026 assessment of the Missions finds little evidence of these links; this view looks for them in the data."
-      help-title="Reading this page"
-      help="Each cell crosses one research project (row) with one demonstration project (column). Its shade counts what they share: partner organisations (CORDIS) or NUTS-3 regions where both act (Appendix 5, regional and local authorities only). Cascade and CSA projects are left out. Click a cell to see what is shared."
+      :kicker="t('connectedViews.nav.links.label').toUpperCase()"
+      :title="t('connectedViews.links.title')"
+      :intro="t('connectedViews.links.intro')"
+      :help-title="t('connectedViews.common.readingThisPage')"
+      :help="t('connectedViews.links.help')"
     />
 
     <div class="mx-auto w-full max-w-[1920px] px-7 py-7 pb-24">
@@ -38,14 +38,14 @@
                 </button>
               </div>
               <div class="flex items-center gap-2 font-mono text-[11px] text-neutral-darkest">
-                <span class="text-neutral-dark">{{ mode === "orgs" ? "SHARED ORGANISATIONS" : "SHARED NUTS-3 REGIONS" }}</span>
+                <span class="text-neutral-dark">{{ mode === "orgs" ? t('connectedViews.links.sharedOrgs') : t('connectedViews.links.sharedRegions') }}</span>
                 <span v-for="b in legend" :key="b.label" class="flex items-center gap-1">
                   <span class="h-3 w-4 border border-neutral-light" :style="{ background: b.color }" />{{ b.label }}
                 </span>
               </div>
               <label class="ml-auto flex cursor-pointer items-center gap-2 font-mono text-2xs text-neutral-dark">
                 <input v-model="hideEmpty" type="checkbox" class="accent-neutral-darkest" />
-                HIDE PROJECTS WITHOUT LINKS
+                {{ t('connectedViews.links.hideEmpty') }}
               </label>
             </div>
             <div class="overflow-x-auto p-4">
@@ -86,9 +86,12 @@
                 </tbody>
               </table>
               <p class="mt-3 font-mono text-[10px] text-neutral-dark">
-                Rows: <span class="inline-flex items-center gap-1"><span class="h-2 w-2" :style="{ background: missionTypeColor('RIA') }" />RIA</span> research projects ({{ rows.length }}).
-                Columns: <span class="inline-flex items-center gap-1"><span class="h-2 w-2" :style="{ background: missionTypeColor('IA') }" />IA</span> demonstration projects ({{ cols.length }}).
-                Sorted by number of links.
+                <i18n-t keypath="connectedViews.links.matrixNote" tag="span" scope="global">
+                  <template #ria><span class="inline-flex items-center gap-1"><span class="h-2 w-2" :style="{ background: missionTypeColor('RIA') }" />RIA</span></template>
+                  <template #ia><span class="inline-flex items-center gap-1"><span class="h-2 w-2" :style="{ background: missionTypeColor('IA') }" />IA</span></template>
+                  <template #rows>{{ rows.length }}</template>
+                  <template #cols>{{ cols.length }}</template>
+                </i18n-t>
               </p>
             </div>
           </div>
@@ -96,8 +99,8 @@
           <!-- panel -->
           <aside class="flex flex-col border border-neutral-darkest bg-neutral-lightest">
             <section class="flex-1 p-4">
-              <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">PAIR</span>
-              <p v-if="!selected" class="font-sans text-[12px] text-neutral-dark">Click a cell to see the organisations and regions a research and a demonstration project share.</p>
+              <span class="mb-2 block font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.links.pair') }}</span>
+              <p v-if="!selected" class="font-sans text-[12px] text-neutral-dark">{{ t('connectedViews.links.pairEmpty') }}</p>
               <template v-else>
                 <div class="flex items-start gap-2">
                   <div class="min-w-0 flex-1 font-mono text-sm font-bold">
@@ -106,22 +109,22 @@
                     <button type="button" class="hover:underline" @click="openProject(selected.ia)">{{ name(selected.ia) }}</button>
                     <span class="font-normal text-neutral-dark"> IA</span>
                   </div>
-                  <button type="button" class="font-mono text-2xs font-bold tracking-[0.1em] text-community-pink-dark" @click="selected = null">CLEAR</button>
+                  <button type="button" class="font-mono text-2xs font-bold tracking-[0.1em] text-community-pink-dark" @click="selected = null">{{ t('connectedViews.common.clear') }}</button>
                 </div>
-                <h4 class="mb-1 mt-3 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">SHARED ORGANISATIONS · {{ pairInfo.orgs.length }}</h4>
+                <h4 class="mb-1 mt-3 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.links.sharedOrgs') }} · {{ pairInfo.orgs.length }}</h4>
                 <ul class="max-h-56 overflow-y-auto">
                   <li v-for="o in pairInfo.orgs" :key="o.id" class="border-b border-neutral-lighter py-1">
                     <button type="button" class="text-left text-[12px] hover:underline" @click="openEntity(o.id)">{{ o.name }}</button>
                     <span class="ml-1 font-mono text-[10px] text-neutral-dark">{{ o.country }}</span>
                   </li>
-                  <li v-if="!pairInfo.orgs.length" class="text-[12px] text-neutral-dark">None</li>
+                  <li v-if="!pairInfo.orgs.length" class="text-[12px] text-neutral-dark">{{ t('connectedViews.links.none') }}</li>
                 </ul>
-                <h4 class="mb-1 mt-3 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">SHARED NUTS-3 REGIONS · {{ pairInfo.regions.length }}</h4>
+                <h4 class="mb-1 mt-3 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.links.sharedRegions') }} · {{ pairInfo.regions.length }}</h4>
                 <ul class="max-h-56 overflow-y-auto">
                   <li v-for="g in pairInfo.regions" :key="g.id" class="border-b border-neutral-lighter py-1 text-[12px]">
                     {{ g.name }} <span class="font-mono text-[10px] text-neutral-dark">{{ g.id }}</span>
                   </li>
-                  <li v-if="!pairInfo.regions.length" class="text-[12px] text-neutral-dark">None</li>
+                  <li v-if="!pairInfo.regions.length" class="text-[12px] text-neutral-dark">{{ t('connectedViews.links.none') }}</li>
                 </ul>
               </template>
             </section>
@@ -130,16 +133,16 @@
 
         <!-- below -->
         <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <CaCard title="Bridge organisations">
+          <CaCard :title="t('connectedViews.links.bridges')">
             <template #help>
-              <CaHelp title="Bridge organisations">
-                Organisations that take part in at least one research (RIA) and one demonstration (IA) Mission project, by number of projects. They are where knowledge can move from research to demonstration.
+              <CaHelp :title="t('connectedViews.links.bridges')">
+                {{ t('connectedViews.links.bridgesHelp') }}
               </CaHelp>
             </template>
-            <p class="mb-2 font-mono text-[11px] text-neutral-dark">{{ bridges.length }} organisations</p>
+            <p class="mb-2 font-mono text-[11px] text-neutral-dark">{{ t('connectedViews.links.nOrgs', { n: bridges.length }, bridges.length) }}</p>
             <table class="w-full text-left text-[12px]">
               <thead class="font-mono text-[10px] text-neutral-dark">
-                <tr class="border-b border-neutral-darkest"><th class="py-1.5 pr-3 text-left font-normal tracking-[0.12em]">ORGANISATION</th><th class="w-20 px-3 py-1.5 text-left font-normal tracking-[0.12em]">COUNTRY</th><th class="w-14 px-3 py-1.5 text-right font-normal tracking-[0.12em]" title="Research projects (RIA) it takes part in">RIA</th><th class="w-14 py-1.5 pl-3 text-right font-normal tracking-[0.12em]" title="Demonstration projects (IA) it takes part in">IA</th></tr>
+                <tr class="border-b border-neutral-darkest"><th class="py-1.5 pr-3 text-left font-normal tracking-[0.12em]">{{ t('connectedViews.links.col.org') }}</th><th class="w-20 px-3 py-1.5 text-left font-normal tracking-[0.12em]">{{ t('connectedViews.links.col.country') }}</th><th class="w-14 px-3 py-1.5 text-right font-normal tracking-[0.12em]" :title="t('connectedViews.links.col.riaTitle')">RIA</th><th class="w-14 py-1.5 pl-3 text-right font-normal tracking-[0.12em]" :title="t('connectedViews.links.col.iaTitle')">IA</th></tr>
               </thead>
               <tbody>
                 <tr v-for="b in bridges.slice(0, 25)" :key="b.id" class="border-t border-neutral-lighter align-top">
@@ -154,10 +157,10 @@
               </tbody>
             </table>
           </CaCard>
-          <CaCard title="Research projects without a link to demonstration">
+          <CaCard :title="t('connectedViews.links.unlinked')">
             <template #help>
-              <CaHelp title="Unlinked research">
-                Research projects (RIA) that share no partner organisation and no NUTS-3 region with any demonstration project (IA). Their results need another route to the regions.
+              <CaHelp :title="t('connectedViews.links.unlinkedHelpTitle')">
+                {{ t('connectedViews.links.unlinkedHelp') }}
               </CaHelp>
             </template>
             <ul>
@@ -165,10 +168,10 @@
                 <button type="button" class="font-mono text-[11px] font-bold hover:underline" @click="openProject(p)">{{ name(p) }}</button>
                 <span class="text-neutral-dark">{{ missionById.get(p)?.topic_title }}</span>
               </li>
-              <li v-if="!unlinked.length" class="text-[12px] text-neutral-dark">Every research project has at least one link.</li>
+              <li v-if="!unlinked.length" class="text-[12px] text-neutral-dark">{{ t('connectedViews.links.allLinked') }}</li>
             </ul>
             <p class="mt-3 border-t border-neutral-lighter pt-2 font-sans text-[11px] text-neutral-dark">
-              Links by territory use only regional and local authorities (NUTS levels 2 and 3), so national programmes do not create links on their own.
+              {{ t('connectedViews.links.territoryNote') }}
             </p>
           </CaCard>
         </div>
@@ -184,7 +187,8 @@
 import { missionTypeColor } from "~/utils/missionTypes";
 
 definePageMeta({ layout: "connected" });
-useHead({ title: "Research ↔ demonstration · Connected Action Lab" });
+const { t } = useI18n();
+useHead({ title: () => `${t("connectedViews.nav.links.label")} · Connected Action Lab` });
 
 const { ready, payload, features, missionById, projectTerritoryNuts, indexes } = useMissionTerritories();
 const { isOpen, projectId, openProject, closeProject } = useProjectDetailModal();
@@ -195,15 +199,15 @@ function onSelectEntityFromProject(id: string) {
 }
 
 type Mode = "orgs" | "terr";
-const modes: { id: Mode; label: string }[] = [
-  { id: "orgs", label: "SHARED ORGANISATIONS" },
-  { id: "terr", label: "SHARED TERRITORIES" },
-];
+const modes = computed<{ id: Mode; label: string }[]>(() => [
+  { id: "orgs", label: t('connectedViews.links.sharedOrgs') },
+  { id: "terr", label: t('connectedViews.links.sharedTerritories') },
+]);
 const mode = ref<Mode>("orgs");
 const hideEmpty = ref(true);
 const selected = ref<{ ria: string; ia: string } | null>(null);
 
-// rampas: tinta para organizaciones (como las sedes en Territories), violeta para territorios (como "dónde actúan")
+// ramps: ink for organisations (like the seats in Territories), violet for territories (like "where they act")
 const INK = ["#d9cece", "#aca2a1", "#7e7574", "#534b4a"];
 const VIOLET = ["#e6dcf5", "#cab1e8", "#a67ad6", "#7945ab"];
 const EMPTY = "#f1ede8";
@@ -265,7 +269,7 @@ function cellColor(r: string, c: string) {
 }
 function cellTitle(r: string, c: string) {
   const p = pairs.value.get(`${r}|${c}`);
-  return `${name(r)} ↔ ${name(c)}: ${p?.orgs.length ?? 0} shared organisations, ${p?.regions.length ?? 0} shared NUTS-3 regions`;
+  return `${name(r)} ↔ ${name(c)}: ${t('connectedViews.links.cellTitle', { orgs: p?.orgs.length ?? 0, regions: p?.regions.length ?? 0 })}`;
 }
 const legend = computed(() => {
   const ramp = mode.value === "orgs" ? INK : VIOLET;
@@ -317,12 +321,12 @@ const unlinked = computed(() => ria.value.filter((r) => ![...pairs.value.keys()]
 const stats = computed(() => {
   const all = [...pairs.value.values()];
   return [
-    { label: "RESEARCH PROJECTS (RIA)", value: ria.value.length },
-    { label: "DEMONSTRATION PROJECTS (IA)", value: ia.value.length },
-    { label: "PAIRS SHARING ORGANISATIONS", value: `${all.filter((p) => p.orgs.length).length} / ${ria.value.length * ia.value.length}` },
-    { label: "PAIRS SHARING REGIONS", value: `${all.filter((p) => p.regions.length).length} / ${ria.value.length * ia.value.length}` },
-    { label: "BRIDGE ORGANISATIONS", value: bridges.value.length },
-    { label: "RIA WITHOUT ANY LINK", value: unlinked.value.length },
+    { label: t('connectedViews.links.stat.ria'), value: ria.value.length },
+    { label: t('connectedViews.links.stat.ia'), value: ia.value.length },
+    { label: t('connectedViews.links.stat.pairsOrgs'), value: `${all.filter((p) => p.orgs.length).length} / ${ria.value.length * ia.value.length}` },
+    { label: t('connectedViews.links.stat.pairsRegions'), value: `${all.filter((p) => p.regions.length).length} / ${ria.value.length * ia.value.length}` },
+    { label: t('connectedViews.links.stat.bridges'), value: bridges.value.length },
+    { label: t('connectedViews.links.stat.unlinked'), value: unlinked.value.length },
   ];
 });
 </script>

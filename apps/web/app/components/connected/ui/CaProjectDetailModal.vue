@@ -14,7 +14,7 @@
         v-else-if="error"
         color="error"
         variant="subtle"
-        title="Could not load project"
+        :title="t('connectedViews.project.loadError')"
         :description="error.message"
       />
 
@@ -27,25 +27,25 @@
         <section v-if="mission" class="border border-neutral-darkest">
           <div class="flex items-center gap-2 border-b border-neutral-darkest px-4 py-2">
             <span class="h-2.5 w-2.5" :style="{ background: missionTypeColor(mission.project_type) }" />
-            <span class="font-mono text-2xs font-bold tracking-[0.16em]">EU MISSION · {{ missionTypeLabel(mission.project_type).toUpperCase() }}</span>
-            <span class="ml-auto font-mono text-2xs text-neutral-dark">{{ mission.lifecycle.toUpperCase() }}</span>
+            <span class="font-mono text-2xs font-bold tracking-[0.16em]">{{ t('connectedViews.project.euMission') }} · {{ missionTypeLabel(mission.project_type, t).toUpperCase() }}</span>
+            <span class="ml-auto font-mono text-2xs text-neutral-dark">{{ lifecycleLabel(mission.lifecycle, t).toUpperCase() }}</span>
           </div>
           <div class="grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
             <div>
               <span class="block font-display text-2xl font-bold">{{ mission.n_authorities }}</span>
-              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">REGIONS / AUTHORITIES</span>
+              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">{{ t('connectedViews.project.authorities') }}</span>
             </div>
             <div>
               <span class="block font-display text-2xl font-bold">{{ mission.n_signatory_authorities }}</span>
-              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">CHARTER SIGNATORIES</span>
+              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">{{ t('connectedViews.project.signatories') }}</span>
             </div>
             <div>
               <span class="block font-display text-2xl font-bold">{{ mission.n_demonstrators }}</span>
-              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">DEMONSTRATORS</span>
+              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">{{ t('connectedViews.project.demonstrators') }}</span>
             </div>
             <div>
               <span class="block font-display text-2xl font-bold">{{ mission.n_replicators }}</span>
-              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">REPLICATORS</span>
+              <span class="font-mono text-[10px] tracking-[0.1em] text-neutral-dark">{{ t('connectedViews.project.replicators') }}</span>
             </div>
           </div>
           <div class="border-t border-neutral-lighter px-4 py-2 text-[12px] text-neutral-darkest">
@@ -57,7 +57,7 @@
         </section>
 
         <section v-if="detail.risks.length" class="space-y-2">
-          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">RISKS</h3>
+          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.project.risks') }}</h3>
           <div class="flex flex-wrap gap-1.5">
             <UBadge
               v-for="risk in detail.risks"
@@ -72,7 +72,7 @@
         </section>
 
         <section v-if="detail.themes.length" class="space-y-2">
-          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">THEMES</h3>
+          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.project.themes') }}</h3>
           <div class="flex flex-wrap gap-1.5">
             <UBadge
               v-for="theme in detail.themes"
@@ -87,7 +87,7 @@
         </section>
 
         <section v-if="keywordTags.length" class="space-y-2">
-          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">KEYWORDS</h3>
+          <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.project.keywords') }}</h3>
           <div class="flex flex-wrap gap-1.5">
             <UBadge
               v-for="keyword in keywordTags"
@@ -103,32 +103,32 @@
 
         <section class="grid grid-cols-2 gap-3 border border-neutral-lighter p-4">
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">START</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.project.start') }}</span>
             <span class="text-sm text-neutral-darkest">{{ formatDate(detail.project.startDate) }}</span>
           </div>
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">END</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.project.end') }}</span>
             <span class="text-sm text-neutral-darkest">{{ formatDate(detail.project.endDate) }}</span>
           </div>
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">DURATION</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.project.duration') }}</span>
             <span class="text-sm text-neutral-darkest">
-              {{ detail.project.duration != null ? `${detail.project.duration} months` : '—' }}
+              {{ detail.project.duration != null ? t('connectedViews.project.months', { n: detail.project.duration }) : '—' }}
             </span>
           </div>
           <div>
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">TOTAL COST</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.project.totalCost') }}</span>
             <span class="text-sm text-neutral-darkest">{{ formatCurrency(detail.project.totalCost) }}</span>
           </div>
           <div class="col-span-2">
-            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">EC MAX CONTRIBUTION</span>
+            <span class="block font-mono text-2xs tracking-[0.12em] text-neutral-dark">{{ t('connectedViews.project.ecMax') }}</span>
             <span class="text-sm text-neutral-darkest">{{ formatCurrency(detail.project.ecMaxContribution) }}</span>
           </div>
         </section>
 
         <section v-if="detail.entities.length" class="space-y-2">
           <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">
-            PARTICIPANTS ({{ detail.entities.length }})
+            {{ t('connectedViews.project.participants', { n: detail.entities.length }) }}
           </h3>
           <div class="max-h-48 overflow-y-auto border border-neutral-lighter">
             <div
@@ -150,7 +150,7 @@
 
         <section v-if="detail.products.length" class="space-y-2">
           <h3 class="font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">
-            PRODUCTS ({{ detail.products.length }})
+            {{ t('connectedViews.project.products', { n: detail.products.length }) }}
           </h3>
           <div class="max-h-40 overflow-y-auto border border-neutral-lighter">
             <div
@@ -178,7 +178,7 @@
     <template #footer>
       <div class="flex w-full justify-end gap-2">
         <UButton variant="ghost" color="neutral" @click="open = false">
-          Close
+          {{ t('connectedViews.common.close') }}
         </UButton>
         <UButton
           v-if="cordisUrl"
@@ -188,7 +188,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          View on CORDIS
+          {{ t('connectedViews.project.viewOnCordis') }}
         </UButton>
       </div>
     </template>
@@ -199,8 +199,10 @@
 import type { CordisProjectDetail } from '~/types/cordis';
 import { getCordisProjectUrl, parseCordisKeywords } from '~/utils/cordisLinks';
 import { fetchMissionProjects } from '~/utils/cordisRepository';
-import { missionTypeColor, missionTypeLabel } from '~/utils/missionTypes';
+import { lifecycleLabel, missionTypeColor, missionTypeLabel } from '~/utils/missionTypes';
 import type { MissionProject } from '~/types/mission';
+
+const { t } = useI18n();
 
 const open = defineModel<boolean>('open', { default: false });
 
@@ -244,7 +246,7 @@ const formatDate = (value: string | null) => {
 };
 
 const modalTitle = computed(() => {
-  if (!detail.value) return 'Project';
+  if (!detail.value) return t('connectedViews.project.fallbackTitle');
   return detail.value.project.title || detail.value.project.acronym || detail.value.project.id;
 });
 
@@ -270,7 +272,7 @@ async function loadDetail(id: string) {
   try {
     detail.value = await fetchProjectDetail(id);
   } catch (e) {
-    error.value = e instanceof Error ? e : new Error('Failed to load project');
+    error.value = e instanceof Error ? e : new Error(t('connectedViews.project.loadError'));
   } finally {
     pending.value = false;
   }

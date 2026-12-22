@@ -1,54 +1,52 @@
 <template>
   <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <CaCard title="Indicators from Appendix 5">
+          <CaCard :title="t('connectedViews.mission.annex.title')">
             <template #help>
-              <CaHelp title="Barometer-style indicators">
-                Computed from the cleaned Appendix 5 for all Mission projects, with MIP4Adapt as its own type (MIP), in the way the Mission
-                Barometer reports them. They do not follow the map filters.
+              <CaHelp :title="t('connectedViews.mission.annex.helpTitle')">
+                {{ t('connectedViews.mission.annex.help') }}
               </CaHelp>
             </template>
             <div class="grid grid-cols-3 border border-neutral-darkest text-center">
-              <div class="p-2"><span class="block font-display text-2xl font-bold">{{ indicators.median }}</span><span class="font-mono text-[10px] text-neutral-dark">MEDIAN AUTHORITIES PER PROJECT</span></div>
-              <div class="border-l border-neutral-darkest p-2"><span class="block font-display text-2xl font-bold">{{ indicators.multi }}</span><span class="font-mono text-[10px] text-neutral-dark">AUTHORITIES IN 2+ PROJECTS</span></div>
-              <div class="border-l border-neutral-darkest p-2"><span class="block font-display text-2xl font-bold">{{ indicators.signatoryShare }}%</span><span class="font-mono text-[10px] text-neutral-dark">AUTHORITIES THAT ARE SIGNATORIES</span></div>
+              <div class="p-2"><span class="block font-display text-2xl font-bold">{{ indicators.median }}</span><span class="font-mono text-[10px] text-neutral-dark">{{ t('connectedViews.mission.annex.median') }}</span></div>
+              <div class="border-l border-neutral-darkest p-2"><span class="block font-display text-2xl font-bold">{{ indicators.multi }}</span><span class="font-mono text-[10px] text-neutral-dark">{{ t('connectedViews.mission.annex.multi') }}</span></div>
+              <div class="border-l border-neutral-darkest p-2"><span class="block font-display text-2xl font-bold">{{ indicators.signatoryShare }}%</span><span class="font-mono text-[10px] text-neutral-dark">{{ t('connectedViews.mission.annex.signatoryShare') }}</span></div>
             </div>
-            <h4 class="mb-1 mt-4 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">BY PROJECT TYPE</h4>
+            <h4 class="mb-1 mt-4 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.mission.annex.byType') }}</h4>
             <table class="w-full text-left text-[12px]">
               <thead class="font-mono text-[10px] text-neutral-dark">
-                <tr><th class="py-1 font-normal">TYPE</th><th class="font-normal">PROJECTS</th><th class="font-normal">AUTHORITIES</th><th class="font-normal">SIGNATORIES</th><th class="font-normal">PER PROJECT</th></tr>
+                <tr><th class="py-1 font-normal">{{ t('connectedViews.mission.annex.col.type') }}</th><th class="font-normal">{{ t('connectedViews.mission.annex.col.projects') }}</th><th class="font-normal">{{ t('connectedViews.mission.annex.col.authorities') }}</th><th class="font-normal">{{ t('connectedViews.mission.annex.col.signatories') }}</th><th class="font-normal">{{ t('connectedViews.mission.annex.col.perProject') }}</th></tr>
               </thead>
               <tbody>
-                <tr v-for="t in indicators.byType" :key="t.code" class="border-t border-neutral-lighter">
-                  <td class="py-1"><span class="inline-flex items-center gap-1.5 font-mono text-[11px]"><span class="h-2 w-2" :style="{ background: missionTypeColor(t.code) }" />{{ t.code }}</span></td>
-                  <td>{{ t.projects }}</td><td>{{ t.authorities }}</td><td>{{ t.signatories }}</td><td>{{ t.perProject }}</td>
+                <tr v-for="row in indicators.byType" :key="row.code" class="border-t border-neutral-lighter">
+                  <td class="py-1"><span class="inline-flex items-center gap-1.5 font-mono text-[11px]"><span class="h-2 w-2" :style="{ background: missionTypeColor(row.code) }" />{{ row.code }}</span></td>
+                  <td>{{ row.projects }}</td><td>{{ row.authorities }}</td><td>{{ row.signatories }}</td><td>{{ row.perProject }}</td>
                 </tr>
               </tbody>
             </table>
-            <h4 class="mb-1 mt-4 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">BY ROLE OF THE TERRITORY</h4>
+            <h4 class="mb-1 mt-4 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.mission.annex.byRole') }}</h4>
             <table class="w-full text-left text-[12px]">
               <thead class="font-mono text-[10px] text-neutral-dark">
-                <tr><th class="py-1 font-normal">ROLE</th><th class="font-normal">PROJECT–AUTHORITY LINKS</th><th class="font-normal">OF WHICH SIGNATORIES</th></tr>
+                <tr><th class="py-1 font-normal">{{ t('connectedViews.mission.annex.col.role') }}</th><th class="font-normal">{{ t('connectedViews.mission.annex.col.links') }}</th><th class="font-normal">{{ t('connectedViews.mission.annex.col.ofWhichSignatories') }}</th></tr>
               </thead>
               <tbody>
                 <tr v-for="r in indicators.byRole" :key="r.role" class="border-t border-neutral-lighter">
-                  <td class="py-1 font-mono text-[11px]">{{ r.role }}</td><td>{{ r.links }}</td><td>{{ r.signatories }} ({{ r.share }}%)</td>
+                  <td class="py-1 font-mono text-[11px]">{{ t(`connectedViews.mission.roleName.${r.key}`) }}</td><td>{{ r.links }}</td><td>{{ r.signatories }} ({{ r.share }}%)</td>
                 </tr>
               </tbody>
             </table>
-            <h4 class="mb-1 mt-4 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">AUTHORITIES IN MOST PROJECTS</h4>
+            <h4 class="mb-1 mt-4 font-mono text-2xs font-bold tracking-[0.16em] text-neutral-dark">{{ t('connectedViews.mission.annex.topAuthorities') }}</h4>
             <ul>
               <li v-for="a in indicators.topAuthorities" :key="a.id" class="flex gap-2 border-t border-neutral-lighter py-1 text-[12px]">
                 <span class="w-8 shrink-0 font-mono text-[10px] text-neutral-dark">{{ a.country }}</span>
-                <span class="flex-1">{{ a.name }}<span v-if="a.signatory" class="ml-1.5 border border-neutral-darkest px-1 font-mono text-[9px] font-bold">SIGNATORY</span></span>
-                <span class="font-mono text-[11px]">{{ a.n }} projects</span>
+                <span class="flex-1">{{ a.name }}<span v-if="a.signatory" class="ml-1.5 border border-neutral-darkest px-1 font-mono text-[9px] font-bold">{{ t('connectedViews.mission.annex.signatory') }}</span></span>
+                <span class="font-mono text-[11px]">{{ t('connectedViews.mission.annex.nProjects', { n: a.n }, a.n) }}</span>
               </li>
             </ul>
           </CaCard>
-          <CaCard title="Territories outside the map">
+          <CaCard :title="t('connectedViews.mission.annex.unmappedTitle')">
             <template #help>
-              <CaHelp title="Not mapped">
-                Authorities outside the NUTS system and without a Eurostat Statistical Region geometry (Ukraine, Georgia,
-                Armenia, Moldova, Bosnia and Herzegovina, overseas and non-European sites).
+              <CaHelp :title="t('connectedViews.mission.annex.unmappedHelpTitle')">
+                {{ t('connectedViews.mission.annex.unmappedHelp') }}
               </CaHelp>
             </template>
             <ul class="max-h-72 overflow-y-auto">
@@ -63,9 +61,10 @@
 </template>
 
 <script setup lang="ts">
-// Indicadores al estilo del Barómetro y territorios fuera del mapa (anexo 5). No siguen los filtros de la vista.
+// Barometer-style indicators and territories outside the map (Appendix 5). They do not follow the view's filters.
 import { MISSION_TYPES, missionTypeColor } from "~/utils/missionTypes";
 
+const { t } = useI18n();
 const { payload, missionById, unmappedTerritories, MIP4ADAPT } = useMissionTerritories();
 const projectName = (id: string) => (id === MIP4ADAPT ? "MIP4Adapt" : missionById.value.get(id)?.mission_name ?? id);
 
@@ -97,7 +96,9 @@ const indicators = computed(() => {
   const byRole = ["Demonstrator", "Replicator", "No role given"].map((role) => {
     const xs = [...pairs.values()].filter((x) => x.role === role);
     const s = xs.filter((x) => x.sig).length;
-    return { role, links: xs.length, signatories: s, share: xs.length ? Math.round((100 * s) / xs.length) : 0 };
+    // key picks the label (connectedViews.mission.roleName.*); role stays the value compared above
+    const key = role === "No role given" ? "none" : role;
+    return { role, key, links: xs.length, signatories: s, share: xs.length ? Math.round((100 * s) / xs.length) : 0 };
   });
   const topAuthorities = terrIds
     .map((id) => ({ id, n: projectsByTerr.get(id)!.size, name: terrById.get(id)?.name ?? id, country: terrById.get(id)?.country ?? "", signatory: !!terrById.get(id)?.is_signatory }))
